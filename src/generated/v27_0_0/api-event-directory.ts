@@ -80,6 +80,8 @@ import type {
   SharingWebshareAddedEvent,
   SharingWebshareChangedEvent,
   SharingWebshareRemovedEvent,
+  TruesearchStatusEventSourceArgs,
+  TruesearchStatusEventSourceEvent,
   UserAddedEvent,
   UserChangedEvent,
   VMAddedEvent,
@@ -238,6 +240,11 @@ export interface ApiEventDirectoryDelta {
     added: NTPServerAddedEvent;
     changed: NTPServerChangedEvent;
     removed: NTPServerRemovedEvent;
+  };
+
+  'truesearch.status': {
+    subscriptionParams: TruesearchStatusEventSourceArgs;
+    added: TruesearchStatusEventSourceEvent;
   };
 
   'user.query': {

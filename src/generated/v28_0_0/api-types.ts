@@ -17,6 +17,7 @@ import type {
   CloudFlareSchema,
   CloudSyncBwlimit,
   CloudSyncCreateDirection,
+  CloudSyncCreateDirectionInput,
   CloudTaskAttributes,
   CloudTaskAttributesInput,
   DigitalOceanSchema,
@@ -41,8 +42,13 @@ import type {
   PoolDatasetCreateFilesystemReadonlyInput,
   PoolDatasetCreateUserProperty,
   PoolDatasetUpdateUserProperty,
+  PoolScrubEntry,
   Protocol,
   QueryOptionsModel,
+  ReplicationCountEligibleManualSnapshotsTransportInput,
+  ReplicationCreateReadonlyInput,
+  ReplicationLifetimeModel,
+  ReplicationTimeCronModel,
   Route53Schema,
   RsyncTaskCreateDirection,
   RsyncTaskCreateMode,
@@ -1270,6 +1276,14 @@ export interface PoolDatasetUpdate {
   recordsize?: string;
   user_properties_update?: PoolDatasetUpdateUserProperty[];
 }
+export interface PoolScrubAddedEvent {
+  id: number;
+  fields: PoolScrubEntry;
+}
+export interface PoolScrubChangedEvent {
+  id: number;
+  fields: PoolScrubEntry;
+}
 export interface PropertyValueInput {
   raw: string;
   source: SourceValueInput | null;
@@ -1282,6 +1296,57 @@ export interface SourceValueInput {
 export interface ReplicationEligibleManualSnapshots {
   total: number;
   eligible: number;
+}
+export interface ReplicationRunOnetimeArgsData {
+  direction: CloudSyncCreateDirectionInput;
+  transport: ReplicationCountEligibleManualSnapshotsTransportInput;
+  ssh_credentials?: number | null;
+  netcat_active_side?: ("LOCAL" | "REMOTE") | null;
+  netcat_active_side_listen_address?: string | null;
+  netcat_active_side_port_min?: number | null;
+  netcat_active_side_port_max?: number | null;
+  netcat_passive_side_connect_address?: string | null;
+  sudo?: boolean;
+  /**
+   * @minItems 1
+   */
+  source_datasets: [string, ...string[]];
+  target_dataset: string;
+  recursive: boolean;
+  exclude?: string[];
+  properties?: boolean;
+  properties_exclude?: string[];
+  properties_override?: {
+    [k: string]: string;
+  };
+  replicate?: boolean;
+  encryption?: boolean;
+  encryption_inherit?: boolean | null;
+  encryption_key?: string | null;
+  encryption_key_format?: ("HEX" | "PASSPHRASE") | null;
+  encryption_key_location?: string | null;
+  periodic_snapshot_tasks?: number[];
+  naming_schema?: string[];
+  also_include_naming_schema?: string[];
+  name_regex?: string | null;
+  restrict_schedule?: ReplicationTimeCronModel | null;
+  allow_from_scratch?: boolean;
+  readonly?: ReplicationCreateReadonlyInput;
+  hold_pending_snapshots?: boolean;
+  retention_policy: "SOURCE" | "CUSTOM" | "NONE";
+  lifetime_value?: number | null;
+  lifetime_unit?: ("HOUR" | "DAY" | "WEEK" | "MONTH" | "YEAR") | null;
+  lifetimes?: ReplicationLifetimeModel[];
+  compression?: ("LZ4" | "PIGZ" | "PLZIP") | null;
+  speed_limit?: number | null;
+  large_block?: boolean;
+  embed?: boolean;
+  compressed?: boolean;
+  retries?: number;
+  logging_level?: ("DEBUG" | "INFO" | "WARNING" | "ERROR") | null;
+  exclude_mountpoint_property?: boolean;
+  only_from_scratch?: boolean;
+  mount?: boolean;
 }
 export interface ReportingExportsCreate {
   enabled: boolean;

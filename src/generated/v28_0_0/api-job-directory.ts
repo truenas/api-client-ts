@@ -34,6 +34,7 @@ import type {
   KMIPUpdate,
   MailSendMessage,
   MailUpdate,
+  ReplicationRunOnetimeArgsData,
   SupportAttachTicket,
   SystemSecurityUpdate,
   TunableEntry,
@@ -123,6 +124,11 @@ export interface ApiJobDirectoryDelta {
 
   'mail.send': {
     params: [message: MailSendMessage, config?: MailUpdate];
+    response: null;
+  };
+
+  'replication.run_onetime': {
+    params: [replication_run_onetime: ReplicationRunOnetimeArgsData];
     response: null;
   };
 

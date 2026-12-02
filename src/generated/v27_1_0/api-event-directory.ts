@@ -10,12 +10,14 @@ import type {
 } from '../v25_10_0/api-types';
 import type {
   SharingS3RemovedEvent,
+  TruesearchStatusEventSourceArgs,
 } from '../v27_0_0/api-types';
 import type {
   SharingS3AddedEvent,
   SharingS3ChangedEvent,
   SharingSMBAddedEvent,
   SharingSMBChangedEvent,
+  TruesearchStatusEventSourceEvent,
 } from './api-types';
 
 /** Entries added or changed in this version (directly, or through a referenced type). */
@@ -30,6 +32,11 @@ export interface ApiEventDirectoryDelta {
     added: SharingSMBAddedEvent;
     changed: SharingSMBChangedEvent;
     removed: SharingSMBRemovedEvent;
+  };
+
+  'truesearch.status': {
+    subscriptionParams: TruesearchStatusEventSourceArgs;
+    added: TruesearchStatusEventSourceEvent;
   };
 }
 

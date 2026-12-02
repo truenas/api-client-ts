@@ -5648,6 +5648,19 @@ export interface LegacyOptInput {
  * ───────────────────────────────────────────────────────────────────────────*/
 export type SharingSmbLegacyOptInput = LegacyOptInput;
 export type SharingSmbLegacyOptInput2 = LegacyOptInput;
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * PoolScrubEntryInput — HAND-MAINTAINED, as SharingSmbLegacyOptInput is.
+ *
+ * Master's scrub task model changed after this version, and the dump gives
+ * every version's events master's models, so this version's `pool.scrub.query`
+ * event arms come back naming their payload `PoolScrubEntryInput` instead of
+ * `PoolScrubEntry`, and v27.0.0 / v27.1.0 re-export that name from here.
+ *
+ * The shape the dump gives under that name is `PoolScrubEntry`'s, field for
+ * field, so it is an alias of it. See `src/generated-hand-maintained.spec.ts`.
+ * ───────────────────────────────────────────────────────────────────────────*/
+export type PoolScrubEntryInput = PoolScrubEntry;
 export interface MailEntry {
   fromemail: string;
   fromname: string;

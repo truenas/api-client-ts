@@ -823,6 +823,7 @@ export type {
   PoolScrubCreate,
   PoolScrubCron,
   PoolScrubEntry,
+  PoolScrubEntryInput,
   PoolScrubQueryResultItem,
   PoolScrubRemovedEvent,
   PoolScrubUpdate,

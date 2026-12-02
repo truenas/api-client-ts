@@ -243,6 +243,27 @@ describe('the sharing.smb.query legacy options', () => {
   });
 });
 
+describe('the pool.scrub.query event payload', () => {
+  /**
+   * Master's scrub task model moved on, and the dump gives 25.10's events
+   * master's models, so generation names 25.10's event payload
+   * `PoolScrubEntryInput` and v27.0.0 / v27.1.0 re-export it from 25.10. The
+   * frozen file keeps the correct shape, so the name is an alias of it.
+   */
+  it('names the shape this version sends', () => {
+    expectTypeOf<v25_10_0.PoolScrubEntryInput>().toEqualTypeOf<v25_10_0.PoolScrubEntry>();
+    expectTypeOf<v27_0_0.PoolScrubEntryInput>().toEqualTypeOf<v27_0_0.PoolScrubEntry>();
+  });
+
+  it('carries the alias to every version of the 25.10 chain', () => {
+    expectTypeOf<v25_10_1.PoolScrubEntryInput>().toEqualTypeOf<v25_10_1.PoolScrubEntry>();
+    expectTypeOf<v25_10_2.PoolScrubEntryInput>().toEqualTypeOf<v25_10_2.PoolScrubEntry>();
+    expectTypeOf<v25_10_3.PoolScrubEntryInput>().toEqualTypeOf<v25_10_3.PoolScrubEntry>();
+    expectTypeOf<v25_10_4.PoolScrubEntryInput>().toEqualTypeOf<v25_10_4.PoolScrubEntry>();
+    expectTypeOf<v25_10_5.PoolScrubEntryInput>().toEqualTypeOf<v25_10_5.PoolScrubEntry>();
+  });
+});
+
 describe('the pool.dataset event payload', () => {
   /**
    * The dump gives every version's events master's models, so v25.10's

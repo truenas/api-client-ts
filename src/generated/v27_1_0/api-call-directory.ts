@@ -28,6 +28,7 @@ import type {
   SharingSMBQueryResultItem,
   SmbShareCreate,
   SmbShareUpdate,
+  TruesearchStatusData,
 } from './api-types';
 
 /** Entries added or changed in this version (directly, or through a referenced type). */
@@ -107,6 +108,11 @@ export interface ApiCallDirectoryDelta {
   'smb.update': {
     params: [smb_update?: SMBUpdateArgs];
     response: SMBEntry;
+  };
+
+  'truesearch.status': {
+    params: [];
+    response: TruesearchStatusData;
   };
 }
 

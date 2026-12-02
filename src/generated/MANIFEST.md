@@ -577,7 +577,7 @@ causes a change.
 | pool.scrub.delete | call | introduced v25.10.0 |
 | pool.scrub.get_instance | call | introduced v25.10.0 |
 | pool.scrub.query | call | introduced v25.10.0 |
-| pool.scrub.query | event | introduced v25.10.0 |
+| pool.scrub.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | pool.scrub.run | call | introduced v25.10.0 |
 | pool.scrub.scrub | job | introduced v25.10.0; changed v27.0.0 |
 | pool.scrub.update | call | introduced v25.10.0 |
@@ -629,7 +629,7 @@ causes a change.
 | replication.query | event | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | replication.restore | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | replication.run | job | introduced v25.10.0; changed v27.0.0 |
-| replication.run_onetime | job | introduced v25.10.0 |
+| replication.run_onetime | job | introduced v25.10.0; changed v28.0.0 |
 | replication.target_unmatched_snapshots | call | introduced v25.10.0; changed v27.0.0 |
 | replication.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | reporting.config | call | introduced v25.10.0 |
@@ -815,7 +815,8 @@ causes a change.
 | truenas.managed_by_truecommand | call | introduced v25.10.0 |
 | truenas.set_production | job | introduced v25.10.0; changed v27.0.0 |
 | truesearch.query | call | introduced v27.0.0 |
-| truesearch.status | call | introduced v27.0.0 |
+| truesearch.status | call | introduced v27.0.0; changed v27.1.0 (via referenced types) |
+| truesearch.status | event | introduced v27.0.0; changed v27.1.0 (via referenced types) |
 | tunable.create | job | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | tunable.delete | job | introduced v25.10.0 |
 | tunable.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
@@ -1831,11 +1832,12 @@ causes a change.
 | PoolScanState | type | introduced v27.0.0 |
 | PoolScanStateInput | type | introduced v25.10.0 |
 | PoolScrubAction | type | introduced v27.0.0 |
-| PoolScrubAddedEvent | type | introduced v25.10.0 |
-| PoolScrubChangedEvent | type | introduced v25.10.0 |
+| PoolScrubAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| PoolScrubChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
 | PoolScrubCreate | type | introduced v25.10.0 |
 | PoolScrubCron | type | introduced v25.10.0 |
 | PoolScrubEntry | type | introduced v25.10.0 |
+| PoolScrubEntryInput | type | introduced v25.10.0; removed v28.0.0 |
 | PoolScrubQueryResultItem | type | introduced v25.10.0 |
 | PoolScrubRemovedEvent | type | introduced v25.10.0 |
 | PoolScrubUpdate | type | introduced v25.10.0 |
@@ -1917,7 +1919,8 @@ causes a change.
 | ReplicationQueryResultItem | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | ReplicationRemovedEvent | type | introduced v25.10.0 |
 | ReplicationRestoreOptions | type | introduced v25.10.0 |
-| ReplicationRunOnetimeArgs | type | introduced v25.10.0 |
+| ReplicationRunOnetimeArgs | type | introduced v25.10.0; removed v28.0.0 |
+| ReplicationRunOnetimeArgsData | type | introduced v28.0.0 |
 | ReplicationRunOptions | type | introduced v27.0.0 |
 | ReplicationTimeCronModel | type | introduced v25.10.0 |
 | ReplicationUpdate | type | introduced v25.10.0 |
@@ -2173,12 +2176,23 @@ causes a change.
 | TrueNASConnectUpdate | type | introduced v28.0.0 |
 | TrueNASConnectUpdateArgs | type | introduced v25.10.0; changed v27.0.0; removed v28.0.0 |
 | TrueNASLicenseUploadOptions | type | introduced v27.0.0 |
-| TruesearchDatasetStatus | type | introduced v27.0.0 |
+| TruesearchDatasetStatus | type | introduced v27.0.0; changed v27.1.0 |
+| TruesearchDatasetStatusInput | type | introduced v27.0.0; changed v27.1.0 |
 | TruesearchDatasetStatusState | type | introduced v27.0.0 |
+| TruesearchDatasetStatusStateInput | type | introduced v27.0.0 |
 | TruesearchEntry | type | introduced v27.0.0 |
+| TruesearchIndexPassProgress | type | introduced v27.0.0; changed v27.1.0 |
+| TruesearchIndexPassProgressInput | type | introduced v27.1.0 |
+| TruesearchIndexPassProgressType | type | introduced v27.1.0 |
+| TruesearchIndexPassProgressTypeInput | type | introduced v27.0.0 |
+| TruesearchIndexPassResult | type | introduced v27.0.0; changed v27.1.0 |
+| TruesearchIndexPassResultInput | type | introduced v27.1.0 |
 | TruesearchQuery | type | introduced v27.0.0 |
 | TruesearchQueryOptions | type | introduced v27.0.0 |
-| TruesearchStatusData | type | introduced v27.0.0 |
+| TruesearchStatusData | type | introduced v27.0.0; changed v27.1.0 (via referenced types) |
+| TruesearchStatusDataInput | type | introduced v27.0.0; changed v27.1.0 (via referenced types) |
+| TruesearchStatusEventSourceArgs | type | introduced v27.0.0 |
+| TruesearchStatusEventSourceEvent | type | introduced v27.0.0; changed v27.1.0 (via referenced types) |
 | TunableAddedEvent | type | introduced v25.10.0 |
 | TunableChangedEvent | type | introduced v25.10.0 |
 | TunableCreate | type | introduced v25.10.0 |

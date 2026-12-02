@@ -8,6 +8,7 @@ import type { ApiEventDirectory as PreviousApiEventDirectory } from '../v27_1_0/
 import type {
   AlertListRemovedEvent,
   InterfaceRemovedEvent,
+  PoolScrubRemovedEvent,
   VMDeviceRemovedEvent,
   VMRemovedEvent,
 } from '../v25_10_0/api-types';
@@ -17,6 +18,8 @@ import type {
   DockerStateChangedEvent,
   InterfaceAddedEvent,
   InterfaceChangedEvent,
+  PoolScrubAddedEvent,
+  PoolScrubChangedEvent,
   VMAddedEvent,
   VMChangedEvent,
   VMDeviceAddedEvent,
@@ -45,6 +48,12 @@ export interface ApiEventDirectoryDelta {
     added: InterfaceAddedEvent;
     changed: InterfaceChangedEvent;
     removed: InterfaceRemovedEvent;
+  };
+
+  'pool.scrub.query': {
+    added: PoolScrubAddedEvent;
+    changed: PoolScrubChangedEvent;
+    removed: PoolScrubRemovedEvent;
   };
 
   'vm.device.query': {
