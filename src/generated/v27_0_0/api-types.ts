@@ -288,6 +288,22 @@ export const TruesearchDatasetStatusState = {
 } as const;
 export type TruesearchDatasetStatusState = (typeof TruesearchDatasetStatusState)[keyof typeof TruesearchDatasetStatusState];
 
+export const TruesearchDatasetStatusStateInput = {
+  Ready: 'READY',
+  Indexing: 'INDEXING',
+  Unavailable: 'UNAVAILABLE',
+  Stopped: 'STOPPED',
+} as const;
+export type TruesearchDatasetStatusStateInput = (typeof TruesearchDatasetStatusStateInput)[keyof typeof TruesearchDatasetStatusStateInput];
+
+export const TruesearchIndexPassProgressTypeInput = {
+  Build: 'BUILD',
+  Rebuild: 'REBUILD',
+  Full: 'FULL',
+  Directory: 'DIRECTORY',
+} as const;
+export type TruesearchIndexPassProgressTypeInput = (typeof TruesearchIndexPassProgressTypeInput)[keyof typeof TruesearchIndexPassProgressTypeInput];
+
 export const Versioning = {
   Off: 'OFF',
   Enabled: 'ENABLED',
@@ -327,6 +343,8 @@ export type CatalogAppsResponse = Record<string, CatalogTrainInfo>;
 export type CatalogTrainsResponse = string[];
 
 export type ReplicationRunOptions = Record<string, never>;
+
+export type TruesearchStatusEventSourceArgs = Record<string, never>;
 
 export type USBPassthroughInfo = Record<string, USBPassthroughDevice>;
 
@@ -3846,6 +3864,36 @@ export interface TruesearchDatasetStatus {
   last_directory_pass: {$date: number} | null;
   index_size: number | null;
 }
+export interface TruesearchDatasetStatusInput {
+  dataset: string;
+  path: string;
+  state: TruesearchDatasetStatusStateInput;
+  reason: string | null;
+  served: boolean;
+  entries: number | null;
+  watching: boolean | null;
+  last_full_pass: {$date: number} | null;
+  last_directory_pass: {$date: number} | null;
+  index_size: number | null;
+  progress: TruesearchIndexPassProgress | null;
+  last_pass: TruesearchIndexPassResult | null;
+}
+export interface TruesearchIndexPassProgress {
+  type: TruesearchIndexPassProgressTypeInput;
+  started: {$date: number};
+  entries: number;
+  total: number | null;
+  percent: number | null;
+}
+export interface TruesearchIndexPassResult {
+  type: TruesearchIndexPassProgressTypeInput;
+  started: {$date: number};
+  ended: {$date: number};
+  finished: boolean;
+  entries: number;
+  errors: number;
+  error: string | null;
+}
 export interface TruesearchEntry {
   path: string;
   name: string;
@@ -3876,6 +3924,16 @@ export interface TruesearchStatusData {
   free_bytes: number | null;
   space_low: boolean | null;
   datasets: TruesearchDatasetStatus[];
+}
+export interface TruesearchStatusDataInput {
+  running: boolean;
+  index_bytes: number | null;
+  free_bytes: number | null;
+  space_low: boolean | null;
+  datasets: TruesearchDatasetStatusInput[];
+}
+export interface TruesearchStatusEventSourceEvent {
+  fields: TruesearchStatusDataInput;
 }
 export interface TwofactorOptions {
   otp_digits?: number;

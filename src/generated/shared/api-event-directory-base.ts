@@ -42,7 +42,6 @@ export type ApiEventDirectoryBase = Pick<
   | 'nvmet.port.query'
   | 'nvmet.port_subsys.query'
   | 'nvmet.subsys.query'
-  | 'pool.scrub.query'
   | 'pool.snapshot.query'
   | 'privilege.query'
   | 'reporting.exporters.query'

@@ -1,10 +1,10 @@
 {
   "$comment": "Hash of each frozen version's slice in the dump it was blessed from, excluding doc/description/examples (none of which reach the generated output), taken off the parsed dump before generation runs (see lib/dump-digest.mts). Generation fails if a frozen version's slice moves, because its files are skipped and the rest of the tree would be generated against a model they no longer hold. Run `yarn generate:api` and paste what it prints to seed a version. Record $source when you do.",
-  "$source": "TrueNAS 28.0.0-MASTER+20261123-045528 (a test appliance's own middlewared, `python3 -m middlewared.main --dump-api --keep-refs`, taken 2026-11-23), which carries middleware #20272 (an S3 grant's access may list its actions) and #20256 (SMB aapl_extensions, multichannel and streams removed). The 2026-11-19 seed's record still holds and is not repeated. The frozen files are not regenerated: no middleware commit since that dump touches api/v25_10_*, and what moved the 25.10 digests is the usual event-model leak -- the sharing.s3.query event's S3GrantEntry.access and SharingS3Entry.audit now carry master's action lists, and the sharing.smb.query event master's SMB entry. v25.10.1-.5 move only by inheritance. That SMB leak also renames: generation now calls 25.10's legacy options event arms SharingSmbLegacyOptInput and SharingSmbLegacyOptInput2 (the second without streams) and v27.0.0 imports them from the frozen v25_10_0, which declared only LegacyOptInput -- the gate's 'later versions may reference entries the frozen files lack', measured with the compiler. Both are hand-added to v25_10_0 as aliases of LegacyOptInput and re-exported by name from each patch index, as CoreGetJobsItemInput is, so v27.0.0's sharing.smb.query payload keeps streams (src/generated-hand-maintained.spec.ts). Two names leave the surface: v27_0_0.LegacyOptInput (its event arm is now SharingSmbLegacyOptInput2, same shape) and Access at v27.1.0 and v28.0.0, where a grant's access is now an inline union of the presets or an action list.",
-  "v25.10.0": "9d338f0f73607f18",
-  "v25.10.1": "48fa0a9d77f7e0c1",
-  "v25.10.2": "df39bb2790706a07",
-  "v25.10.3": "b7a6ef2eda387f4e",
-  "v25.10.4": "91361372daaf9bc7",
-  "v25.10.5": "9ae5d628f65be9b0"
+  "$source": "TrueNAS 28.0.0-MASTER+20261202-045538 (middlewared 20261202010006, a test appliance's own middlewared, `python3 -m middlewared.main --dump-api --keep-refs`, taken 2026-12-02), which carries middleware #20345 (the truesearch.status event, and a dataset status's progress and last_pass). The earlier seeds' records still hold and are not repeated. The frozen files are not regenerated: what moved the 25.10 digests is the usual event-model leak -- 25.10's slice now lists master's truesearch.status event and carries master's scrub task model in its pool.scrub.query event. v25.10.1-.5 move only by inheritance. That scrub leak renames 25.10's event payload PoolScrubEntryInput, which v27.0.0 and v27.1.0 re-export from the frozen v25_10_0, which declared only PoolScrubEntry -- measured with the compiler. It is hand-added to v25_10_0 as an alias of PoolScrubEntry (the dump gives the same shape under both names) and re-exported by name from each patch index, as SharingSmbLegacyOptInput is (src/generated-hand-maintained.spec.ts).",
+  "v25.10.0": "dc3f6b7fd6aeae67",
+  "v25.10.1": "7f5aa98c58deae39",
+  "v25.10.2": "18c72f12c92d2795",
+  "v25.10.3": "4575689f04389b60",
+  "v25.10.4": "0db50904813ad5a0",
+  "v25.10.5": "ca2c6a6cc0f50c22"
 }

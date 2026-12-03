@@ -608,8 +608,6 @@ export type {
   PoolReplace,
   PoolResilverEntry,
   PoolResilverUpdate,
-  PoolScrubAddedEvent,
-  PoolScrubChangedEvent,
   PoolScrubCreate,
   PoolScrubCron,
   PoolScrubEntry,
@@ -666,7 +664,6 @@ export type {
   ReplicationLifetimeModel,
   ReplicationRemovedEvent,
   ReplicationRestoreOptions,
-  ReplicationRunOnetimeArgs,
   ReplicationTimeCronModel,
   ReplicationUpdate,
   ReportingEntry,
@@ -890,6 +887,8 @@ export {
   S3AccesskeyEntryStatus,
   S3AccesskeyEntryStatusInput,
   TruesearchDatasetStatusState,
+  TruesearchDatasetStatusStateInput,
+  TruesearchIndexPassProgressTypeInput,
   VMWareEntryStateState,
   Versioning,
   ZfsTierRewriteJobEntryStatus,
@@ -1105,11 +1104,10 @@ export type {
   TierInfoInput,
   TrueNASLicenseUploadOptions,
   TruecommandEntry,
-  TruesearchDatasetStatus,
   TruesearchEntry,
   TruesearchQuery,
   TruesearchQueryOptions,
-  TruesearchStatusData,
+  TruesearchStatusEventSourceArgs,
   TwofactorOptions,
   UPSUpdate,
   USBPassthroughDevice,
@@ -1181,6 +1179,10 @@ export type {
   ZpoolScrubRun,
 } from '../v27_0_0/api-types';
 
+export {
+  TruesearchIndexPassProgressType,
+} from '../v27_1_0/api-types';
+
 export type {
   LegacyOpt,
   LegacyOptInput,
@@ -1206,6 +1208,15 @@ export type {
   SharingSMBQueryResultItem,
   SmbShareCreate,
   SmbShareUpdate,
+  TruesearchDatasetStatus,
+  TruesearchDatasetStatusInput,
+  TruesearchIndexPassProgress,
+  TruesearchIndexPassProgressInput,
+  TruesearchIndexPassResult,
+  TruesearchIndexPassResultInput,
+  TruesearchStatusData,
+  TruesearchStatusDataInput,
+  TruesearchStatusEventSourceEvent,
 } from '../v27_1_0/api-types';
 
 export * from './api-types';

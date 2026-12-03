@@ -33,8 +33,19 @@ import type {
   S3Listener,
   TierInfo,
   TierInfoInput,
+  TruesearchDatasetStatusState,
+  TruesearchDatasetStatusStateInput,
+  TruesearchIndexPassProgressTypeInput,
   Versioning,
 } from '../v27_0_0/api-types';
+
+export const TruesearchIndexPassProgressType = {
+  Build: 'BUILD',
+  Rebuild: 'REBUILD',
+  Full: 'FULL',
+  Directory: 'DIRECTORY',
+} as const;
+export type TruesearchIndexPassProgressType = (typeof TruesearchIndexPassProgressType)[keyof typeof TruesearchIndexPassProgressType];
 
 export interface LegacyOpt {
   recyclebin?: boolean;
@@ -744,4 +755,81 @@ export interface SMBUpdateArgs {
   smb_options?: string;
   debug?: boolean;
   stateful_failover?: boolean;
+}
+export interface TruesearchDatasetStatus {
+  dataset: string;
+  path: string;
+  state: TruesearchDatasetStatusState;
+  reason: string | null;
+  served: boolean;
+  entries: number | null;
+  watching: boolean | null;
+  last_full_pass: {$date: number} | null;
+  last_directory_pass: {$date: number} | null;
+  index_size: number | null;
+  progress: TruesearchIndexPassProgress | null;
+  last_pass: TruesearchIndexPassResult | null;
+}
+export interface TruesearchIndexPassProgress {
+  type: TruesearchIndexPassProgressType;
+  started: {$date: number};
+  entries: number;
+  total: number | null;
+  percent: number | null;
+}
+export interface TruesearchIndexPassResult {
+  type: TruesearchIndexPassProgressType;
+  started: {$date: number};
+  ended: {$date: number};
+  finished: boolean;
+  entries: number;
+  errors: number;
+  error: string | null;
+}
+export interface TruesearchDatasetStatusInput {
+  dataset: string;
+  path: string;
+  state: TruesearchDatasetStatusStateInput;
+  reason: string | null;
+  served: boolean;
+  entries: number | null;
+  watching: boolean | null;
+  last_full_pass: {$date: number} | null;
+  last_directory_pass: {$date: number} | null;
+  index_size: number | null;
+  progress: TruesearchIndexPassProgressInput | null;
+  last_pass: TruesearchIndexPassResultInput | null;
+}
+export interface TruesearchIndexPassProgressInput {
+  type: TruesearchIndexPassProgressTypeInput;
+  started: {$date: number};
+  entries: number;
+  total: number | null;
+  percent: number | null;
+}
+export interface TruesearchIndexPassResultInput {
+  type: TruesearchIndexPassProgressTypeInput;
+  started: {$date: number};
+  ended: {$date: number};
+  finished: boolean;
+  entries: number;
+  errors: number;
+  error: string | null;
+}
+export interface TruesearchStatusData {
+  running: boolean;
+  index_bytes: number | null;
+  free_bytes: number | null;
+  space_low: boolean | null;
+  datasets: TruesearchDatasetStatus[];
+}
+export interface TruesearchStatusDataInput {
+  running: boolean;
+  index_bytes: number | null;
+  free_bytes: number | null;
+  space_low: boolean | null;
+  datasets: TruesearchDatasetStatusInput[];
+}
+export interface TruesearchStatusEventSourceEvent {
+  fields: TruesearchStatusDataInput;
 }
