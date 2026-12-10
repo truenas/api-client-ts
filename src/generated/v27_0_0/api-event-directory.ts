@@ -21,6 +21,7 @@ import type {
   SharingNFSRemovedEvent,
   SharingSMBRemovedEvent,
   UserRemovedEvent,
+  VMRemovedEvent,
   VMWareRemovedEvent,
 } from '../v25_10_0/api-types';
 import type {
@@ -74,6 +75,8 @@ import type {
   TruesearchStatusEventSourceEvent,
   UserAddedEvent,
   UserChangedEvent,
+  VMAddedEvent,
+  VMChangedEvent,
   VMWareAddedEvent,
   VMWareChangedEvent,
   ZPoolQueryAddedEvent,
@@ -221,6 +224,12 @@ export interface ApiEventDirectoryDelta {
     added: UserAddedEvent;
     changed: UserChangedEvent;
     removed: UserRemovedEvent;
+  };
+
+  'vm.query': {
+    added: VMAddedEvent;
+    changed: VMChangedEvent;
+    removed: VMRemovedEvent;
   };
 
   'vmware.query': {

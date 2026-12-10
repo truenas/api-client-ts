@@ -54,7 +54,6 @@ import type {
   KerberosKeytabQueryResultItem,
   KerberosKeytabUpdate,
   KeychainCredentialQueryResultItem,
-  KeychainCredentialRemoteSshHostKeyScanArgs,
   KeychainCredentialUpdateSSHCredentialsEntry,
   KeychainCredentialUpdateSSHKeyPairEntry,
   MegaCredentialsModel,
@@ -73,7 +72,6 @@ import type {
   PCloudCredentialsModel,
   PoolAttachment,
   PoolProcess,
-  PoolSnapshotCloneArgs,
   PrivilegeRolesQueryResultItem,
   PrivilegeUpdate,
   QueryOptionsModel,
@@ -89,7 +87,6 @@ import type {
   RsyncTaskUpdate,
   SFTPCredentialsModel,
   SSHKeyPair,
-  SharingSMBGetaclArgs,
   StaticRouteCreate,
   StaticRouteQueryResultItem,
   StaticRouteUpdate,
@@ -116,18 +113,13 @@ import type {
   ContainerDeviceUpdate,
   ContainerUpdate,
   CredentialsQueryResultItem,
-  DiskResetSedArgs,
-  DiskSetupSedArgs,
-  DiskUnlockSedArgs,
   GraphIdentifier,
   ISCSITargetExtentQueryResultItem,
   LXCConfigEntry,
   S3AccesskeyQueryResultItem,
   S3AccesskeyUpdate,
   S3CredentialsModel,
-  SMBShareAcl,
   SharingS3RecoverBucket,
-  SharingSMBSetaclArgs,
   TruecommandEntry,
   TwofactorOptions,
   UPSUpdate,
@@ -135,11 +127,7 @@ import type {
   ZFSResourceQuery,
   ZFSResourceSnapshotEntry,
   ZFSResourceSnapshotQuery,
-  ZfsTierRewriteJobCancelArgs,
   ZfsTierRewriteJobCreateArgs,
-  ZfsTierRewriteJobFailureEntry,
-  ZfsTierRewriteJobFailureQueryResultItem,
-  ZfsTierRewriteJobFailuresArgs,
   ZfsTierRewriteJobQueryArgs,
   ZfsTierRewriteJobQueryResultItem,
   ZfsTierRewriteJobRecoverArgs,
@@ -741,24 +729,9 @@ export interface ApiCallDirectoryDelta {
     response: DiskEntry;
   };
 
-  'disk.reset_sed': {
-    params: [disk_sed_reset: DiskResetSedArgs];
-    response: true;
-  };
-
-  'disk.setup_sed': {
-    params: [disk_sed_setup: DiskSetupSedArgs];
-    response: true;
-  };
-
   'disk.temperature_alerts': {
     params: [names: string[]];
     response: Alert[];
-  };
-
-  'disk.unlock_sed': {
-    params: [disk_sed_unlock: DiskUnlockSedArgs];
-    response: true;
   };
 
   'docker.config': {
@@ -963,11 +936,6 @@ export interface ApiCallDirectoryDelta {
     entity: KeychainCredentialEntry;
   };
 
-  'keychaincredential.remote_ssh_host_key_scan': {
-    params: [keychain_remote_ssh_host_key_scan: KeychainCredentialRemoteSshHostKeyScanArgs];
-    response: string;
-  };
-
   'keychaincredential.remote_ssh_semiautomatic_setup': {
     params: [data: KeychainCredentialRemoteSSHSemiautomaticSetup];
     response: SSHCredentialsEntry;
@@ -1111,11 +1079,6 @@ export interface ApiCallDirectoryDelta {
   'pool.dataset.update': {
     params: [id: string, data: PoolDatasetUpdate];
     response: PoolDatasetEntry;
-  };
-
-  'pool.snapshot.clone': {
-    params: [data: PoolSnapshotCloneArgs];
-    response: true;
   };
 
   'privilege.create': {
@@ -1358,11 +1321,6 @@ export interface ApiCallDirectoryDelta {
     response: SharingSMBEntry;
   };
 
-  'sharing.smb.getacl': {
-    params: [smb_getacl: SharingSMBGetaclArgs];
-    response: SMBShareAcl;
-  };
-
   'sharing.smb.path_compatibility_checks': {
     params: [paths: string[]];
     response: Record<string, FilesystemCompatibilityPathConsumer[]>;
@@ -1372,11 +1330,6 @@ export interface ApiCallDirectoryDelta {
     params: [filters?: QueryFilters<SharingSMBEntry>, options?: QueryOptions<SharingSMBEntry>];
     response: SharingSMBEntry[] | SharingSMBEntry | SharingSMBQueryResultItem[] | SharingSMBQueryResultItem | number;
     entity: SharingSMBEntry;
-  };
-
-  'sharing.smb.setacl': {
-    params: [smb_setacl: SharingSMBSetaclArgs];
-    response: SMBShareAcl;
   };
 
   'sharing.smb.update': {
@@ -1799,19 +1752,9 @@ export interface ApiCallDirectoryDelta {
     response: TierInfo;
   };
 
-  'zfs.tier.rewrite_job_cancel': {
-    params: [zfs_tier_rewrite_job_cancel: ZfsTierRewriteJobCancelArgs];
-    response: null;
-  };
-
   'zfs.tier.rewrite_job_create': {
     params: [zfs_tier_rewrite_job_create: ZfsTierRewriteJobCreateArgs];
     response: ZfsTierRewriteJobEntry;
-  };
-
-  'zfs.tier.rewrite_job_failures': {
-    params: [zfs_tier_rewrite_job_failures: ZfsTierRewriteJobFailuresArgs];
-    response: ZfsTierRewriteJobFailureEntry[] | ZfsTierRewriteJobFailureEntry | ZfsTierRewriteJobFailureQueryResultItem[] | ZfsTierRewriteJobFailureQueryResultItem | number;
   };
 
   'zfs.tier.rewrite_job_query': {

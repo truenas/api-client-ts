@@ -67,7 +67,7 @@ causes a change.
 | app.image.delete | call | introduced v25.10.0 |
 | app.image.dockerhub_rate_limit | call | introduced v25.10.0; changed v28.0.0 |
 | app.image.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
-| app.image.pull | job | introduced v25.10.0; changed v28.0.0 |
+| app.image.pull | job | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | app.image.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | app.ip_choices | call | introduced v25.10.0 |
 | app.ix_volume.exists | call | introduced v25.10.0 |
@@ -121,9 +121,9 @@ causes a change.
 | auth.twofactor.update | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | boot.attach | job | introduced v25.10.0 |
 | boot.detach | call | introduced v25.10.0 |
-| boot.environment.activate | call | introduced v25.10.0; changed v28.0.0 |
-| boot.environment.clone | call | introduced v25.10.0; changed v28.0.0 |
-| boot.environment.destroy | call | introduced v25.10.0; changed v28.0.0 |
+| boot.environment.activate | call | introduced v25.10.0; changed v27.0.0, v28.0.0 |
+| boot.environment.clone | call | introduced v25.10.0; changed v27.0.0, v28.0.0 |
+| boot.environment.destroy | call | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | boot.environment.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | boot.environment.keep | call | introduced v25.10.0; changed v28.0.0 |
 | boot.environment.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
@@ -249,12 +249,12 @@ causes a change.
 | disk.get_used | call | introduced v25.10.0 |
 | disk.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v27.1.0 (via referenced types) |
 | disk.query | event | introduced v25.10.0; changed v27.1.0 (via referenced types) |
-| disk.reset_sed | call | introduced v27.0.0; changed v28.0.0 |
-| disk.setup_sed | call | introduced v27.0.0; changed v28.0.0 |
+| disk.reset_sed | call | introduced v27.0.0 |
+| disk.setup_sed | call | introduced v27.0.0 |
 | disk.temperature_agg | call | introduced v25.10.0 |
 | disk.temperature_alerts | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | disk.temperatures | call | introduced v25.10.0 |
-| disk.unlock_sed | call | introduced v27.0.0; changed v28.0.0 |
+| disk.unlock_sed | call | introduced v27.0.0 |
 | disk.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v27.1.0 (via referenced types) |
 | disk.wipe | job | introduced v25.10.0 |
 | dns.query | call | introduced v25.10.0 |
@@ -313,17 +313,17 @@ causes a change.
 | filesystem.acltemplate.query | call | introduced v25.10.0 |
 | filesystem.acltemplate.query | event | introduced v25.10.0 |
 | filesystem.acltemplate.update | call | introduced v25.10.0 |
-| filesystem.chown | job | introduced v25.10.0; changed v28.0.0 |
+| filesystem.chown | job | introduced v25.10.0; changed v27.0.0 |
 | filesystem.file_tail_follow | event | introduced v25.10.0 |
 | filesystem.get | job | introduced v25.10.0 |
 | filesystem.get_zfs_attributes | call | introduced v25.10.0 |
 | filesystem.getacl | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | filesystem.listdir | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
-| filesystem.mkdir | call | introduced v25.10.0; changed v28.0.0 |
+| filesystem.mkdir | call | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | filesystem.put | job | introduced v25.10.0 |
 | filesystem.set_zfs_attributes | job | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | filesystem.setacl | job | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
-| filesystem.setperm | job | introduced v25.10.0; changed v28.0.0 |
+| filesystem.setperm | job | introduced v25.10.0; changed v27.0.0 |
 | filesystem.stat | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | filesystem.statfs | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | ftp.config | call | introduced v25.10.0 |
@@ -453,7 +453,7 @@ causes a change.
 | keychaincredential.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | keychaincredential.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | keychaincredential.query | event | introduced v25.10.0 |
-| keychaincredential.remote_ssh_host_key_scan | call | introduced v25.10.0; changed v28.0.0 |
+| keychaincredential.remote_ssh_host_key_scan | call | introduced v25.10.0; changed v27.0.0 |
 | keychaincredential.remote_ssh_semiautomatic_setup | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | keychaincredential.setup_ssh_connection | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | keychaincredential.update | call | introduced v25.10.0; changed v28.0.0 |
@@ -553,7 +553,7 @@ causes a change.
 | pool.dataset.unlock | job | introduced v25.10.0 |
 | pool.dataset.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | pool.ddt_prefetch | job | introduced v25.10.0 |
-| pool.ddt_prune | job | introduced v25.10.0; changed v28.0.0 |
+| pool.ddt_prune | job | introduced v25.10.0; changed v27.0.0 |
 | pool.detach | call | introduced v25.10.0 |
 | pool.expand | job | introduced v25.10.0 |
 | pool.export | job | introduced v25.10.0 |
@@ -584,7 +584,7 @@ causes a change.
 | pool.scrub.run | call | introduced v25.10.0 |
 | pool.scrub.scrub | job | introduced v25.10.0; changed v27.0.0 |
 | pool.scrub.update | call | introduced v25.10.0 |
-| pool.snapshot.clone | call | introduced v25.10.0; changed v28.0.0 |
+| pool.snapshot.clone | call | introduced v25.10.0; changed v27.0.0 |
 | pool.snapshot.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | pool.snapshot.delete | call | introduced v25.10.0 |
 | pool.snapshot.get_instance | call | introduced v25.10.0 |
@@ -702,12 +702,12 @@ causes a change.
 | sharing.smb.create | call | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types), v28.0.0 |
 | sharing.smb.delete | call | introduced v25.10.0 |
 | sharing.smb.get_instance | call | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types), v28.0.0 (via referenced types) |
-| sharing.smb.getacl | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
+| sharing.smb.getacl | call | introduced v25.10.0; changed v27.0.0 |
 | sharing.smb.path_compatibility_checks | call | introduced v28.0.0 |
 | sharing.smb.presets | call | introduced v25.10.0 |
 | sharing.smb.query | call | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types), v28.0.0 (via referenced types) |
 | sharing.smb.query | event | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types) |
-| sharing.smb.setacl | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
+| sharing.smb.setacl | call | introduced v25.10.0; changed v27.0.0 |
 | sharing.smb.share_precheck | call | introduced v25.10.0 |
 | sharing.smb.update | call | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types), v28.0.0 |
 | sharing.webshare.create | call | introduced v27.0.0; changed v28.0.0 |
@@ -869,7 +869,7 @@ causes a change.
 | vm.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | vm.delete | call | introduced v25.10.0; changed v27.0.0 |
 | vm.device.bind_choices | call | introduced v25.10.0; changed v28.0.0 |
-| vm.device.convert | job | introduced v25.10.0; changed v28.0.0 |
+| vm.device.convert | job | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | vm.device.create | call | introduced v25.10.0; changed v28.0.0 |
 | vm.device.delete | call | introduced v25.10.0 |
 | vm.device.disk_choices | call | introduced v25.10.0; changed v28.0.0 |
@@ -903,7 +903,7 @@ causes a change.
 | vm.port_wizard | call | introduced v25.10.0; changed v28.0.0 |
 | vm.poweroff | call | introduced v25.10.0 |
 | vm.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
-| vm.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| vm.query | event | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | vm.random_mac | call | introduced v25.10.0 |
 | vm.reset | call | introduced v28.0.0 |
 | vm.resolution_choices | call | introduced v25.10.0 |
@@ -972,13 +972,13 @@ causes a change.
 | zfs.resource.userspace.set | call | introduced v28.0.0 |
 | zfs.tier.config | call | introduced v27.0.0 |
 | zfs.tier.dataset_set_tier | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
-| zfs.tier.rewrite_job_cancel | call | introduced v27.0.0; changed v28.0.0 |
-| zfs.tier.rewrite_job_create | call | introduced v27.0.0; changed v28.0.0 |
-| zfs.tier.rewrite_job_failures | call | introduced v27.0.0; changed v28.0.0 |
+| zfs.tier.rewrite_job_cancel | call | introduced v27.0.0 |
+| zfs.tier.rewrite_job_create | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
+| zfs.tier.rewrite_job_failures | call | introduced v27.0.0 |
 | zfs.tier.rewrite_job_query | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
 | zfs.tier.rewrite_job_query | event | introduced v27.0.0 |
-| zfs.tier.rewrite_job_recover | call | introduced v27.0.0; changed v28.0.0 |
-| zfs.tier.rewrite_job_status | call | introduced v27.0.0; changed v28.0.0 |
+| zfs.tier.rewrite_job_recover | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
+| zfs.tier.rewrite_job_status | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
 | zfs.tier.rewrite_job_status | event | introduced v27.0.0 |
 | zfs.tier.update | call | introduced v27.0.0 |
 | zpool.query | call | introduced v27.0.0 |
@@ -2308,12 +2308,12 @@ causes a change.
 | Vendor | type | introduced v25.10.0 |
 | Versioning | type | introduced v27.0.0 |
 | VictorOpsServiceModel | type | introduced v25.10.0 |
-| VMAddedEvent | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| VMAddedEvent | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | VMBootloaderOptions | type | introduced v28.0.0 |
 | VMBootloaderOptionsResult | type | introduced v25.10.0; removed v28.0.0 |
 | VMBootloaderOvmfChoicesResult | type | introduced v25.10.0; removed v28.0.0 |
 | VMCDROMDevice | type | introduced v25.10.0 |
-| VMChangedEvent | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| VMChangedEvent | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | VMCpuModelChoicesResult | type | introduced v25.10.0; removed v28.0.0 |
 | VMCreate | type | introduced v28.0.0 |
 | VMCreateArgs | type | introduced v25.10.0; changed v27.0.0; removed v28.0.0 |
@@ -2353,7 +2353,7 @@ causes a change.
 | VMDisplayDeviceInfo | type | introduced v28.0.0 |
 | VMDisplayWebURIOptions | type | introduced v28.0.0 |
 | VMEntry | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
-| VMEntryInput | type | introduced v25.10.0; changed v28.0.0 |
+| VMEntryInput | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | VMFlags | type | introduced v28.0.0 |
 | VMFlagsResult | type | introduced v25.10.0; removed v28.0.0 |
 | VMGetDisplayWebUri | type | introduced v28.0.0 |

@@ -9,10 +9,7 @@ import type {
   AppRollbackOptions,
   AppUpdate,
   CertificateUpdate,
-  FilesystemChownArgs,
-  FilesystemSetpermArgs,
   KMIPEntry,
-  PoolDdtPruneArgs,
   TunableCreate,
   TunableUpdate,
   ZFSFileAttrsData,
@@ -141,11 +138,6 @@ export interface ApiJobDirectoryDelta {
     response: DockerEntry;
   };
 
-  'filesystem.chown': {
-    params: [filesystem_chown: FilesystemChownArgs];
-    response: null;
-  };
-
   'filesystem.set_zfs_attributes': {
     params: [data: FilesystemSetZfsAttributesData];
     response: ZFSFileAttrsData;
@@ -154,11 +146,6 @@ export interface ApiJobDirectoryDelta {
   'filesystem.setacl': {
     params: [filesystem_acl: FilesystemSetaclArgs];
     response: NFS4ACLResult | POSIXACLResult | DISABLED_ACLResult;
-  };
-
-  'filesystem.setperm': {
-    params: [filesystem_setperm: FilesystemSetpermArgs];
-    response: null;
   };
 
   'kmip.update': {
@@ -174,11 +161,6 @@ export interface ApiJobDirectoryDelta {
   'pool.create': {
     params: [data: PoolCreate];
     response: PoolEntry;
-  };
-
-  'pool.ddt_prune': {
-    params: [options: PoolDdtPruneArgs];
-    response: null;
   };
 
   'replication.run_onetime': {

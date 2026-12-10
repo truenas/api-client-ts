@@ -122,6 +122,8 @@ import type {
   UsedPorts,
   UserTwofactorConfigEntry,
   VMDeviceEntry,
+  VMDeviceEntryInput,
+  VMStatusInput,
   VMWareEntryStateStateInput,
   Volblocksize,
   WebDavCredentialsModel,
@@ -4142,6 +4144,49 @@ export interface UserUpdate {
   home_mode?: string;
   password?: string | null;
   random_password?: boolean;
+}
+export interface VMAddedEvent {
+  id: number;
+  fields: VMEntryInput;
+}
+export interface VMEntryInput {
+  command_line_args?: string;
+  cpu_mode?: "CUSTOM" | "HOST-MODEL" | "HOST-PASSTHROUGH";
+  cpu_model?: string | null;
+  name: string;
+  description?: string;
+  vcpus?: number;
+  cores?: number;
+  threads?: number;
+  cpuset?: string | null;
+  nodeset?: string | null;
+  enable_cpu_topology_extension?: boolean;
+  pin_vcpus?: boolean;
+  suspend_on_snapshot?: boolean;
+  trusted_platform_module?: boolean;
+  memory: number;
+  min_memory?: number | null;
+  hyperv_enlightenments?: boolean;
+  bootloader?: Bootloader;
+  bootloader_ovmf?: string;
+  autostart?: boolean;
+  hide_from_msr?: boolean;
+  ensure_display_device?: boolean;
+  video_model?: "QXL" | "VGA" | "VIRTIO";
+  time?: Time;
+  shutdown_timeout?: number;
+  arch_type?: string | null;
+  machine_type?: string | null;
+  uuid: string;
+  devices: VMDeviceEntryInput[];
+  display_available: boolean;
+  id: number;
+  status: VMStatusInput | null;
+  enable_secure_boot?: boolean;
+}
+export interface VMChangedEvent {
+  id: number;
+  fields: VMEntryInput;
 }
 export interface VMCreateArgs {
   command_line_args?: string;

@@ -23,6 +23,10 @@ import type {
   AuthRespOTPRequired,
   AzureBlobCredentialsModel,
   B2CredentialsModel,
+  BootEnvironmentActivateArgs,
+  BootEnvironmentCloneArgs,
+  BootEnvironmentDestroyArgs,
+  BootEnvironmentEntry,
   BoxCredentialsModel,
   CatalogAppVersionDetails,
   CatalogEntry,
@@ -36,6 +40,8 @@ import type {
   DropboxCredentialsModel,
   FTPCredentialsModel,
   FailoverRebootInfo,
+  FilesystemDirEntry,
+  FilesystemMkdirArgs,
   GoogleCloudStorageCredentialsModel,
   GoogleDriveCredentialsModel,
   GooglePhotosCredentialsModel,
@@ -44,6 +50,7 @@ import type {
   InterfaceCreate,
   IscsiExtentCreate,
   IscsiExtentUpdate,
+  KeychainCredentialRemoteSshHostKeyScanArgs,
   MegaCredentialsModel,
   NVMetHostSubsysCreate,
   NVMetHostSubsysUpdate,
@@ -58,6 +65,7 @@ import type {
   PoolDatasetProjectQuota,
   PoolDatasetUpdate,
   PoolDatasetUserGroupQuota,
+  PoolSnapshotCloneArgs,
   PoolSnapshotCreateUpdateEntry,
   PoolSnapshotTaskCreate,
   PoolSnapshotTaskUpdate,
@@ -371,6 +379,21 @@ export interface ApiCallDirectoryDelta {
     response: AuthRespSuccess | AuthRespAuthErr | AuthRespExpired | AuthRespOTPRequired | AuthRespAuthRedirect | AuthRespDenied;
   };
 
+  'boot.environment.activate': {
+    params: [boot_environment_activate: BootEnvironmentActivateArgs];
+    response: BootEnvironmentEntry;
+  };
+
+  'boot.environment.clone': {
+    params: [boot_environment_clone: BootEnvironmentCloneArgs];
+    response: BootEnvironmentEntry;
+  };
+
+  'boot.environment.destroy': {
+    params: [boot_environment_destroy: BootEnvironmentDestroyArgs];
+    response: null;
+  };
+
   'boot.get_state': {
     params: [];
     response: BootGetState;
@@ -569,12 +592,12 @@ export interface ApiCallDirectoryDelta {
   };
 
   'disk.reset_sed': {
-    params: [disk_sed_reset?: DiskResetSedArgs];
+    params: [disk_sed_reset: DiskResetSedArgs];
     response: true;
   };
 
   'disk.setup_sed': {
-    params: [disk_sed_setup?: DiskSetupSedArgs];
+    params: [disk_sed_setup: DiskSetupSedArgs];
     response: true;
   };
 
@@ -584,7 +607,7 @@ export interface ApiCallDirectoryDelta {
   };
 
   'disk.unlock_sed': {
-    params: [disk_sed_unlock?: DiskUnlockSedArgs];
+    params: [disk_sed_unlock: DiskUnlockSedArgs];
     response: true;
   };
 
@@ -606,6 +629,11 @@ export interface ApiCallDirectoryDelta {
   'filesystem.acltemplate.by_path': {
     params: [filesystem_acl?: ACLTemplateByPathArgs];
     response: ACLTemplateEntry[];
+  };
+
+  'filesystem.mkdir': {
+    params: [filesystem_mkdir: FilesystemMkdirArgs];
+    response: FilesystemDirEntry;
   };
 
   'interface.available_fec_modes': {
@@ -674,6 +702,11 @@ export interface ApiCallDirectoryDelta {
   'iscsi.global.update': {
     params: [iscsi_update?: ISCSIGlobalUpdateArgs];
     response: ISCSIGlobalEntry;
+  };
+
+  'keychaincredential.remote_ssh_host_key_scan': {
+    params: [keychain_remote_ssh_host_key_scan: KeychainCredentialRemoteSshHostKeyScanArgs];
+    response: string;
   };
 
   'lxc.bridge_choices': {
@@ -800,6 +833,11 @@ export interface ApiCallDirectoryDelta {
     params: [filters?: QueryFilters<PoolEntry>, options?: QueryOptions<PoolEntry>];
     response: PoolEntry[] | PoolEntry | PoolQueryResultItem[] | PoolQueryResultItem | number;
     entity: PoolEntry;
+  };
+
+  'pool.snapshot.clone': {
+    params: [data: PoolSnapshotCloneArgs];
+    response: true;
   };
 
   'pool.snapshot.create': {
@@ -1029,7 +1067,7 @@ export interface ApiCallDirectoryDelta {
   };
 
   'sharing.smb.getacl': {
-    params: [smb_getacl?: SharingSMBGetaclArgs];
+    params: [smb_getacl: SharingSMBGetaclArgs];
     response: SMBShareAcl;
   };
 
@@ -1040,7 +1078,7 @@ export interface ApiCallDirectoryDelta {
   };
 
   'sharing.smb.setacl': {
-    params: [smb_setacl?: SharingSMBSetaclArgs];
+    params: [smb_setacl: SharingSMBSetaclArgs];
     response: SMBShareAcl;
   };
 
@@ -1410,17 +1448,17 @@ export interface ApiCallDirectoryDelta {
   };
 
   'zfs.tier.rewrite_job_cancel': {
-    params: [zfs_tier_rewrite_job_cancel?: ZfsTierRewriteJobCancelArgs];
+    params: [zfs_tier_rewrite_job_cancel: ZfsTierRewriteJobCancelArgs];
     response: null;
   };
 
   'zfs.tier.rewrite_job_create': {
-    params: [zfs_tier_rewrite_job_create?: ZfsTierRewriteJobCreateArgs];
+    params: [zfs_tier_rewrite_job_create: ZfsTierRewriteJobCreateArgs];
     response: ZfsTierRewriteJobEntry;
   };
 
   'zfs.tier.rewrite_job_failures': {
-    params: [zfs_tier_rewrite_job_failures?: ZfsTierRewriteJobFailuresArgs];
+    params: [zfs_tier_rewrite_job_failures: ZfsTierRewriteJobFailuresArgs];
     response: ZfsTierRewriteJobFailureEntry[] | ZfsTierRewriteJobFailureEntry | ZfsTierRewriteJobFailureQueryResultItem[] | ZfsTierRewriteJobFailureQueryResultItem | number;
   };
 
@@ -1430,12 +1468,12 @@ export interface ApiCallDirectoryDelta {
   };
 
   'zfs.tier.rewrite_job_recover': {
-    params: [zfs_tier_rewrite_job_recover?: ZfsTierRewriteJobRecoverArgs];
+    params: [zfs_tier_rewrite_job_recover: ZfsTierRewriteJobRecoverArgs];
     response: ZfsTierRewriteJobEntry;
   };
 
   'zfs.tier.rewrite_job_status': {
-    params: [zfs_tier_rewrite_job_status?: ZfsTierRewriteJobStatusArgs];
+    params: [zfs_tier_rewrite_job_status: ZfsTierRewriteJobStatusArgs];
     response: ZfsTierRewriteJobStatusEntry;
   };
 
