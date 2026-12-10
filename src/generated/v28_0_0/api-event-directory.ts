@@ -7,19 +7,64 @@ import type { ApiEventDirectory as PreviousApiEventDirectory } from '../v27_1_0/
 
 import type {
   AlertListRemovedEvent,
+  AlertServiceRemovedEvent,
+  ApiKeyRemovedEvent,
+  BootEnvironmentRemovedEvent,
+  CertificateRemovedEvent,
+  DNSAuthenticatorRemovedEvent,
+  GroupRemovedEvent,
+  ISCSIPortalRemovedEvent,
   InterfaceRemovedEvent,
+  KerberosKeytabRemovedEvent,
+  NVMetHostSubsysRemovedEvent,
+  NVMetNamespaceRemovedEvent,
+  NVMetPortSubsysRemovedEvent,
+  NVMetSubsysRemovedEvent,
   PoolScrubRemovedEvent,
+  PrivilegeRemovedEvent,
+  ReportingExportsRemovedEvent,
+  StaticRouteRemovedEvent,
   VMDeviceRemovedEvent,
   VMRemovedEvent,
 } from '../v25_10_0/api-types';
 import type {
   AlertListAddedEvent,
   AlertListChangedEvent,
+  AlertServiceAddedEvent,
+  AlertServiceChangedEvent,
+  ApiKeyAddedEvent,
+  ApiKeyChangedEvent,
+  BootEnvironmentAddedEvent,
+  BootEnvironmentChangedEvent,
+  CertificateAddedEvent,
+  CertificateChangedEvent,
+  DNSAuthenticatorAddedEvent,
+  DNSAuthenticatorChangedEvent,
   DockerStateChangedEvent,
+  GroupAddedEvent,
+  GroupChangedEvent,
+  ISCSIPortalAddedEvent,
+  ISCSIPortalChangedEvent,
   InterfaceAddedEvent,
   InterfaceChangedEvent,
+  KerberosKeytabAddedEvent,
+  KerberosKeytabChangedEvent,
+  NVMetHostSubsysAddedEvent,
+  NVMetHostSubsysChangedEvent,
+  NVMetNamespaceAddedEvent,
+  NVMetNamespaceChangedEvent,
+  NVMetPortSubsysAddedEvent,
+  NVMetPortSubsysChangedEvent,
+  NVMetSubsysAddedEvent,
+  NVMetSubsysChangedEvent,
   PoolScrubAddedEvent,
   PoolScrubChangedEvent,
+  PrivilegeAddedEvent,
+  PrivilegeChangedEvent,
+  ReportingExportsAddedEvent,
+  ReportingExportsChangedEvent,
+  StaticRouteAddedEvent,
+  StaticRouteChangedEvent,
   VMAddedEvent,
   VMChangedEvent,
   VMDeviceAddedEvent,
@@ -34,14 +79,50 @@ import type {
 
 /** Entries added or changed in this version (directly, or through a referenced type). */
 export interface ApiEventDirectoryDelta {
+  'acme.dns.authenticator.query': {
+    added: DNSAuthenticatorAddedEvent;
+    changed: DNSAuthenticatorChangedEvent;
+    removed: DNSAuthenticatorRemovedEvent;
+  };
+
   'alert.list': {
     added: AlertListAddedEvent;
     changed: AlertListChangedEvent;
     removed: AlertListRemovedEvent;
   };
 
+  'alertservice.query': {
+    added: AlertServiceAddedEvent;
+    changed: AlertServiceChangedEvent;
+    removed: AlertServiceRemovedEvent;
+  };
+
+  'api_key.query': {
+    added: ApiKeyAddedEvent;
+    changed: ApiKeyChangedEvent;
+    removed: ApiKeyRemovedEvent;
+  };
+
+  'boot.environment.query': {
+    added: BootEnvironmentAddedEvent;
+    changed: BootEnvironmentChangedEvent;
+    removed: BootEnvironmentRemovedEvent;
+  };
+
+  'certificate.query': {
+    added: CertificateAddedEvent;
+    changed: CertificateChangedEvent;
+    removed: CertificateRemovedEvent;
+  };
+
   'docker.state': {
     changed: DockerStateChangedEvent;
+  };
+
+  'group.query': {
+    added: GroupAddedEvent;
+    changed: GroupChangedEvent;
+    removed: GroupRemovedEvent;
   };
 
   'interface.query': {
@@ -50,10 +131,64 @@ export interface ApiEventDirectoryDelta {
     removed: InterfaceRemovedEvent;
   };
 
+  'iscsi.portal.query': {
+    added: ISCSIPortalAddedEvent;
+    changed: ISCSIPortalChangedEvent;
+    removed: ISCSIPortalRemovedEvent;
+  };
+
+  'kerberos.keytab.query': {
+    added: KerberosKeytabAddedEvent;
+    changed: KerberosKeytabChangedEvent;
+    removed: KerberosKeytabRemovedEvent;
+  };
+
+  'nvmet.host_subsys.query': {
+    added: NVMetHostSubsysAddedEvent;
+    changed: NVMetHostSubsysChangedEvent;
+    removed: NVMetHostSubsysRemovedEvent;
+  };
+
+  'nvmet.namespace.query': {
+    added: NVMetNamespaceAddedEvent;
+    changed: NVMetNamespaceChangedEvent;
+    removed: NVMetNamespaceRemovedEvent;
+  };
+
+  'nvmet.port_subsys.query': {
+    added: NVMetPortSubsysAddedEvent;
+    changed: NVMetPortSubsysChangedEvent;
+    removed: NVMetPortSubsysRemovedEvent;
+  };
+
+  'nvmet.subsys.query': {
+    added: NVMetSubsysAddedEvent;
+    changed: NVMetSubsysChangedEvent;
+    removed: NVMetSubsysRemovedEvent;
+  };
+
   'pool.scrub.query': {
     added: PoolScrubAddedEvent;
     changed: PoolScrubChangedEvent;
     removed: PoolScrubRemovedEvent;
+  };
+
+  'privilege.query': {
+    added: PrivilegeAddedEvent;
+    changed: PrivilegeChangedEvent;
+    removed: PrivilegeRemovedEvent;
+  };
+
+  'reporting.exporters.query': {
+    added: ReportingExportsAddedEvent;
+    changed: ReportingExportsChangedEvent;
+    removed: ReportingExportsRemovedEvent;
+  };
+
+  'staticroute.query': {
+    added: StaticRouteAddedEvent;
+    changed: StaticRouteChangedEvent;
+    removed: StaticRouteRemovedEvent;
   };
 
   'vm.device.query': {

@@ -569,12 +569,12 @@ export interface ApiCallDirectoryDelta {
   };
 
   'disk.reset_sed': {
-    params: [disk_sed_reset: DiskResetSedArgs];
+    params: [disk_sed_reset?: DiskResetSedArgs];
     response: true;
   };
 
   'disk.setup_sed': {
-    params: [disk_sed_setup: DiskSetupSedArgs];
+    params: [disk_sed_setup?: DiskSetupSedArgs];
     response: true;
   };
 
@@ -584,7 +584,7 @@ export interface ApiCallDirectoryDelta {
   };
 
   'disk.unlock_sed': {
-    params: [disk_sed_unlock: DiskUnlockSedArgs];
+    params: [disk_sed_unlock?: DiskUnlockSedArgs];
     response: true;
   };
 
@@ -1029,7 +1029,7 @@ export interface ApiCallDirectoryDelta {
   };
 
   'sharing.smb.getacl': {
-    params: [smb_getacl: SharingSMBGetaclArgs];
+    params: [smb_getacl?: SharingSMBGetaclArgs];
     response: SMBShareAcl;
   };
 
@@ -1040,7 +1040,7 @@ export interface ApiCallDirectoryDelta {
   };
 
   'sharing.smb.setacl': {
-    params: [smb_setacl: SharingSMBSetaclArgs];
+    params: [smb_setacl?: SharingSMBSetaclArgs];
     response: SMBShareAcl;
   };
 
@@ -1410,17 +1410,17 @@ export interface ApiCallDirectoryDelta {
   };
 
   'zfs.tier.rewrite_job_cancel': {
-    params: [zfs_tier_rewrite_job_cancel: ZfsTierRewriteJobCancelArgs];
+    params: [zfs_tier_rewrite_job_cancel?: ZfsTierRewriteJobCancelArgs];
     response: null;
   };
 
   'zfs.tier.rewrite_job_create': {
-    params: [zfs_tier_rewrite_job_create: ZfsTierRewriteJobCreateArgs];
+    params: [zfs_tier_rewrite_job_create?: ZfsTierRewriteJobCreateArgs];
     response: ZfsTierRewriteJobEntry;
   };
 
   'zfs.tier.rewrite_job_failures': {
-    params: [zfs_tier_rewrite_job_failures: ZfsTierRewriteJobFailuresArgs];
+    params: [zfs_tier_rewrite_job_failures?: ZfsTierRewriteJobFailuresArgs];
     response: ZfsTierRewriteJobFailureEntry[] | ZfsTierRewriteJobFailureEntry | ZfsTierRewriteJobFailureQueryResultItem[] | ZfsTierRewriteJobFailureQueryResultItem | number;
   };
 
@@ -1430,12 +1430,12 @@ export interface ApiCallDirectoryDelta {
   };
 
   'zfs.tier.rewrite_job_recover': {
-    params: [zfs_tier_rewrite_job_recover: ZfsTierRewriteJobRecoverArgs];
+    params: [zfs_tier_rewrite_job_recover?: ZfsTierRewriteJobRecoverArgs];
     response: ZfsTierRewriteJobEntry;
   };
 
   'zfs.tier.rewrite_job_status': {
-    params: [zfs_tier_rewrite_job_status: ZfsTierRewriteJobStatusArgs];
+    params: [zfs_tier_rewrite_job_status?: ZfsTierRewriteJobStatusArgs];
     response: ZfsTierRewriteJobStatusEntry;
   };
 

@@ -5661,6 +5661,39 @@ export type SharingSmbLegacyOptInput2 = LegacyOptInput;
  * field, so it is an alias of it. See `src/generated-hand-maintained.spec.ts`.
  * ───────────────────────────────────────────────────────────────────────────*/
 export type PoolScrubEntryInput = PoolScrubEntry;
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * Event payload "Input" names — HAND-MAINTAINED, as PoolScrubEntryInput is.
+ *
+ * The 2026-12-10 master dump splits these models' input and output schemas,
+ * and the dump gives every version's events master's models, so this version's
+ * event arms come back naming their payloads `<Model>Input` (and, where two
+ * namespaces carry the same model, `<Namespace><Model>Input` / `...Input2`).
+ * v27.0.0 / v27.1.0 re-export those names from here.
+ *
+ * The shape the dump gives under each name is the frozen model's, field for
+ * field, so each is an alias of it. See `src/generated-hand-maintained.spec.ts`.
+ * ───────────────────────────────────────────────────────────────────────────*/
+export type AcmeDnsAuthenticatorOVHSchemaInput = OVHSchema;
+export type AcmeDnsAuthenticatorOVHSchemaInput2 = OVHSchema;
+export type AlertServiceEntryInput = AlertServiceEntry;
+export type AlertserviceAWSSNSServiceModelInput = AWSSNSServiceModel;
+export type AlertserviceAWSSNSServiceModelInput2 = AWSSNSServiceModel;
+export type AlertserviceInfluxDBServiceModelInput = InfluxDBServiceModel;
+export type AlertserviceInfluxDBServiceModelInput2 = InfluxDBServiceModel;
+export type BootEnvironmentEntryInput = BootEnvironmentEntry;
+export type DNSAuthenticatorEntryInput = DNSAuthenticatorEntry;
+export type GroupEntryInput = GroupEntry;
+export type ISCSIPortalEntryInput = ISCSIPortalEntry;
+export type IscsiPortalIPInfoInput = IscsiPortalIPInfo;
+export type KerberosKeytabEntryInput = KerberosKeytabEntry;
+export type NVMetPortSubsysEntryInput = NVMetPortSubsysEntry;
+export type NVMetSubsysEntryInput = NVMetSubsysEntry;
+export type PrivilegeEntryInput = PrivilegeEntry;
+export type ReportingExportersGraphiteExporterInput = GraphiteExporter;
+export type ReportingExportersGraphiteExporterInput2 = GraphiteExporter;
+export type ReportingExportsEntryInput = ReportingExportsEntry;
+export type StaticRouteEntryInput = StaticRouteEntry;
 export interface MailEntry {
   fromemail: string;
   fromname: string;

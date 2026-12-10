@@ -264,6 +264,32 @@ describe('the pool.scrub.query event payload', () => {
   });
 });
 
+describe('the event payload "Input" names of the 2026-12-10 dump', () => {
+  /**
+   * Master split these models' input and output schemas, and the dump gives
+   * 25.10's events master's models, so generation names 25.10's event payloads
+   * `<Model>Input` and v27.0.0 / v27.1.0 re-export them from 25.10. The frozen
+   * file keeps the correct shapes, so each name is an alias of its model.
+   */
+  it('names the shapes this version sends', () => {
+    expectTypeOf<v25_10_0.BootEnvironmentEntryInput>().toEqualTypeOf<v25_10_0.BootEnvironmentEntry>();
+    expectTypeOf<v25_10_0.GroupEntryInput>().toEqualTypeOf<v25_10_0.GroupEntry>();
+    expectTypeOf<v25_10_0.PrivilegeEntryInput>().toEqualTypeOf<v25_10_0.PrivilegeEntry>();
+    expectTypeOf<v25_10_0.AlertServiceEntryInput>().toEqualTypeOf<v25_10_0.AlertServiceEntry>();
+    expectTypeOf<v25_10_0.AlertserviceAWSSNSServiceModelInput2>().toEqualTypeOf<v25_10_0.AWSSNSServiceModel>();
+    expectTypeOf<v25_10_0.AcmeDnsAuthenticatorOVHSchemaInput>().toEqualTypeOf<v25_10_0.OVHSchema>();
+    expectTypeOf<v25_10_0.ReportingExportersGraphiteExporterInput2>().toEqualTypeOf<v25_10_0.GraphiteExporter>();
+  });
+
+  it('carries the aliases to every version of the 25.10 chain', () => {
+    expectTypeOf<v25_10_1.GroupEntryInput>().toEqualTypeOf<v25_10_1.GroupEntry>();
+    expectTypeOf<v25_10_2.GroupEntryInput>().toEqualTypeOf<v25_10_2.GroupEntry>();
+    expectTypeOf<v25_10_3.GroupEntryInput>().toEqualTypeOf<v25_10_3.GroupEntry>();
+    expectTypeOf<v25_10_4.GroupEntryInput>().toEqualTypeOf<v25_10_4.GroupEntry>();
+    expectTypeOf<v25_10_5.GroupEntryInput>().toEqualTypeOf<v25_10_5.GroupEntry>();
+  });
+});
+
 describe('the pool.dataset event payload', () => {
   /**
    * The dump gives every version's events master's models, so v25.10's

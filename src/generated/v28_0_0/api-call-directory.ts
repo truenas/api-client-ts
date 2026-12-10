@@ -11,6 +11,11 @@ import type {
 } from '../shared/query-types';
 
 import type {
+  ApiKeyUpdate,
+  AppAvailableItemQueryResultItem,
+  AppContainerIDOptions,
+  AppLatestItemQueryResultItem,
+  AppUpdate,
   AppsIxVolumeEntry,
   AuditUpdate,
   AuthRespAuthErr,
@@ -19,77 +24,152 @@ import type {
   AuthRespOTPRequired,
   AzureBlobCredentialsModel,
   B2CredentialsModel,
-  BootEnvironmentEntry,
+  BootEnvironmentQueryResultItem,
   BoxCredentialsModel,
+  CertificateQueryResultItem,
   CloudBackupCreate,
   CloudBackupUpdate,
   CloudSyncCreate,
   CloudSyncUpdate,
-  DNSAuthenticatorEntry,
+  DeviceGetInfoDisk,
+  DeviceGetInfoOther,
   DropboxCredentialsModel,
   Enclosure2SetSlotStatusArgs,
   FTPCredentialsModel,
   FTPEntry,
+  GPUInfo,
   GoogleCloudStorageCredentialsModel,
   GoogleDriveCredentialsModel,
   GooglePhotosCredentialsModel,
+  GroupQueryResultItem,
   HTTPCredentialsModel,
   HubicCredentialsModel,
-  KeychainCredentialCreateSSHCredentialsEntry,
-  KeychainCredentialCreateSSHKeyPairEntry,
-  KeychainCredentialEntry,
+  ISCSITargetQueryResultItem,
+  IscsiExtentCreate,
+  IscsiExtentUpdate,
+  IscsiPortalCreate,
+  IscsiPortalUpdate,
+  IscsiTargetCreate,
+  IscsiTargetUpdate,
+  KerberosKeytabQueryResultItem,
+  KerberosKeytabUpdate,
+  KeychainCredentialQueryResultItem,
+  KeychainCredentialRemoteSshHostKeyScanArgs,
   KeychainCredentialUpdateSSHCredentialsEntry,
   KeychainCredentialUpdateSSHKeyPairEntry,
   MegaCredentialsModel,
   NFSEntry,
+  NVMetHostSubsysCreate,
+  NVMetHostSubsysUpdate,
+  NVMetNamespaceUpdate,
+  NVMetPortSubsysCreate,
+  NVMetPortSubsysUpdate,
+  NVMetSubsysCreate,
+  NVMetSubsysQueryResultItem,
+  NVMetSubsysUpdate,
+  NfsShareCreate,
+  NfsShareUpdate,
   OneDriveCredentialsModel,
   PCloudCredentialsModel,
   PoolAttachment,
   PoolProcess,
+  PoolSnapshotCloneArgs,
+  PrivilegeRolesQueryResultItem,
+  PrivilegeUpdate,
   QueryOptionsModel,
   ReplicationCountEligibleManualSnapshotsArgs,
+  ReplicationRestoreOptions,
+  ReplicationUpdate,
   ReportingEntry,
-  ReportingExportsEntry,
+  ReportingGraphsItemQueryResultItem,
+  ReportingNetdataGraphsItemQueryResultItem,
   ReportingQuery,
   RestoreOpts,
   RsyncTaskCreate,
   RsyncTaskUpdate,
   SFTPCredentialsModel,
   SSHKeyPair,
+  SharingSMBGetaclArgs,
+  StaticRouteCreate,
+  StaticRouteQueryResultItem,
+  StaticRouteUpdate,
   StorjIxCredentialsModelInput,
   SwiftCredentialsModel,
+  SystemGeneralUpdateArgs,
   TwoFactorAuthEntry,
   VMDeviceUpdate,
   WebDavCredentialsModel,
   YandexCredentialsModel,
 } from '../v25_10_0/api-types';
 import type {
+  ApiKeyQueryResultItem,
+  AppImageQueryResultItem,
   AuthApiKeyPlain,
   AuthOTPToken,
   AuthPasswordPlain,
   AuthRespDenied,
   AuthSCRAM,
   AuthTokenPlain,
+  CatalogUpdate,
+  CloudCredentialUpdate,
   ContainerDeviceEntry,
+  ContainerDeviceUpdate,
   ContainerUpdate,
-  DiskEntry,
+  CredentialsQueryResultItem,
+  DiskResetSedArgs,
+  DiskSetupSedArgs,
+  DiskUnlockSedArgs,
   GraphIdentifier,
+  ISCSITargetExtentQueryResultItem,
   LXCConfigEntry,
-  PoolDatasetEntry,
+  S3AccesskeyQueryResultItem,
+  S3AccesskeyUpdate,
   S3CredentialsModel,
+  SMBShareAcl,
+  SharingS3RecoverBucket,
+  SharingSMBSetaclArgs,
   TruecommandEntry,
   TwofactorOptions,
+  UPSUpdate,
   VMUpdate,
-  ZFSResourceEntry,
   ZFSResourceQuery,
   ZFSResourceSnapshotEntry,
   ZFSResourceSnapshotQuery,
+  ZfsTierRewriteJobCancelArgs,
+  ZfsTierRewriteJobCreateArgs,
+  ZfsTierRewriteJobFailureEntry,
+  ZfsTierRewriteJobFailureQueryResultItem,
+  ZfsTierRewriteJobFailuresArgs,
+  ZfsTierRewriteJobQueryArgs,
+  ZfsTierRewriteJobQueryResultItem,
+  ZfsTierRewriteJobRecoverArgs,
+  ZfsTierRewriteJobStatusArgs,
 } from '../v27_0_0/api-types';
 import type {
+  DiskEntry,
+  SMBUpdateArgs,
+  SharingS3Create,
+  SharingS3Update,
+  SmbShareCreate,
+  SmbShareUpdate,
+} from '../v27_1_0/api-types';
+import type {
   ACMEDNSAuthenticatorCreate,
+  ACMEDNSAuthenticatorUpdate,
   Alert,
+  AlertServiceCreate,
+  AlertServiceEntry,
+  AlertServiceQueryResultItem,
+  ApiKeyCreate,
+  ApiKeyEntry,
+  ApiKeyEntryWithKey,
+  AppAvailableItem,
+  AppContainerResponse,
+  AppCreate,
   AppEntry,
   AppImageDockerhubRateLimitInfo,
+  AppImageEntry,
+  AppLatestItem,
   AppQueryResultItem,
   AppUpgradeSummary,
   AppUpgradeSummaryOptions,
@@ -97,63 +177,139 @@ import type {
   AuditQuery,
   AuditQueryResultItem,
   AuditQueryResultItemQueryResultItem,
-  AuthMeResult,
+  AuthGenerateOnetimePassword,
   AuthRespScram,
   AuthRespSuccess,
+  AuthUserInfo,
   BootEnvironmentActivate,
   BootEnvironmentClone,
   BootEnvironmentDestroy,
+  BootEnvironmentEntry,
   BootEnvironmentKeep,
+  CatalogEntry,
+  CertificateEntry,
   CloudBackupEntry,
   CloudBackupQueryResultItem,
+  CloudCredentialCreate,
   CloudSyncEntry,
   CloudSyncListDirectory,
+  CloudSyncOptions,
   CloudSyncQueryResultItem,
   ContainerDeviceCreate,
   ContainerDeviceNicAttachChoices,
+  ContainerDeviceOptions,
   ContainerEntry,
   ContainerQueryResultItem,
+  CredentialsEntry,
   CredentialsVerifyData,
+  DISABLED_ACLResult,
+  DNSAuthenticatorEntry,
+  DNSAuthenticatorQueryResultItem,
+  DeviceDisk,
+  DirectoryServicesEntry,
   DockerBackupMap,
   DockerEntry,
   DockerStatusInfo,
   FTPUpdate,
+  FilesystemCompatibilityPathConsumer,
   FilesystemDirEntry,
   FilesystemDirQueryResultItem,
   FilesystemMkdirData,
   FilesystemStatData,
+  FilesystemStatfsData,
+  GroupEntry,
   GroupGetGroupObj,
   GroupGetGroupObjData,
+  ISCSIPortalEntry,
+  ISCSIPortalQueryResultItem,
+  ISCSITargetEntry,
+  ISCSITargetExtentEntry,
   InterfaceCreate,
   InterfaceEntry,
   InterfaceQueryResultItem,
   InterfaceUpdate,
+  KerberosKeytabCreate,
+  KerberosKeytabEntry,
+  KeychainCredentialCreateSSHCredentialsEntry,
+  KeychainCredentialCreateSSHKeyPairEntry,
+  KeychainCredentialEntry,
+  KeychainCredentialRemoteSSHSemiautomaticSetup,
   LXCConfigUpdate,
   MailEntry,
   MailUpdate,
+  NFS4ACLResult,
   NFSUpdate,
+  NVMetHostSubsysEntry,
+  NVMetHostSubsysQueryResultItem,
+  NVMetNamespaceCreate,
+  NVMetNamespaceEntry,
+  NVMetNamespaceQueryResultItem,
+  NVMetPortSubsysEntry,
+  NVMetPortSubsysQueryResultItem,
+  NVMetSubsysEntry,
+  POSIXACLResult,
   PoolDatasetChecksumChoicesResult,
   PoolDatasetCreateFilesystem,
   PoolDatasetCreateVolume,
+  PoolDatasetEntry,
+  PoolDatasetQueryResultItem,
   PoolDatasetUpdate,
+  PrivilegeCreate,
+  PrivilegeEntry,
+  PrivilegeQueryResultItem,
+  PrivilegeRolesEntry,
+  ReplicationCreate,
   ReplicationEligibleManualSnapshots,
+  ReplicationEntry,
+  ReplicationQueryResultItem,
+  ReportingExporterUpdate,
   ReportingExportsCreate,
+  ReportingExportsEntry,
+  ReportingExportsQueryResultItem,
   ReportingGetDataResponse,
+  ReportingGraphsItem,
+  ReportingNetdataGraphsItem,
   ReportingUpdate,
   RsyncTaskEntry,
+  RsyncTaskOptions,
   RsyncTaskQueryResultItem,
+  S3AccesskeyCreate,
+  S3AccesskeyEntry,
+  S3AccesskeyEntryWithSecret,
+  SMBEntry,
   SNMPEntry,
   SNMPUpdate,
+  SSHCredentialsEntry,
+  SerialInfo,
+  SetupSSHConnectionManual,
+  SetupSSHConnectionSemiautomatic,
+  SharingNFSEntry,
+  SharingNFSOptions,
+  SharingNFSQueryResultItem,
+  SharingS3Entry,
+  SharingS3Options,
+  SharingS3QueryResultItem,
+  SharingS3RecoverableBucket,
+  SharingS3RecoveredBucket,
+  SharingSMBEntry,
+  SharingSMBOptions,
+  SharingSMBQueryResultItem,
   SharingWebshareCreate,
   SharingWebshareEntry,
+  SharingWebshareOptions,
   SharingWebshareQueryResultItem,
   SharingWebshareUpdate,
+  StaticRouteEntry,
+  SysInfo,
+  SystemGeneralEntry,
+  TierInfo,
   TrueNASConnectEntry,
   TrueNASConnectUpdate,
   TruecommandUpdate,
   TunableEntry,
   TunableQueryResultItem,
   TwoFactorAuthUpdate,
+  UPSEntry,
   UserGetUserObj,
   UserGetUserObjData,
   UserRenew2FaSecret,
@@ -176,10 +332,12 @@ import type {
   VMGuestNetworkInterface,
   VMPortWizard,
   VMQueryResultItem,
+  VMStatus,
   VMVirtualizationDetails,
   WebUIDatasetDetailsEntry,
   ZFSResourceCreateArgsData,
   ZFSResourceEncryptionInheritArgsData,
+  ZFSResourceEntry,
   ZFSResourcePromoteArgsData,
   ZFSResourceRenameArgsData,
   ZFSResourceSetArgsData,
@@ -193,6 +351,9 @@ import type {
   ZFSResourceUserspaceEntry,
   ZFSResourceUserspaceQuery,
   ZFSResourceUserspaceSetArgsData,
+  ZfsTierDatasetSetTierArgs,
+  ZfsTierRewriteJobEntry,
+  ZfsTierRewriteJobStatusEntry,
 } from './api-types';
 
 /** Entries added or changed in this version (directly, or through a referenced type). */
@@ -202,9 +363,93 @@ export interface ApiCallDirectoryDelta {
     response: DNSAuthenticatorEntry;
   };
 
+  'acme.dns.authenticator.get_instance': {
+    params: [id: number, options?: QueryOptions<DNSAuthenticatorEntry>];
+    response: DNSAuthenticatorEntry;
+  };
+
+  'acme.dns.authenticator.query': {
+    params: [filters?: QueryFilters<DNSAuthenticatorEntry>, options?: QueryOptions<DNSAuthenticatorEntry>];
+    response: DNSAuthenticatorEntry[] | DNSAuthenticatorEntry | DNSAuthenticatorQueryResultItem[] | DNSAuthenticatorQueryResultItem | number;
+    entity: DNSAuthenticatorEntry;
+  };
+
+  'acme.dns.authenticator.update': {
+    params: [id: number, dns_authenticator_update: ACMEDNSAuthenticatorUpdate];
+    response: DNSAuthenticatorEntry;
+  };
+
   'alert.list': {
     params: [];
     response: Alert[];
+  };
+
+  'alertservice.create': {
+    params: [alert_service_create: AlertServiceCreate];
+    response: AlertServiceEntry;
+  };
+
+  'alertservice.get_instance': {
+    params: [id: number, options?: QueryOptions<AlertServiceEntry>];
+    response: AlertServiceEntry;
+  };
+
+  'alertservice.query': {
+    params: [filters?: QueryFilters<AlertServiceEntry>, options?: QueryOptions<AlertServiceEntry>];
+    response: AlertServiceEntry[] | AlertServiceEntry | AlertServiceQueryResultItem[] | AlertServiceQueryResultItem | number;
+    entity: AlertServiceEntry;
+  };
+
+  'alertservice.test': {
+    params: [alert_service_create: AlertServiceCreate];
+    response: boolean;
+  };
+
+  'alertservice.update': {
+    params: [id: number, alert_service_update: AlertServiceCreate];
+    response: AlertServiceEntry;
+  };
+
+  'api_key.create': {
+    params: [api_key_create: ApiKeyCreate];
+    response: ApiKeyEntryWithKey;
+  };
+
+  'api_key.get_instance': {
+    params: [id: number, options?: QueryOptions<ApiKeyEntry>];
+    response: ApiKeyEntry;
+  };
+
+  'api_key.my_keys': {
+    params: [];
+    response: ApiKeyEntry[];
+  };
+
+  'api_key.query': {
+    params: [filters?: QueryFilters<ApiKeyEntry>, options?: QueryOptions<ApiKeyEntry>];
+    response: ApiKeyEntry[] | ApiKeyEntry | ApiKeyQueryResultItem[] | ApiKeyQueryResultItem | number;
+    entity: ApiKeyEntry;
+  };
+
+  'api_key.update': {
+    params: [id: number, api_key_update: ApiKeyUpdate];
+    response: ApiKeyEntryWithKey | ApiKeyEntry;
+  };
+
+  'app.available': {
+    params: [filters?: QueryFilters<AppAvailableItem>, options?: QueryOptions<AppAvailableItem>];
+    response: AppAvailableItem[] | AppAvailableItem | AppAvailableItemQueryResultItem[] | AppAvailableItemQueryResultItem | number;
+    entity: AppAvailableItem;
+  };
+
+  'app.container_console_choices': {
+    params: [app_name: string];
+    response: AppContainerResponse;
+  };
+
+  'app.container_ids': {
+    params: [app_name: string, options?: AppContainerIDOptions];
+    response: AppContainerResponse;
   };
 
   'app.get_instance': {
@@ -217,15 +462,42 @@ export interface ApiCallDirectoryDelta {
     response: AppImageDockerhubRateLimitInfo;
   };
 
+  'app.image.get_instance': {
+    params: [id: string, options?: QueryOptions<AppImageEntry>];
+    response: AppImageEntry;
+  };
+
+  'app.image.query': {
+    params: [filters?: QueryFilters<AppImageEntry>, options?: QueryOptions<AppImageEntry>];
+    response: AppImageEntry[] | AppImageEntry | AppImageQueryResultItem[] | AppImageQueryResultItem | number;
+    entity: AppImageEntry;
+  };
+
   'app.ix_volume.get_instance': {
     params: [id: string, options?: QueryOptions<AppsIxVolumeEntry>];
     response: AppsIxVolumeEntry;
+  };
+
+  'app.latest': {
+    params: [filters?: QueryFilters<AppLatestItem>, options?: QueryOptions<AppLatestItem>];
+    response: AppLatestItem[] | AppLatestItem | AppLatestItemQueryResultItem[] | AppLatestItemQueryResultItem | number;
+    entity: AppLatestItem;
+  };
+
+  'app.path_compatibility_checks': {
+    params: [data: AppCreate | AppUpdate, app_name?: string | null];
+    response: Record<string, FilesystemCompatibilityPathConsumer[]>;
   };
 
   'app.query': {
     params: [filters?: QueryFilters<AppEntry>, options?: QueryOptions<AppEntry>];
     response: AppEntry[] | AppEntry | AppQueryResultItem[] | AppQueryResultItem | number;
     entity: AppEntry;
+  };
+
+  'app.similar': {
+    params: [app_name: string, train: string];
+    response: AppAvailableItem[];
   };
 
   'app.upgrade_summary': {
@@ -248,6 +520,11 @@ export interface ApiCallDirectoryDelta {
     response: AuditEntry;
   };
 
+  'auth.generate_onetime_password': {
+    params: [generate_single_use_password: AuthGenerateOnetimePassword];
+    response: string;
+  };
+
   'auth.login_ex': {
     params: [login_data: AuthApiKeyPlain | AuthPasswordPlain | AuthTokenPlain | AuthOTPToken | AuthSCRAM];
     response: AuthRespSuccess | AuthRespAuthErr | AuthRespExpired | AuthRespOTPRequired | AuthRespAuthRedirect | AuthRespScram | AuthRespDenied;
@@ -260,7 +537,7 @@ export interface ApiCallDirectoryDelta {
 
   'auth.me': {
     params: [];
-    response: AuthMeResult;
+    response: AuthUserInfo;
   };
 
   'auth.twofactor.update': {
@@ -283,9 +560,41 @@ export interface ApiCallDirectoryDelta {
     response: null;
   };
 
+  'boot.environment.get_instance': {
+    params: [id: string, options?: QueryOptions<BootEnvironmentEntry>];
+    response: BootEnvironmentEntry;
+  };
+
   'boot.environment.keep': {
     params: [boot_environment_destroy: BootEnvironmentKeep];
     response: BootEnvironmentEntry;
+  };
+
+  'boot.environment.query': {
+    params: [filters?: QueryFilters<BootEnvironmentEntry>, options?: QueryOptions<BootEnvironmentEntry>];
+    response: BootEnvironmentEntry[] | BootEnvironmentEntry | BootEnvironmentQueryResultItem[] | BootEnvironmentQueryResultItem | number;
+    entity: BootEnvironmentEntry;
+  };
+
+  'catalog.config': {
+    params: [];
+    response: CatalogEntry;
+  };
+
+  'catalog.update': {
+    params: [data: CatalogUpdate];
+    response: CatalogEntry;
+  };
+
+  'certificate.get_instance': {
+    params: [id: number, options?: QueryOptions<CertificateEntry>];
+    response: CertificateEntry;
+  };
+
+  'certificate.query': {
+    params: [filters?: QueryFilters<CertificateEntry>, options?: QueryOptions<CertificateEntry>];
+    response: CertificateEntry[] | CertificateEntry | CertificateQueryResultItem[] | CertificateQueryResultItem | number;
+    entity: CertificateEntry;
   };
 
   'cloud_backup.create': {
@@ -310,8 +619,29 @@ export interface ApiCallDirectoryDelta {
   };
 
   'cloudsync.create': {
-    params: [cloud_sync_create: CloudSyncCreate];
+    params: [cloud_sync_create: CloudSyncCreate, options?: CloudSyncOptions];
     response: CloudSyncEntry;
+  };
+
+  'cloudsync.credentials.create': {
+    params: [cloud_sync_credentials_create: CloudCredentialCreate];
+    response: CredentialsEntry;
+  };
+
+  'cloudsync.credentials.get_instance': {
+    params: [id: number, options?: QueryOptions<CredentialsEntry>];
+    response: CredentialsEntry;
+  };
+
+  'cloudsync.credentials.query': {
+    params: [filters?: QueryFilters<CredentialsEntry>, options?: QueryOptions<CredentialsEntry>];
+    response: CredentialsEntry[] | CredentialsEntry | CredentialsQueryResultItem[] | CredentialsQueryResultItem | number;
+    entity: CredentialsEntry;
+  };
+
+  'cloudsync.credentials.update': {
+    params: [id: number, cloud_sync_credentials_update: CloudCredentialUpdate];
+    response: CredentialsEntry;
   };
 
   'cloudsync.credentials.verify': {
@@ -329,6 +659,11 @@ export interface ApiCallDirectoryDelta {
     response: (Record<string, unknown>)[];
   };
 
+  'cloudsync.path_compatibility_checks': {
+    params: [paths: string[]];
+    response: Record<string, FilesystemCompatibilityPathConsumer[]>;
+  };
+
   'cloudsync.query': {
     params: [filters?: QueryFilters<CloudSyncEntry>, options?: QueryOptions<CloudSyncEntry>];
     response: CloudSyncEntry[] | CloudSyncEntry | CloudSyncQueryResultItem[] | CloudSyncQueryResultItem | number;
@@ -341,12 +676,12 @@ export interface ApiCallDirectoryDelta {
   };
 
   'cloudsync.update': {
-    params: [id: number, cloud_sync_update: CloudSyncUpdate];
+    params: [id: number, cloud_sync_update: CloudSyncUpdate, options?: CloudSyncOptions];
     response: CloudSyncEntry;
   };
 
   'container.device.create': {
-    params: [container_device_create: ContainerDeviceCreate];
+    params: [container_device_create: ContainerDeviceCreate, options?: ContainerDeviceOptions];
     response: ContainerDeviceEntry;
   };
 
@@ -358,6 +693,16 @@ export interface ApiCallDirectoryDelta {
   'container.device.nic_attach_choices': {
     params: [];
     response: ContainerDeviceNicAttachChoices;
+  };
+
+  'container.device.path_compatibility_checks': {
+    params: [paths: string[]];
+    response: Record<string, FilesystemCompatibilityPathConsumer[]>;
+  };
+
+  'container.device.update': {
+    params: [id: number, container_device_update: ContainerDeviceUpdate, options?: ContainerDeviceOptions];
+    response: ContainerDeviceEntry;
   };
 
   'container.get_instance': {
@@ -381,14 +726,39 @@ export interface ApiCallDirectoryDelta {
     response: ContainerEntry;
   };
 
+  'device.get_info': {
+    params: [data: DeviceGetInfoDisk | DeviceGetInfoOther];
+    response: Record<string, string> | Record<string, DeviceDisk> | SerialInfo[] | GPUInfo[];
+  };
+
+  'directoryservices.config': {
+    params: [];
+    response: DirectoryServicesEntry;
+  };
+
   'disk.get_instance': {
     params: [id: string, options?: QueryOptions<DiskEntry>];
     response: DiskEntry;
   };
 
+  'disk.reset_sed': {
+    params: [disk_sed_reset: DiskResetSedArgs];
+    response: true;
+  };
+
+  'disk.setup_sed': {
+    params: [disk_sed_setup: DiskSetupSedArgs];
+    response: true;
+  };
+
   'disk.temperature_alerts': {
     params: [names: string[]];
     response: Alert[];
+  };
+
+  'disk.unlock_sed': {
+    params: [disk_sed_unlock: DiskUnlockSedArgs];
+    response: true;
   };
 
   'docker.config': {
@@ -411,6 +781,11 @@ export interface ApiCallDirectoryDelta {
     response: null;
   };
 
+  'filesystem.getacl': {
+    params: [path: string, simplified?: boolean, resolve_ids?: boolean];
+    response: NFS4ACLResult | POSIXACLResult | DISABLED_ACLResult;
+  };
+
   'filesystem.listdir': {
     params: [path: string, query_filters?: unknown[], query_options?: QueryOptionsModel];
     response: FilesystemDirEntry[] | FilesystemDirEntry | FilesystemDirQueryResultItem[] | FilesystemDirQueryResultItem | number;
@@ -426,6 +801,11 @@ export interface ApiCallDirectoryDelta {
     response: FilesystemStatData;
   };
 
+  'filesystem.statfs': {
+    params: [path: string];
+    response: FilesystemStatfsData;
+  };
+
   'ftp.update': {
     params: [data: FTPUpdate];
     response: FTPEntry;
@@ -434,6 +814,17 @@ export interface ApiCallDirectoryDelta {
   'group.get_group_obj': {
     params: [get_group_obj?: GroupGetGroupObj];
     response: GroupGetGroupObjData;
+  };
+
+  'group.get_instance': {
+    params: [id: number, options?: QueryOptions<GroupEntry>];
+    response: GroupEntry;
+  };
+
+  'group.query': {
+    params: [filters?: QueryFilters<GroupEntry>, options?: QueryOptions<GroupEntry>];
+    response: GroupEntry[] | GroupEntry | GroupQueryResultItem[] | GroupQueryResultItem | number;
+    entity: GroupEntry;
   };
 
   'interface.create': {
@@ -467,6 +858,90 @@ export interface ApiCallDirectoryDelta {
     response: InterfaceEntry | null;
   };
 
+  'iscsi.extent.create': {
+    params: [iscsi_extent_create: IscsiExtentCreate];
+    response: ISCSITargetExtentEntry;
+  };
+
+  'iscsi.extent.get_instance': {
+    params: [id: number, options?: QueryOptions<ISCSITargetExtentEntry>];
+    response: ISCSITargetExtentEntry;
+  };
+
+  'iscsi.extent.query': {
+    params: [filters?: QueryFilters<ISCSITargetExtentEntry>, options?: QueryOptions<ISCSITargetExtentEntry>];
+    response: ISCSITargetExtentEntry[] | ISCSITargetExtentEntry | ISCSITargetExtentQueryResultItem[] | ISCSITargetExtentQueryResultItem | number;
+    entity: ISCSITargetExtentEntry;
+  };
+
+  'iscsi.extent.update': {
+    params: [id: number, iscsi_extent_update: IscsiExtentUpdate];
+    response: ISCSITargetExtentEntry;
+  };
+
+  'iscsi.portal.create': {
+    params: [iscsi_portal_create: IscsiPortalCreate];
+    response: ISCSIPortalEntry;
+  };
+
+  'iscsi.portal.get_instance': {
+    params: [id: number, options?: QueryOptions<ISCSIPortalEntry>];
+    response: ISCSIPortalEntry;
+  };
+
+  'iscsi.portal.query': {
+    params: [filters?: QueryFilters<ISCSIPortalEntry>, options?: QueryOptions<ISCSIPortalEntry>];
+    response: ISCSIPortalEntry[] | ISCSIPortalEntry | ISCSIPortalQueryResultItem[] | ISCSIPortalQueryResultItem | number;
+    entity: ISCSIPortalEntry;
+  };
+
+  'iscsi.portal.update': {
+    params: [id: number, iscsi_portal_update: IscsiPortalUpdate];
+    response: ISCSIPortalEntry;
+  };
+
+  'iscsi.target.create': {
+    params: [iscsi_target_create: IscsiTargetCreate];
+    response: ISCSITargetEntry;
+  };
+
+  'iscsi.target.get_instance': {
+    params: [id: number, options?: QueryOptions<ISCSITargetEntry>];
+    response: ISCSITargetEntry;
+  };
+
+  'iscsi.target.query': {
+    params: [filters?: QueryFilters<ISCSITargetEntry>, options?: QueryOptions<ISCSITargetEntry>];
+    response: ISCSITargetEntry[] | ISCSITargetEntry | ISCSITargetQueryResultItem[] | ISCSITargetQueryResultItem | number;
+    entity: ISCSITargetEntry;
+  };
+
+  'iscsi.target.update': {
+    params: [id: number, iscsi_target_update: IscsiTargetUpdate];
+    response: ISCSITargetEntry;
+  };
+
+  'kerberos.keytab.create': {
+    params: [data: KerberosKeytabCreate];
+    response: KerberosKeytabEntry;
+  };
+
+  'kerberos.keytab.get_instance': {
+    params: [id: number, options?: QueryOptions<KerberosKeytabEntry>];
+    response: KerberosKeytabEntry;
+  };
+
+  'kerberos.keytab.query': {
+    params: [filters?: QueryFilters<KerberosKeytabEntry>, options?: QueryOptions<KerberosKeytabEntry>];
+    response: KerberosKeytabEntry[] | KerberosKeytabEntry | KerberosKeytabQueryResultItem[] | KerberosKeytabQueryResultItem | number;
+    entity: KerberosKeytabEntry;
+  };
+
+  'kerberos.keytab.update': {
+    params: [id: number, data: KerberosKeytabUpdate];
+    response: KerberosKeytabEntry;
+  };
+
   'keychaincredential.create': {
     params: [keychain_credential_create: KeychainCredentialCreateSSHKeyPairEntry | KeychainCredentialCreateSSHCredentialsEntry];
     response: KeychainCredentialEntry;
@@ -475,6 +950,32 @@ export interface ApiCallDirectoryDelta {
   'keychaincredential.generate_ssh_key_pair': {
     params: [];
     response: SSHKeyPair;
+  };
+
+  'keychaincredential.get_instance': {
+    params: [id: number, options?: QueryOptions<KeychainCredentialEntry>];
+    response: KeychainCredentialEntry;
+  };
+
+  'keychaincredential.query': {
+    params: [filters?: QueryFilters<KeychainCredentialEntry>, options?: QueryOptions<KeychainCredentialEntry>];
+    response: KeychainCredentialEntry[] | KeychainCredentialEntry | KeychainCredentialQueryResultItem[] | KeychainCredentialQueryResultItem | number;
+    entity: KeychainCredentialEntry;
+  };
+
+  'keychaincredential.remote_ssh_host_key_scan': {
+    params: [keychain_remote_ssh_host_key_scan: KeychainCredentialRemoteSshHostKeyScanArgs];
+    response: string;
+  };
+
+  'keychaincredential.remote_ssh_semiautomatic_setup': {
+    params: [data: KeychainCredentialRemoteSSHSemiautomaticSetup];
+    response: SSHCredentialsEntry;
+  };
+
+  'keychaincredential.setup_ssh_connection': {
+    params: [options: SetupSSHConnectionManual | SetupSSHConnectionSemiautomatic];
+    response: SSHCredentialsEntry;
   };
 
   'keychaincredential.update': {
@@ -502,6 +1003,90 @@ export interface ApiCallDirectoryDelta {
     response: NFSEntry;
   };
 
+  'nvmet.host_subsys.create': {
+    params: [nvmet_host_subsys_create: NVMetHostSubsysCreate];
+    response: NVMetHostSubsysEntry;
+  };
+
+  'nvmet.host_subsys.get_instance': {
+    params: [id: number, options?: QueryOptions<NVMetHostSubsysEntry>];
+    response: NVMetHostSubsysEntry;
+  };
+
+  'nvmet.host_subsys.query': {
+    params: [filters?: QueryFilters<NVMetHostSubsysEntry>, options?: QueryOptions<NVMetHostSubsysEntry>];
+    response: NVMetHostSubsysEntry[] | NVMetHostSubsysEntry | NVMetHostSubsysQueryResultItem[] | NVMetHostSubsysQueryResultItem | number;
+    entity: NVMetHostSubsysEntry;
+  };
+
+  'nvmet.host_subsys.update': {
+    params: [id: number, nvmet_host_subsys_update: NVMetHostSubsysUpdate];
+    response: NVMetHostSubsysEntry;
+  };
+
+  'nvmet.namespace.create': {
+    params: [nvmet_namespace_create: NVMetNamespaceCreate];
+    response: NVMetNamespaceEntry;
+  };
+
+  'nvmet.namespace.get_instance': {
+    params: [id: number, options?: QueryOptions<NVMetNamespaceEntry>];
+    response: NVMetNamespaceEntry;
+  };
+
+  'nvmet.namespace.query': {
+    params: [filters?: QueryFilters<NVMetNamespaceEntry>, options?: QueryOptions<NVMetNamespaceEntry>];
+    response: NVMetNamespaceEntry[] | NVMetNamespaceEntry | NVMetNamespaceQueryResultItem[] | NVMetNamespaceQueryResultItem | number;
+    entity: NVMetNamespaceEntry;
+  };
+
+  'nvmet.namespace.update': {
+    params: [id: number, nvmet_namespace_update: NVMetNamespaceUpdate];
+    response: NVMetNamespaceEntry;
+  };
+
+  'nvmet.port_subsys.create': {
+    params: [nvmet_port_subsys_create: NVMetPortSubsysCreate];
+    response: NVMetPortSubsysEntry;
+  };
+
+  'nvmet.port_subsys.get_instance': {
+    params: [id: number, options?: QueryOptions<NVMetPortSubsysEntry>];
+    response: NVMetPortSubsysEntry;
+  };
+
+  'nvmet.port_subsys.query': {
+    params: [filters?: QueryFilters<NVMetPortSubsysEntry>, options?: QueryOptions<NVMetPortSubsysEntry>];
+    response: NVMetPortSubsysEntry[] | NVMetPortSubsysEntry | NVMetPortSubsysQueryResultItem[] | NVMetPortSubsysQueryResultItem | number;
+    entity: NVMetPortSubsysEntry;
+  };
+
+  'nvmet.port_subsys.update': {
+    params: [id: number, nvmet_port_subsys_update: NVMetPortSubsysUpdate];
+    response: NVMetPortSubsysEntry;
+  };
+
+  'nvmet.subsys.create': {
+    params: [nvmet_subsys_create: NVMetSubsysCreate];
+    response: NVMetSubsysEntry;
+  };
+
+  'nvmet.subsys.get_instance': {
+    params: [id: number, options?: QueryOptions<NVMetSubsysEntry>];
+    response: NVMetSubsysEntry;
+  };
+
+  'nvmet.subsys.query': {
+    params: [filters?: QueryFilters<NVMetSubsysEntry>, options?: QueryOptions<NVMetSubsysEntry>];
+    response: NVMetSubsysEntry[] | NVMetSubsysEntry | NVMetSubsysQueryResultItem[] | NVMetSubsysQueryResultItem | number;
+    entity: NVMetSubsysEntry;
+  };
+
+  'nvmet.subsys.update': {
+    params: [id: number, nvmet_subsys_update: NVMetSubsysUpdate];
+    response: NVMetSubsysEntry;
+  };
+
   'pool.dataset.checksum_choices': {
     params: [];
     response: PoolDatasetChecksumChoicesResult;
@@ -512,9 +1097,52 @@ export interface ApiCallDirectoryDelta {
     response: PoolDatasetEntry;
   };
 
+  'pool.dataset.get_instance': {
+    params: [id: string, options?: QueryOptions<PoolDatasetEntry>];
+    response: PoolDatasetEntry;
+  };
+
+  'pool.dataset.query': {
+    params: [filters?: QueryFilters<PoolDatasetEntry>, options?: QueryOptions<PoolDatasetEntry>];
+    response: PoolDatasetEntry[] | PoolDatasetEntry | PoolDatasetQueryResultItem[] | PoolDatasetQueryResultItem | number;
+    entity: PoolDatasetEntry;
+  };
+
   'pool.dataset.update': {
     params: [id: string, data: PoolDatasetUpdate];
     response: PoolDatasetEntry;
+  };
+
+  'pool.snapshot.clone': {
+    params: [data: PoolSnapshotCloneArgs];
+    response: true;
+  };
+
+  'privilege.create': {
+    params: [privilege_create: PrivilegeCreate];
+    response: PrivilegeEntry;
+  };
+
+  'privilege.get_instance': {
+    params: [id: number, options?: QueryOptions<PrivilegeEntry>];
+    response: PrivilegeEntry;
+  };
+
+  'privilege.query': {
+    params: [filters?: QueryFilters<PrivilegeEntry>, options?: QueryOptions<PrivilegeEntry>];
+    response: PrivilegeEntry[] | PrivilegeEntry | PrivilegeQueryResultItem[] | PrivilegeQueryResultItem | number;
+    entity: PrivilegeEntry;
+  };
+
+  'privilege.roles': {
+    params: [filters?: QueryFilters<PrivilegeRolesEntry>, options?: QueryOptions<PrivilegeRolesEntry>];
+    response: PrivilegeRolesEntry[] | PrivilegeRolesEntry | PrivilegeRolesQueryResultItem[] | PrivilegeRolesQueryResultItem | number;
+    entity: PrivilegeRolesEntry;
+  };
+
+  'privilege.update': {
+    params: [id: number, privilege_update: PrivilegeUpdate];
+    response: PrivilegeEntry;
   };
 
   'replication.count_eligible_manual_snapshots': {
@@ -522,8 +1150,50 @@ export interface ApiCallDirectoryDelta {
     response: ReplicationEligibleManualSnapshots;
   };
 
+  'replication.create': {
+    params: [replication_create: ReplicationCreate];
+    response: ReplicationEntry;
+  };
+
+  'replication.get_instance': {
+    params: [id: number, options?: QueryOptions<ReplicationEntry>];
+    response: ReplicationEntry;
+  };
+
+  'replication.query': {
+    params: [filters?: QueryFilters<ReplicationEntry>, options?: QueryOptions<ReplicationEntry>];
+    response: ReplicationEntry[] | ReplicationEntry | ReplicationQueryResultItem[] | ReplicationQueryResultItem | number;
+    entity: ReplicationEntry;
+  };
+
+  'replication.restore': {
+    params: [id: number, replication_restore: ReplicationRestoreOptions];
+    response: ReplicationEntry;
+  };
+
+  'replication.update': {
+    params: [id: number, replication_update: ReplicationUpdate];
+    response: ReplicationEntry;
+  };
+
   'reporting.exporters.create': {
     params: [reporting_exporter_create: ReportingExportsCreate];
+    response: ReportingExportsEntry;
+  };
+
+  'reporting.exporters.get_instance': {
+    params: [id: number, options?: QueryOptions<ReportingExportsEntry>];
+    response: ReportingExportsEntry;
+  };
+
+  'reporting.exporters.query': {
+    params: [filters?: QueryFilters<ReportingExportsEntry>, options?: QueryOptions<ReportingExportsEntry>];
+    response: ReportingExportsEntry[] | ReportingExportsEntry | ReportingExportsQueryResultItem[] | ReportingExportsQueryResultItem | number;
+    entity: ReportingExportsEntry;
+  };
+
+  'reporting.exporters.update': {
+    params: [id: number, reporting_exporter_update: ReportingExporterUpdate];
     response: ReportingExportsEntry;
   };
 
@@ -537,6 +1207,12 @@ export interface ApiCallDirectoryDelta {
     response: ReportingGetDataResponse[];
   };
 
+  'reporting.graphs': {
+    params: [filters?: QueryFilters<ReportingGraphsItem>, options?: QueryOptions<ReportingGraphsItem>];
+    response: ReportingGraphsItem[] | ReportingGraphsItem | ReportingGraphsItemQueryResultItem[] | ReportingGraphsItemQueryResultItem | number;
+    entity: ReportingGraphsItem;
+  };
+
   'reporting.netdata_get_data': {
     params: [graphs: GraphIdentifier[], query?: ReportingQuery];
     response: ReportingGetDataResponse[];
@@ -547,19 +1223,30 @@ export interface ApiCallDirectoryDelta {
     response: ReportingGetDataResponse[];
   };
 
+  'reporting.netdata_graphs': {
+    params: [filters?: QueryFilters<ReportingNetdataGraphsItem>, options?: QueryOptions<ReportingNetdataGraphsItem>];
+    response: ReportingNetdataGraphsItem[] | ReportingNetdataGraphsItem | ReportingNetdataGraphsItemQueryResultItem[] | ReportingNetdataGraphsItemQueryResultItem | number;
+    entity: ReportingNetdataGraphsItem;
+  };
+
   'reporting.update': {
     params: [reporting_update: ReportingUpdate];
     response: ReportingEntry;
   };
 
   'rsynctask.create': {
-    params: [rsync_task_create: RsyncTaskCreate];
+    params: [rsync_task_create: RsyncTaskCreate, options?: RsyncTaskOptions];
     response: RsyncTaskEntry;
   };
 
   'rsynctask.get_instance': {
     params: [id: number, options?: QueryOptions<RsyncTaskEntry>];
     response: RsyncTaskEntry;
+  };
+
+  'rsynctask.path_compatibility_checks': {
+    params: [paths: string[]];
+    response: Record<string, FilesystemCompatibilityPathConsumer[]>;
   };
 
   'rsynctask.query': {
@@ -569,18 +1256,147 @@ export interface ApiCallDirectoryDelta {
   };
 
   'rsynctask.update': {
-    params: [id: number, rsync_task_update: RsyncTaskUpdate];
+    params: [id: number, rsync_task_update: RsyncTaskUpdate, options?: RsyncTaskOptions];
     response: RsyncTaskEntry;
   };
 
+  's3.accesskey.create': {
+    params: [data: S3AccesskeyCreate];
+    response: S3AccesskeyEntryWithSecret;
+  };
+
+  's3.accesskey.get_instance': {
+    params: [id: number, options?: QueryOptions<S3AccesskeyEntry>];
+    response: S3AccesskeyEntry;
+  };
+
+  's3.accesskey.query': {
+    params: [filters?: QueryFilters<S3AccesskeyEntry>, options?: QueryOptions<S3AccesskeyEntry>];
+    response: S3AccesskeyEntry[] | S3AccesskeyEntry | S3AccesskeyQueryResultItem[] | S3AccesskeyQueryResultItem | number;
+    entity: S3AccesskeyEntry;
+  };
+
+  's3.accesskey.update': {
+    params: [id: number, data: S3AccesskeyUpdate];
+    response: S3AccesskeyEntryWithSecret | S3AccesskeyEntry;
+  };
+
+  'sharing.nfs.create': {
+    params: [data: NfsShareCreate, options?: SharingNFSOptions];
+    response: SharingNFSEntry;
+  };
+
+  'sharing.nfs.get_instance': {
+    params: [id: number, options?: QueryOptions<SharingNFSEntry>];
+    response: SharingNFSEntry;
+  };
+
+  'sharing.nfs.path_compatibility_checks': {
+    params: [paths: string[]];
+    response: Record<string, FilesystemCompatibilityPathConsumer[]>;
+  };
+
+  'sharing.nfs.query': {
+    params: [filters?: QueryFilters<SharingNFSEntry>, options?: QueryOptions<SharingNFSEntry>];
+    response: SharingNFSEntry[] | SharingNFSEntry | SharingNFSQueryResultItem[] | SharingNFSQueryResultItem | number;
+    entity: SharingNFSEntry;
+  };
+
+  'sharing.nfs.update': {
+    params: [id: number, data: NfsShareUpdate, options?: SharingNFSOptions];
+    response: SharingNFSEntry;
+  };
+
+  'sharing.s3.create': {
+    params: [data: SharingS3Create, options?: SharingS3Options];
+    response: SharingS3Entry;
+  };
+
+  'sharing.s3.force_disable_versioning': {
+    params: [id: number];
+    response: SharingS3Entry;
+  };
+
+  'sharing.s3.get_instance': {
+    params: [id: number, options?: QueryOptions<SharingS3Entry>];
+    response: SharingS3Entry;
+  };
+
+  'sharing.s3.path_compatibility_checks': {
+    params: [datasets: string[]];
+    response: Record<string, FilesystemCompatibilityPathConsumer[]>;
+  };
+
+  'sharing.s3.query': {
+    params: [filters?: QueryFilters<SharingS3Entry>, options?: QueryOptions<SharingS3Entry>];
+    response: SharingS3Entry[] | SharingS3Entry | SharingS3QueryResultItem[] | SharingS3QueryResultItem | number;
+    entity: SharingS3Entry;
+  };
+
+  'sharing.s3.recover': {
+    params: [buckets: SharingS3RecoverBucket[]];
+    response: SharingS3RecoveredBucket[];
+  };
+
+  'sharing.s3.recoverable_buckets': {
+    params: [];
+    response: SharingS3RecoverableBucket[];
+  };
+
+  'sharing.s3.update': {
+    params: [id: number, data: SharingS3Update, options?: SharingS3Options];
+    response: SharingS3Entry;
+  };
+
+  'sharing.smb.create': {
+    params: [data: SmbShareCreate, options?: SharingSMBOptions];
+    response: SharingSMBEntry;
+  };
+
+  'sharing.smb.get_instance': {
+    params: [id: number, options?: QueryOptions<SharingSMBEntry>];
+    response: SharingSMBEntry;
+  };
+
+  'sharing.smb.getacl': {
+    params: [smb_getacl: SharingSMBGetaclArgs];
+    response: SMBShareAcl;
+  };
+
+  'sharing.smb.path_compatibility_checks': {
+    params: [paths: string[]];
+    response: Record<string, FilesystemCompatibilityPathConsumer[]>;
+  };
+
+  'sharing.smb.query': {
+    params: [filters?: QueryFilters<SharingSMBEntry>, options?: QueryOptions<SharingSMBEntry>];
+    response: SharingSMBEntry[] | SharingSMBEntry | SharingSMBQueryResultItem[] | SharingSMBQueryResultItem | number;
+    entity: SharingSMBEntry;
+  };
+
+  'sharing.smb.setacl': {
+    params: [smb_setacl: SharingSMBSetaclArgs];
+    response: SMBShareAcl;
+  };
+
+  'sharing.smb.update': {
+    params: [id: number, data: SmbShareUpdate, options?: SharingSMBOptions];
+    response: SharingSMBEntry;
+  };
+
   'sharing.webshare.create': {
-    params: [data: SharingWebshareCreate];
+    params: [data: SharingWebshareCreate, options?: SharingWebshareOptions];
     response: SharingWebshareEntry;
   };
 
   'sharing.webshare.get_instance': {
     params: [id: number, options?: QueryOptions<SharingWebshareEntry>];
     response: SharingWebshareEntry;
+  };
+
+  'sharing.webshare.path_compatibility_checks': {
+    params: [paths: string[]];
+    response: Record<string, FilesystemCompatibilityPathConsumer[]>;
   };
 
   'sharing.webshare.query': {
@@ -590,8 +1406,18 @@ export interface ApiCallDirectoryDelta {
   };
 
   'sharing.webshare.update': {
-    params: [id: number, data: SharingWebshareUpdate];
+    params: [id: number, data: SharingWebshareUpdate, options?: SharingWebshareOptions];
     response: SharingWebshareEntry;
+  };
+
+  'smb.config': {
+    params: [];
+    response: SMBEntry;
+  };
+
+  'smb.update': {
+    params: [smb_update?: SMBUpdateArgs];
+    response: SMBEntry;
   };
 
   'snmp.config': {
@@ -602,6 +1428,37 @@ export interface ApiCallDirectoryDelta {
   'snmp.update': {
     params: [snmp_update: SNMPUpdate];
     response: SNMPEntry;
+  };
+
+  'staticroute.create': {
+    params: [data: StaticRouteCreate];
+    response: StaticRouteEntry;
+  };
+
+  'staticroute.get_instance': {
+    params: [id: number, options?: QueryOptions<StaticRouteEntry>];
+    response: StaticRouteEntry;
+  };
+
+  'staticroute.query': {
+    params: [filters?: QueryFilters<StaticRouteEntry>, options?: QueryOptions<StaticRouteEntry>];
+    response: StaticRouteEntry[] | StaticRouteEntry | StaticRouteQueryResultItem[] | StaticRouteQueryResultItem | number;
+    entity: StaticRouteEntry;
+  };
+
+  'staticroute.update': {
+    params: [id: number, data: StaticRouteUpdate];
+    response: StaticRouteEntry;
+  };
+
+  'system.general.config': {
+    params: [];
+    response: SystemGeneralEntry;
+  };
+
+  'system.general.update': {
+    params: [general_settings?: SystemGeneralUpdateArgs];
+    response: SystemGeneralEntry;
   };
 
   'tn_connect.config': {
@@ -628,6 +1485,16 @@ export interface ApiCallDirectoryDelta {
     params: [filters?: QueryFilters<TunableEntry>, options?: QueryOptions<TunableEntry>];
     response: TunableEntry[] | TunableEntry | TunableQueryResultItem[] | TunableQueryResultItem | number;
     entity: TunableEntry;
+  };
+
+  'ups.config': {
+    params: [];
+    response: UPSEntry;
+  };
+
+  'ups.update': {
+    params: [data: UPSUpdate];
+    response: UPSEntry;
   };
 
   'user.get_user_obj': {
@@ -782,6 +1649,11 @@ export interface ApiCallDirectoryDelta {
     response: null;
   };
 
+  'vm.status': {
+    params: [id: number];
+    response: VMStatus;
+  };
+
   'vm.update': {
     params: [id: number, vm_update: VMUpdate];
     response: VMEntry;
@@ -795,6 +1667,11 @@ export interface ApiCallDirectoryDelta {
   'webui.dataset.details': {
     params: [];
     response: WebUIDatasetDetailsEntry[];
+  };
+
+  'webui.main.dashboard.sys_info': {
+    params: [];
+    response: SysInfo;
   };
 
   'zfs.resource.attachments': {
@@ -835,6 +1712,11 @@ export interface ApiCallDirectoryDelta {
   'zfs.resource.promote': {
     params: [data: ZFSResourcePromoteArgsData];
     response: null;
+  };
+
+  'zfs.resource.query': {
+    params: [data?: ZFSResourceQuery];
+    response: ZFSResourceEntry[];
   };
 
   'zfs.resource.recommended_zvol_blocksize': {
@@ -910,6 +1792,41 @@ export interface ApiCallDirectoryDelta {
   'zfs.resource.userspace.set': {
     params: [data: ZFSResourceUserspaceSetArgsData];
     response: null;
+  };
+
+  'zfs.tier.dataset_set_tier': {
+    params: [zfs_tier_dataset_set_tier: ZfsTierDatasetSetTierArgs];
+    response: TierInfo;
+  };
+
+  'zfs.tier.rewrite_job_cancel': {
+    params: [zfs_tier_rewrite_job_cancel: ZfsTierRewriteJobCancelArgs];
+    response: null;
+  };
+
+  'zfs.tier.rewrite_job_create': {
+    params: [zfs_tier_rewrite_job_create: ZfsTierRewriteJobCreateArgs];
+    response: ZfsTierRewriteJobEntry;
+  };
+
+  'zfs.tier.rewrite_job_failures': {
+    params: [zfs_tier_rewrite_job_failures: ZfsTierRewriteJobFailuresArgs];
+    response: ZfsTierRewriteJobFailureEntry[] | ZfsTierRewriteJobFailureEntry | ZfsTierRewriteJobFailureQueryResultItem[] | ZfsTierRewriteJobFailureQueryResultItem | number;
+  };
+
+  'zfs.tier.rewrite_job_query': {
+    params: [zfs_tier_rewrite_job_query?: ZfsTierRewriteJobQueryArgs];
+    response: ZfsTierRewriteJobEntry[] | ZfsTierRewriteJobEntry | ZfsTierRewriteJobQueryResultItem[] | ZfsTierRewriteJobQueryResultItem | number;
+  };
+
+  'zfs.tier.rewrite_job_recover': {
+    params: [zfs_tier_rewrite_job_recover: ZfsTierRewriteJobRecoverArgs];
+    response: ZfsTierRewriteJobEntry;
+  };
+
+  'zfs.tier.rewrite_job_status': {
+    params: [zfs_tier_rewrite_job_status: ZfsTierRewriteJobStatusArgs];
+    response: ZfsTierRewriteJobStatusEntry;
   };
 }
 

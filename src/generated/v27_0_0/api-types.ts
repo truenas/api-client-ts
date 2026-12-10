@@ -64,6 +64,7 @@ import type {
   NFS4ACEInput,
   NFS4ACL_Flags,
   NVMetSubsysEntry,
+  NVMetSubsysEntryInput,
   OneDriveCredentialsModel,
   PCloudCredentialsModel,
   POSIXACE,
@@ -121,7 +122,6 @@ import type {
   UsedPorts,
   UserTwofactorConfigEntry,
   VMDeviceEntry,
-  VMDeviceEntryInput,
   VMWareEntryStateStateInput,
   Volblocksize,
   WebDavCredentialsModel,
@@ -412,10 +412,6 @@ export interface AlertListChangedEvent {
   id: number;
   fields: AlertInput;
 }
-export interface ApiKeyAddedEvent {
-  id: number;
-  fields: ApiKeyEntry;
-}
 export interface ApiKeyEntry {
   id: number;
   name: string;
@@ -430,10 +426,6 @@ export interface ApiKeyEntry {
   local: boolean;
   revoked: boolean;
   revoked_reason: string | null;
-}
-export interface ApiKeyChangedEvent {
-  id: number;
-  fields: ApiKeyEntry;
 }
 export interface ApiKeyEntryWithKey {
   id: number;
@@ -1543,14 +1535,6 @@ export interface DiskEntry {
   sed: boolean | null;
   sed_status?: string | null;
 }
-export interface DiskQueryAddedEvent {
-  id: string;
-  fields: DiskEntry;
-}
-export interface DiskQueryChangedEvent {
-  id: string;
-  fields: DiskEntry;
-}
 export interface DiskQueryResultItem {
   identifier?: string;
   name?: string;
@@ -2044,16 +2028,21 @@ export interface NVMetHostQueryResultItem {
 }
 export interface NVMetHostSubsysAddedEvent {
   id: number;
-  fields: NVMetHostSubsysEntry;
+  fields: NVMetHostSubsysEntryInput;
+}
+export interface NVMetHostSubsysEntryInput {
+  id: number;
+  host: NVMetHostEntry;
+  subsys: NVMetSubsysEntryInput;
+}
+export interface NVMetHostSubsysChangedEvent {
+  id: number;
+  fields: NVMetHostSubsysEntryInput;
 }
 export interface NVMetHostSubsysEntry {
   id: number;
   host: NVMetHostEntry;
   subsys: NVMetSubsysEntry;
-}
-export interface NVMetHostSubsysChangedEvent {
-  id: number;
-  fields: NVMetHostSubsysEntry;
 }
 export interface NVMetHostSubsysQueryResultItem {
   id?: number;
@@ -2068,10 +2057,6 @@ export interface NVMetHostUpdate {
   dhchap_dhgroup?: ("2048-BIT" | "3072-BIT" | "4096-BIT" | "6144-BIT" | "8192-BIT") | null;
   dhchap_hash?: "SHA-256" | "SHA-384" | "SHA-512";
 }
-export interface NVMetNamespaceAddedEvent {
-  id: number;
-  fields: NVMetNamespaceEntry;
-}
 export interface NVMetNamespaceEntry {
   id: number;
   nsid?: number | null;
@@ -2085,10 +2070,6 @@ export interface NVMetNamespaceEntry {
   device_nguid: string;
   enabled?: boolean;
   locked: boolean | null;
-}
-export interface NVMetNamespaceChangedEvent {
-  id: number;
-  fields: NVMetNamespaceEntry;
 }
 export interface NVMetNamespaceQueryResultItem {
   id?: number;
@@ -4162,54 +4143,6 @@ export interface UserUpdate {
   password?: string | null;
   random_password?: boolean;
 }
-export interface VMAddedEvent {
-  id: number;
-  fields: VMEntryInput;
-}
-export interface VMEntryInput {
-  command_line_args?: string;
-  cpu_mode?: "CUSTOM" | "HOST-MODEL" | "HOST-PASSTHROUGH";
-  cpu_model?: string | null;
-  name: string;
-  description?: string;
-  vcpus?: number;
-  cores?: number;
-  threads?: number;
-  cpuset?: string | null;
-  nodeset?: string | null;
-  enable_cpu_topology_extension?: boolean;
-  pin_vcpus?: boolean;
-  suspend_on_snapshot?: boolean;
-  trusted_platform_module?: boolean;
-  memory: number;
-  min_memory?: number | null;
-  hyperv_enlightenments?: boolean;
-  bootloader?: Bootloader;
-  bootloader_ovmf?: string;
-  autostart?: boolean;
-  hide_from_msr?: boolean;
-  ensure_display_device?: boolean;
-  video_model?: "QXL" | "VGA" | "VIRTIO";
-  time?: Time;
-  shutdown_timeout?: number;
-  arch_type?: string | null;
-  machine_type?: string | null;
-  uuid: string;
-  devices: VMDeviceEntryInput[];
-  display_available: boolean;
-  id: number;
-  status: VMStatus | null;
-  enable_secure_boot?: boolean;
-}
-export interface VMStatus {
-  state: string;
-  pid: number | null;
-  domain_state: string | null;
-}
-export interface VMChangedEvent {
-  id: number;
-  fields: VMEntryInput;
-}
 export interface VMCreateArgs {
   command_line_args?: string;
   cpu_mode?: "CUSTOM" | "HOST-MODEL" | "HOST-PASSTHROUGH";
@@ -4279,6 +4212,11 @@ export interface VMEntry {
   id: number;
   status: VMStatus;
   enable_secure_boot?: boolean;
+}
+export interface VMStatus {
+  state: string;
+  pid: number | null;
+  domain_state: string | null;
 }
 export interface VMQueryResultItem {
   command_line_args?: string;

@@ -24,10 +24,10 @@ causes a change.
 | acme.dns.authenticator.authenticator_schemas | call | introduced v25.10.0 |
 | acme.dns.authenticator.create | call | introduced v25.10.0; changed v28.0.0 |
 | acme.dns.authenticator.delete | call | introduced v25.10.0 |
-| acme.dns.authenticator.get_instance | call | introduced v25.10.0 |
-| acme.dns.authenticator.query | call | introduced v25.10.0 |
-| acme.dns.authenticator.query | event | introduced v25.10.0 |
-| acme.dns.authenticator.update | call | introduced v25.10.0 |
+| acme.dns.authenticator.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| acme.dns.authenticator.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| acme.dns.authenticator.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| acme.dns.authenticator.update | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | alert.dismiss | call | introduced v25.10.0 |
 | alert.list | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | alert.list | event | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
@@ -36,28 +36,28 @@ causes a change.
 | alert.restore | call | introduced v25.10.0 |
 | alertclasses.config | call | introduced v25.10.0 |
 | alertclasses.update | call | introduced v25.10.0 |
-| alertservice.create | call | introduced v25.10.0 |
+| alertservice.create | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | alertservice.delete | call | introduced v25.10.0 |
-| alertservice.get_instance | call | introduced v25.10.0 |
-| alertservice.query | call | introduced v25.10.0 |
-| alertservice.query | event | introduced v25.10.0 |
-| alertservice.test | call | introduced v25.10.0 |
-| alertservice.update | call | introduced v25.10.0 |
+| alertservice.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| alertservice.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| alertservice.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| alertservice.test | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| alertservice.update | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | api_key.convert_raw_key | call | introduced v27.0.0 |
-| api_key.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| api_key.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | api_key.delete | call | introduced v25.10.0 |
-| api_key.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| api_key.my_keys | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| api_key.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| api_key.query | event | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| api_key.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| app.available | call | introduced v25.10.0 |
+| api_key.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| api_key.my_keys | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| api_key.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| api_key.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| api_key.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| app.available | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | app.available_space | call | introduced v25.10.0 |
 | app.categories | call | introduced v25.10.0 |
 | app.certificate_choices | call | introduced v25.10.0 |
 | app.config | call | introduced v25.10.0 |
-| app.container_console_choices | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| app.container_ids | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| app.container_console_choices | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| app.container_ids | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | app.container_log_follow | event | introduced v25.10.0 |
 | app.convert_to_custom | job | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | app.create | job | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
@@ -66,15 +66,16 @@ causes a change.
 | app.gpu_choices | call | introduced v25.10.0 |
 | app.image.delete | call | introduced v25.10.0 |
 | app.image.dockerhub_rate_limit | call | introduced v25.10.0; changed v28.0.0 |
-| app.image.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| app.image.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | app.image.pull | job | introduced v25.10.0; changed v28.0.0 |
-| app.image.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| app.image.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | app.ip_choices | call | introduced v25.10.0 |
 | app.ix_volume.exists | call | introduced v25.10.0 |
 | app.ix_volume.get_instance | call | introduced v28.0.0 |
 | app.ix_volume.query | call | introduced v25.10.0 |
-| app.latest | call | introduced v25.10.0 |
+| app.latest | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | app.outdated_docker_images | call | introduced v25.10.0 |
+| app.path_compatibility_checks | call | introduced v28.0.0 |
 | app.pull_images | job | introduced v25.10.0 |
 | app.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | app.query | event | introduced v25.10.0 |
@@ -86,11 +87,11 @@ causes a change.
 | app.registry.update | call | introduced v25.10.0 |
 | app.rollback | job | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | app.rollback_versions | call | introduced v25.10.0 |
-| app.similar | call | introduced v25.10.0 |
+| app.similar | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | app.start | job | introduced v25.10.0 |
 | app.stats | event | introduced v25.10.0 |
 | app.stop | job | introduced v25.10.0 |
-| app.update | job | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| app.update | job | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | app.upgrade | job | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | app.upgrade_bulk | job | introduced v27.0.0; changed v28.0.0 (via referenced types) |
 | app.upgrade_summary | call | introduced v25.10.0; changed v28.0.0 |
@@ -101,7 +102,7 @@ causes a change.
 | audit.export | job | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | audit.query | call | introduced v25.10.0; changed v27.0.0, v28.0.0 (via referenced types) |
 | audit.update | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
-| auth.generate_onetime_password | call | introduced v25.10.0 |
+| auth.generate_onetime_password | call | introduced v25.10.0; changed v28.0.0 |
 | auth.generate_token | call | introduced v25.10.0 |
 | auth.login | call | introduced v25.10.0 |
 | auth.login_ex | call | introduced v25.10.0; changed v27.0.0, v28.0.0 (via referenced types) |
@@ -109,7 +110,7 @@ causes a change.
 | auth.login_with_api_key | call | introduced v25.10.0 |
 | auth.login_with_token | call | introduced v25.10.0 |
 | auth.logout | call | introduced v25.10.0 |
-| auth.me | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| auth.me | call | introduced v25.10.0; changed v28.0.0 |
 | auth.mechanism_choices | call | introduced v25.10.0 |
 | auth.sessions | call | introduced v25.10.0 |
 | auth.sessions | event | introduced v25.10.0 |
@@ -123,32 +124,32 @@ causes a change.
 | boot.environment.activate | call | introduced v25.10.0; changed v28.0.0 |
 | boot.environment.clone | call | introduced v25.10.0; changed v28.0.0 |
 | boot.environment.destroy | call | introduced v25.10.0; changed v28.0.0 |
-| boot.environment.get_instance | call | introduced v25.10.0 |
+| boot.environment.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | boot.environment.keep | call | introduced v25.10.0; changed v28.0.0 |
-| boot.environment.query | call | introduced v25.10.0 |
-| boot.environment.query | event | introduced v25.10.0 |
+| boot.environment.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| boot.environment.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | boot.get_disks | call | introduced v25.10.0 |
 | boot.get_state | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | boot.replace | job | introduced v25.10.0 |
 | boot.scrub | job | introduced v25.10.0 |
 | boot.set_scrub_interval | call | introduced v25.10.0 |
 | catalog.apps | call | introduced v25.10.0; changed v27.0.0 |
-| catalog.config | call | introduced v25.10.0 |
+| catalog.config | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | catalog.get_app_details | call | introduced v25.10.0; changed v27.0.0 |
 | catalog.sync | job | introduced v25.10.0 |
 | catalog.synced | call | introduced v27.0.0 |
 | catalog.trains | call | introduced v25.10.0; changed v27.0.0 |
-| catalog.update | call | introduced v25.10.0; changed v27.0.0 |
+| catalog.update | call | introduced v25.10.0; changed v27.0.0, v28.0.0 (via referenced types) |
 | certificate.acme_server_choices | call | introduced v25.10.0 |
 | certificate.country_choices | call | introduced v25.10.0 |
 | certificate.create | job | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | certificate.delete | job | introduced v25.10.0 |
 | certificate.ec_curve_choices | call | introduced v25.10.0 |
 | certificate.extended_key_usage_choices | call | introduced v25.10.0 |
-| certificate.get_instance | call | introduced v25.10.0 |
-| certificate.query | call | introduced v25.10.0 |
-| certificate.query | event | introduced v25.10.0; changed v25.10.2 (via referenced types) |
-| certificate.update | job | introduced v25.10.0 |
+| certificate.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| certificate.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| certificate.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| certificate.update | job | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | cloud_backup.abort | call | introduced v25.10.0 |
 | cloud_backup.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | cloud_backup.delete | call | introduced v25.10.0 |
@@ -163,28 +164,29 @@ causes a change.
 | cloud_backup.transfer_setting_choices | call | introduced v25.10.0 |
 | cloud_backup.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | cloudsync.abort | call | introduced v25.10.0 |
-| cloudsync.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| cloudsync.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | cloudsync.create_bucket | call | introduced v25.10.0 |
-| cloudsync.credentials.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| cloudsync.credentials.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | cloudsync.credentials.delete | call | introduced v25.10.0 |
-| cloudsync.credentials.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| cloudsync.credentials.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| cloudsync.credentials.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| cloudsync.credentials.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | cloudsync.credentials.query | event | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | cloudsync.credentials.s3_provider_choices | call | introduced v27.0.0 |
-| cloudsync.credentials.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| cloudsync.credentials.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | cloudsync.credentials.verify | call | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | cloudsync.delete | call | introduced v25.10.0 |
 | cloudsync.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | cloudsync.list_buckets | call | introduced v25.10.0 |
 | cloudsync.list_directory | call | introduced v25.10.0; changed v28.0.0 |
 | cloudsync.onedrive_list_drives | call | introduced v25.10.0 |
+| cloudsync.path_compatibility_checks | call | introduced v28.0.0 |
 | cloudsync.providers | call | introduced v25.10.0 |
 | cloudsync.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | cloudsync.query | event | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | cloudsync.restore | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | cloudsync.sync | job | introduced v25.10.0 |
 | cloudsync.sync_onetime | job | introduced v25.10.0 |
-| cloudsync.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| cloudsync.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | config.reset | job | introduced v25.10.0 |
 | config.save | job | introduced v25.10.0 |
 | config.upload | job | introduced v25.10.0 |
@@ -195,9 +197,10 @@ causes a change.
 | container.device.get_instance | call | introduced v27.0.0 |
 | container.device.gpu_choices | call | introduced v27.0.0; changed v28.0.0 |
 | container.device.nic_attach_choices | call | introduced v27.0.0; changed v28.0.0 |
+| container.device.path_compatibility_checks | call | introduced v28.0.0 |
 | container.device.query | call | introduced v27.0.0 |
 | container.device.query | event | introduced v27.0.0 |
-| container.device.update | call | introduced v27.0.0 |
+| container.device.update | call | introduced v27.0.0; changed v28.0.0 |
 | container.device.usb_choices | call | introduced v27.0.0 |
 | container.get_instance | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
 | container.image.query_registry | call | introduced v27.0.0 |
@@ -232,27 +235,27 @@ causes a change.
 | cronjob.query | event | introduced v25.10.0 |
 | cronjob.run | job | introduced v25.10.0 |
 | cronjob.update | call | introduced v25.10.0 |
-| device.get_info | call | introduced v25.10.0 |
+| device.get_info | call | introduced v25.10.0; changed v28.0.0 |
 | directoryservices.cache_refresh | job | introduced v25.10.0 |
 | directoryservices.certificate_choices | call | introduced v25.10.0 |
-| directoryservices.config | call | introduced v25.10.0 |
-| directoryservices.leave | job | introduced v25.10.0 |
+| directoryservices.config | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| directoryservices.leave | job | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | directoryservices.status | call | introduced v25.10.0; changed v27.0.0 |
 | directoryservices.status | event | introduced v25.10.0 |
 | directoryservices.sync_keytab | job | introduced v25.10.1 |
-| directoryservices.update | job | introduced v25.10.0 |
+| directoryservices.update | job | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | disk.details | call | introduced v25.10.0 |
 | disk.get_instance | call | introduced v28.0.0 |
 | disk.get_used | call | introduced v25.10.0 |
-| disk.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| disk.query | event | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| disk.reset_sed | call | introduced v27.0.0 |
-| disk.setup_sed | call | introduced v27.0.0 |
+| disk.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v27.1.0 (via referenced types) |
+| disk.query | event | introduced v25.10.0; changed v27.1.0 (via referenced types) |
+| disk.reset_sed | call | introduced v27.0.0; changed v28.0.0 |
+| disk.setup_sed | call | introduced v27.0.0; changed v28.0.0 |
 | disk.temperature_agg | call | introduced v25.10.0 |
 | disk.temperature_alerts | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | disk.temperatures | call | introduced v25.10.0 |
-| disk.unlock_sed | call | introduced v27.0.0 |
-| disk.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| disk.unlock_sed | call | introduced v27.0.0; changed v28.0.0 |
+| disk.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v27.1.0 (via referenced types) |
 | disk.wipe | job | introduced v25.10.0 |
 | dns.query | call | introduced v25.10.0 |
 | docker.backup | job | introduced v25.10.0 |
@@ -310,29 +313,29 @@ causes a change.
 | filesystem.acltemplate.query | call | introduced v25.10.0 |
 | filesystem.acltemplate.query | event | introduced v25.10.0 |
 | filesystem.acltemplate.update | call | introduced v25.10.0 |
-| filesystem.chown | job | introduced v25.10.0 |
+| filesystem.chown | job | introduced v25.10.0; changed v28.0.0 |
 | filesystem.file_tail_follow | event | introduced v25.10.0 |
 | filesystem.get | job | introduced v25.10.0 |
 | filesystem.get_zfs_attributes | call | introduced v25.10.0 |
-| filesystem.getacl | call | introduced v25.10.0 |
+| filesystem.getacl | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | filesystem.listdir | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | filesystem.mkdir | call | introduced v25.10.0; changed v28.0.0 |
 | filesystem.put | job | introduced v25.10.0 |
 | filesystem.set_zfs_attributes | job | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
-| filesystem.setacl | job | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| filesystem.setperm | job | introduced v25.10.0 |
+| filesystem.setacl | job | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| filesystem.setperm | job | introduced v25.10.0; changed v28.0.0 |
 | filesystem.stat | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
-| filesystem.statfs | call | introduced v25.10.0 |
+| filesystem.statfs | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | ftp.config | call | introduced v25.10.0 |
 | ftp.update | call | introduced v25.10.0; changed v28.0.0 |
 | group.create | call | introduced v25.10.0 |
 | group.delete | call | introduced v25.10.0 |
 | group.get_group_obj | call | introduced v25.10.0; changed v28.0.0 |
-| group.get_instance | call | introduced v25.10.0 |
+| group.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | group.get_next_gid | call | introduced v25.10.0 |
 | group.has_password_enabled_user | call | introduced v25.10.0 |
-| group.query | call | introduced v25.10.0 |
-| group.query | event | introduced v25.10.0 |
+| group.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| group.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | group.update | call | introduced v25.10.0 |
 | hardware.virtualization.variant | call | introduced v25.10.0 |
 | idmap.clear_idmap_cache | job | introduced v25.10.0 |
@@ -383,13 +386,13 @@ causes a change.
 | iscsi.auth.query | call | introduced v25.10.0 |
 | iscsi.auth.query | event | introduced v25.10.0 |
 | iscsi.auth.update | call | introduced v25.10.0 |
-| iscsi.extent.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| iscsi.extent.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | iscsi.extent.delete | call | introduced v25.10.0 |
 | iscsi.extent.disk_choices | call | introduced v25.10.0 |
-| iscsi.extent.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| iscsi.extent.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| iscsi.extent.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| iscsi.extent.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | iscsi.extent.query | event | introduced v25.10.0 |
-| iscsi.extent.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| iscsi.extent.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | iscsi.global.alua_enabled | call | introduced v25.10.0 |
 | iscsi.global.client_count | call | introduced v25.10.0 |
 | iscsi.global.config | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
@@ -402,19 +405,19 @@ causes a change.
 | iscsi.initiator.query | call | introduced v25.10.0 |
 | iscsi.initiator.query | event | introduced v25.10.0 |
 | iscsi.initiator.update | call | introduced v25.10.0 |
-| iscsi.portal.create | call | introduced v25.10.0 |
+| iscsi.portal.create | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | iscsi.portal.delete | call | introduced v25.10.0 |
-| iscsi.portal.get_instance | call | introduced v25.10.0 |
+| iscsi.portal.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | iscsi.portal.listen_ip_choices | call | introduced v25.10.0 |
-| iscsi.portal.query | call | introduced v25.10.0 |
-| iscsi.portal.query | event | introduced v25.10.0 |
-| iscsi.portal.update | call | introduced v25.10.0 |
-| iscsi.target.create | call | introduced v25.10.0 |
+| iscsi.portal.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| iscsi.portal.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| iscsi.portal.update | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| iscsi.target.create | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | iscsi.target.delete | call | introduced v25.10.0 |
-| iscsi.target.get_instance | call | introduced v25.10.0 |
-| iscsi.target.query | call | introduced v25.10.0 |
+| iscsi.target.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| iscsi.target.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | iscsi.target.query | event | introduced v25.10.0 |
-| iscsi.target.update | call | introduced v25.10.0 |
+| iscsi.target.update | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | iscsi.target.validate_name | call | introduced v25.10.0 |
 | iscsi.targetextent.create | call | introduced v25.10.0 |
 | iscsi.targetextent.delete | call | introduced v25.10.0 |
@@ -431,12 +434,12 @@ causes a change.
 | jbof.reapply_config | call | introduced v25.10.0 |
 | jbof.update | call | introduced v25.10.0 |
 | kerberos.config | call | introduced v25.10.0 |
-| kerberos.keytab.create | call | introduced v25.10.0 |
+| kerberos.keytab.create | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | kerberos.keytab.delete | call | introduced v25.10.0 |
-| kerberos.keytab.get_instance | call | introduced v25.10.0 |
-| kerberos.keytab.query | call | introduced v25.10.0 |
-| kerberos.keytab.query | event | introduced v25.10.0 |
-| kerberos.keytab.update | call | introduced v25.10.0 |
+| kerberos.keytab.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| kerberos.keytab.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| kerberos.keytab.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| kerberos.keytab.update | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | kerberos.realm.create | call | introduced v25.10.0 |
 | kerberos.realm.delete | call | introduced v25.10.0 |
 | kerberos.realm.get_instance | call | introduced v25.10.0 |
@@ -447,12 +450,12 @@ causes a change.
 | keychaincredential.create | call | introduced v25.10.0; changed v28.0.0 |
 | keychaincredential.delete | call | introduced v25.10.0 |
 | keychaincredential.generate_ssh_key_pair | call | introduced v25.10.0; changed v28.0.0 |
-| keychaincredential.get_instance | call | introduced v25.10.0 |
-| keychaincredential.query | call | introduced v25.10.0 |
+| keychaincredential.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| keychaincredential.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | keychaincredential.query | event | introduced v25.10.0 |
-| keychaincredential.remote_ssh_host_key_scan | call | introduced v25.10.0 |
-| keychaincredential.remote_ssh_semiautomatic_setup | call | introduced v25.10.0 |
-| keychaincredential.setup_ssh_connection | call | introduced v25.10.0 |
+| keychaincredential.remote_ssh_host_key_scan | call | introduced v25.10.0; changed v28.0.0 |
+| keychaincredential.remote_ssh_semiautomatic_setup | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| keychaincredential.setup_ssh_connection | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | keychaincredential.update | call | introduced v25.10.0; changed v28.0.0 |
 | keychaincredential.used_by | call | introduced v25.10.0 |
 | kmip.clear_sync_pending_keys | call | introduced v25.10.0 |
@@ -480,12 +483,12 @@ causes a change.
 | nvmet.global.config | call | introduced v25.10.0 |
 | nvmet.global.sessions | call | introduced v25.10.0 |
 | nvmet.global.update | call | introduced v25.10.0 |
-| nvmet.host_subsys.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| nvmet.host_subsys.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | nvmet.host_subsys.delete | call | introduced v25.10.0 |
-| nvmet.host_subsys.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| nvmet.host_subsys.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| nvmet.host_subsys.query | event | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| nvmet.host_subsys.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| nvmet.host_subsys.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| nvmet.host_subsys.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| nvmet.host_subsys.query | event | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| nvmet.host_subsys.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | nvmet.host.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | nvmet.host.delete | call | introduced v25.10.0 |
 | nvmet.host.dhchap_dhgroup_choices | call | introduced v25.10.0 |
@@ -495,18 +498,18 @@ causes a change.
 | nvmet.host.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | nvmet.host.query | event | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | nvmet.host.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| nvmet.namespace.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| nvmet.namespace.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | nvmet.namespace.delete | call | introduced v25.10.0 |
-| nvmet.namespace.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| nvmet.namespace.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| nvmet.namespace.query | event | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| nvmet.namespace.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| nvmet.port_subsys.create | call | introduced v25.10.0 |
+| nvmet.namespace.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| nvmet.namespace.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| nvmet.namespace.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| nvmet.namespace.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| nvmet.port_subsys.create | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | nvmet.port_subsys.delete | call | introduced v25.10.0 |
-| nvmet.port_subsys.get_instance | call | introduced v25.10.0 |
-| nvmet.port_subsys.query | call | introduced v25.10.0 |
-| nvmet.port_subsys.query | event | introduced v25.10.0 |
-| nvmet.port_subsys.update | call | introduced v25.10.0 |
+| nvmet.port_subsys.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| nvmet.port_subsys.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| nvmet.port_subsys.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| nvmet.port_subsys.update | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | nvmet.port.create | call | introduced v25.10.0 |
 | nvmet.port.delete | call | introduced v25.10.0 |
 | nvmet.port.get_instance | call | introduced v25.10.0 |
@@ -514,15 +517,15 @@ causes a change.
 | nvmet.port.query | event | introduced v25.10.0 |
 | nvmet.port.transport_address_choices | call | introduced v25.10.0 |
 | nvmet.port.update | call | introduced v25.10.0 |
-| nvmet.subsys.create | call | introduced v25.10.0 |
+| nvmet.subsys.create | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | nvmet.subsys.delete | call | introduced v25.10.0 |
-| nvmet.subsys.get_instance | call | introduced v25.10.0 |
-| nvmet.subsys.query | call | introduced v25.10.0 |
-| nvmet.subsys.query | event | introduced v25.10.0 |
-| nvmet.subsys.update | call | introduced v25.10.0 |
+| nvmet.subsys.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| nvmet.subsys.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| nvmet.subsys.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| nvmet.subsys.update | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | pool.attach | job | introduced v25.10.0 |
 | pool.attachments | call | introduced v25.10.0 |
-| pool.create | job | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| pool.create | job | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | pool.dataset.attachments | call | introduced v25.10.0 |
 | pool.dataset.change_key | job | introduced v25.10.0 |
 | pool.dataset.checksum_choices | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
@@ -534,13 +537,13 @@ causes a change.
 | pool.dataset.export_key | job | introduced v25.10.0 |
 | pool.dataset.export_keys | job | introduced v25.10.0 |
 | pool.dataset.export_keys_for_replication | job | introduced v25.10.0 |
-| pool.dataset.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| pool.dataset.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | pool.dataset.get_quota | call | introduced v25.10.0; changed v27.0.0 |
 | pool.dataset.inherit_parent_encryption_properties | call | introduced v25.10.0 |
 | pool.dataset.lock | job | introduced v25.10.0 |
 | pool.dataset.processes | call | introduced v25.10.0 |
 | pool.dataset.promote | call | introduced v25.10.0 |
-| pool.dataset.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| pool.dataset.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | pool.dataset.query | event | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | pool.dataset.recommended_zvol_blocksize | call | introduced v25.10.0 |
 | pool.dataset.recordsize_choices | call | introduced v25.10.0 |
@@ -550,7 +553,7 @@ causes a change.
 | pool.dataset.unlock | job | introduced v25.10.0 |
 | pool.dataset.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | pool.ddt_prefetch | job | introduced v25.10.0 |
-| pool.ddt_prune | job | introduced v25.10.0 |
+| pool.ddt_prune | job | introduced v25.10.0; changed v28.0.0 |
 | pool.detach | call | introduced v25.10.0 |
 | pool.expand | job | introduced v25.10.0 |
 | pool.export | job | introduced v25.10.0 |
@@ -581,7 +584,7 @@ causes a change.
 | pool.scrub.run | call | introduced v25.10.0 |
 | pool.scrub.scrub | job | introduced v25.10.0; changed v27.0.0 |
 | pool.scrub.update | call | introduced v25.10.0 |
-| pool.snapshot.clone | call | introduced v25.10.0 |
+| pool.snapshot.clone | call | introduced v25.10.0; changed v28.0.0 |
 | pool.snapshot.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | pool.snapshot.delete | call | introduced v25.10.0 |
 | pool.snapshot.get_instance | call | introduced v25.10.0 |
@@ -607,62 +610,63 @@ causes a change.
 | pool.upgrade | call | introduced v25.10.0 |
 | pool.validate_name | call | introduced v25.10.0 |
 | privilege.become_readonly | call | introduced v27.0.0 |
-| privilege.create | call | introduced v25.10.0 |
+| privilege.create | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | privilege.delete | call | introduced v25.10.0 |
-| privilege.get_instance | call | introduced v25.10.0 |
-| privilege.query | call | introduced v25.10.0 |
-| privilege.query | event | introduced v25.10.0 |
-| privilege.roles | call | introduced v25.10.0 |
-| privilege.update | call | introduced v25.10.0 |
+| privilege.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| privilege.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| privilege.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| privilege.roles | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| privilege.update | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | rdma.capable_protocols | call | introduced v25.10.0 |
 | rdma.get_card_choices | call | introduced v25.10.0 |
 | replication.config.config | call | introduced v25.10.0 |
 | replication.config.update | call | introduced v25.10.0 |
 | replication.count_eligible_manual_snapshots | call | introduced v25.10.0; changed v28.0.0 |
-| replication.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| replication.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | replication.create_dataset | call | introduced v25.10.0 |
 | replication.delete | call | introduced v25.10.0 |
-| replication.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| replication.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | replication.list_datasets | call | introduced v25.10.0 |
 | replication.list_naming_schemas | call | introduced v25.10.0 |
-| replication.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| replication.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | replication.query | event | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| replication.restore | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| replication.restore | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | replication.run | job | introduced v25.10.0; changed v27.0.0 |
 | replication.run_onetime | job | introduced v25.10.0; changed v28.0.0 |
 | replication.target_unmatched_snapshots | call | introduced v25.10.0; changed v27.0.0 |
-| replication.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| replication.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | reporting.config | call | introduced v25.10.0 |
 | reporting.exporters.create | call | introduced v25.10.0; changed v28.0.0 |
 | reporting.exporters.delete | call | introduced v25.10.0 |
 | reporting.exporters.exporter_schemas | call | introduced v25.10.0 |
-| reporting.exporters.get_instance | call | introduced v25.10.0 |
-| reporting.exporters.query | call | introduced v25.10.0 |
-| reporting.exporters.query | event | introduced v25.10.0 |
-| reporting.exporters.update | call | introduced v25.10.0 |
+| reporting.exporters.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| reporting.exporters.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| reporting.exporters.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| reporting.exporters.update | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | reporting.get_data | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | reporting.graph | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
-| reporting.graphs | call | introduced v25.10.0 |
+| reporting.graphs | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | reporting.netdata_get_data | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | reporting.netdata_graph | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
-| reporting.netdata_graphs | call | introduced v25.10.0 |
+| reporting.netdata_graphs | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | reporting.realtime | event | introduced v25.10.0 |
 | reporting.update | call | introduced v25.10.0; changed v28.0.0 |
 | route.ipv4gw_reachable | call | introduced v25.10.0 |
 | route.system_routes | call | introduced v25.10.0 |
-| rsynctask.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| rsynctask.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | rsynctask.delete | call | introduced v25.10.0 |
 | rsynctask.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| rsynctask.path_compatibility_checks | call | introduced v28.0.0 |
 | rsynctask.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | rsynctask.query | event | introduced v25.10.0 |
 | rsynctask.run | job | introduced v25.10.0 |
-| rsynctask.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
-| s3.accesskey.create | call | introduced v27.0.0 |
+| rsynctask.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
+| s3.accesskey.create | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
 | s3.accesskey.delete | call | introduced v27.0.0 |
-| s3.accesskey.get_instance | call | introduced v27.0.0 |
-| s3.accesskey.query | call | introduced v27.0.0 |
+| s3.accesskey.get_instance | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
+| s3.accesskey.query | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
 | s3.accesskey.query | event | introduced v27.0.0 |
-| s3.accesskey.update | call | introduced v27.0.0 |
+| s3.accesskey.update | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
 | s3.bindip_choices | call | introduced v27.0.0 |
 | s3.config | call | introduced v27.0.0; changed v27.1.0 (via referenced types) |
 | s3.update | call | introduced v27.0.0; changed v27.1.0 (via referenced types) |
@@ -677,54 +681,58 @@ causes a change.
 | service.started_or_enabled | call | introduced v25.10.0 |
 | service.stop | call | introduced v25.10.0 |
 | service.update | call | introduced v25.10.0 |
-| sharing.nfs.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| sharing.nfs.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | sharing.nfs.delete | call | introduced v25.10.0 |
-| sharing.nfs.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| sharing.nfs.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| sharing.nfs.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| sharing.nfs.path_compatibility_checks | call | introduced v28.0.0 |
+| sharing.nfs.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | sharing.nfs.query | event | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| sharing.nfs.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| sharing.nfs.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | sharing.s3.audit_choices | call | introduced v27.0.0 |
-| sharing.s3.create | call | introduced v27.0.0; changed v27.1.0 (via referenced types) |
+| sharing.s3.create | call | introduced v27.0.0; changed v27.1.0 (via referenced types), v28.0.0 |
 | sharing.s3.delete | call | introduced v27.0.0 |
-| sharing.s3.force_disable_versioning | call | introduced v27.0.0; changed v27.1.0 (via referenced types) |
-| sharing.s3.get_instance | call | introduced v27.0.0; changed v27.1.0 (via referenced types) |
-| sharing.s3.query | call | introduced v27.0.0; changed v27.1.0 (via referenced types) |
+| sharing.s3.force_disable_versioning | call | introduced v27.0.0; changed v27.1.0 (via referenced types), v28.0.0 (via referenced types) |
+| sharing.s3.get_instance | call | introduced v27.0.0; changed v27.1.0 (via referenced types), v28.0.0 (via referenced types) |
+| sharing.s3.path_compatibility_checks | call | introduced v28.0.0 |
+| sharing.s3.query | call | introduced v27.0.0; changed v27.1.0 (via referenced types), v28.0.0 (via referenced types) |
 | sharing.s3.query | event | introduced v27.0.0; changed v27.1.0 (via referenced types) |
-| sharing.s3.recover | call | introduced v27.0.0; changed v27.1.0 (via referenced types) |
-| sharing.s3.recoverable_buckets | call | introduced v27.0.0; changed v27.1.0 (via referenced types) |
-| sharing.s3.update | call | introduced v27.0.0; changed v27.1.0 (via referenced types) |
-| sharing.smb.create | call | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types) |
+| sharing.s3.recover | call | introduced v27.0.0; changed v27.1.0 (via referenced types), v28.0.0 (via referenced types) |
+| sharing.s3.recoverable_buckets | call | introduced v27.0.0; changed v27.1.0 (via referenced types), v28.0.0 (via referenced types) |
+| sharing.s3.update | call | introduced v27.0.0; changed v27.1.0 (via referenced types), v28.0.0 |
+| sharing.smb.create | call | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types), v28.0.0 |
 | sharing.smb.delete | call | introduced v25.10.0 |
-| sharing.smb.get_instance | call | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types) |
-| sharing.smb.getacl | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| sharing.smb.get_instance | call | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types), v28.0.0 (via referenced types) |
+| sharing.smb.getacl | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
+| sharing.smb.path_compatibility_checks | call | introduced v28.0.0 |
 | sharing.smb.presets | call | introduced v25.10.0 |
-| sharing.smb.query | call | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types) |
+| sharing.smb.query | call | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types), v28.0.0 (via referenced types) |
 | sharing.smb.query | event | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types) |
-| sharing.smb.setacl | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| sharing.smb.setacl | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | sharing.smb.share_precheck | call | introduced v25.10.0 |
-| sharing.smb.update | call | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types) |
-| sharing.webshare.create | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
+| sharing.smb.update | call | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types), v28.0.0 |
+| sharing.webshare.create | call | introduced v27.0.0; changed v28.0.0 |
 | sharing.webshare.delete | call | introduced v27.0.0 |
 | sharing.webshare.get_instance | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
+| sharing.webshare.path_compatibility_checks | call | introduced v28.0.0 |
 | sharing.webshare.query | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
 | sharing.webshare.query | event | introduced v27.0.0 |
-| sharing.webshare.update | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
+| sharing.webshare.update | call | introduced v27.0.0; changed v28.0.0 |
 | smb.bindip_choices | call | introduced v25.10.0 |
-| smb.config | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v27.1.0 (via referenced types) |
+| smb.config | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v27.1.0 (via referenced types), v28.0.0 (via referenced types) |
 | smb.status | call | introduced v27.0.0 |
 | smb.unixcharset_choices | call | introduced v25.10.0 |
-| smb.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v27.1.0 (via referenced types) |
+| smb.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v27.1.0 (via referenced types), v28.0.0 (via referenced types) |
 | snmp.config | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | snmp.update | call | introduced v25.10.0; changed v28.0.0 |
 | ssh.bindiface_choices | call | introduced v25.10.0 |
 | ssh.config | call | introduced v25.10.0 |
 | ssh.update | call | introduced v25.10.0 |
-| staticroute.create | call | introduced v25.10.0 |
+| staticroute.create | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | staticroute.delete | call | introduced v25.10.0 |
-| staticroute.get_instance | call | introduced v25.10.0 |
-| staticroute.query | call | introduced v25.10.0 |
-| staticroute.query | event | introduced v25.10.0 |
-| staticroute.update | call | introduced v25.10.0 |
+| staticroute.get_instance | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| staticroute.query | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| staticroute.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| staticroute.update | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | support.attach_ticket | job | introduced v25.10.0; changed v28.0.0 |
 | support.attach_ticket_max_size | call | introduced v25.10.0 |
 | support.config | call | introduced v25.10.0 |
@@ -750,7 +758,7 @@ causes a change.
 | system.feature_enabled | call | introduced v25.10.0; changed v27.0.0 |
 | system.general.checkin | call | introduced v25.10.0 |
 | system.general.checkin_waiting | call | introduced v25.10.0 |
-| system.general.config | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| system.general.config | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | system.general.country_choices | call | introduced v25.10.0 |
 | system.general.kbdmap_choices | call | introduced v25.10.0 |
 | system.general.local_url | call | introduced v25.10.0 |
@@ -760,7 +768,7 @@ causes a change.
 | system.general.ui_httpsprotocols_choices | call | introduced v25.10.0 |
 | system.general.ui_restart | call | introduced v25.10.0 |
 | system.general.ui_v6address_choices | call | introduced v25.10.0 |
-| system.general.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| system.general.update | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | system.global.id | call | introduced v25.10.0 |
 | system.host_id | call | introduced v25.10.0 |
 | system.info | call | introduced v25.10.0 |
@@ -834,10 +842,10 @@ causes a change.
 | update.status | call | introduced v25.10.0 |
 | update.status | event | introduced v25.10.0 |
 | update.update | call | introduced v25.10.0 |
-| ups.config | call | introduced v25.10.0 |
+| ups.config | call | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | ups.driver_choices | call | introduced v25.10.0 |
 | ups.port_choices | call | introduced v25.10.0 |
-| ups.update | call | introduced v25.10.0; changed v27.0.0 |
+| ups.update | call | introduced v25.10.0; changed v27.0.0, v28.0.0 (via referenced types) |
 | user.create | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | user.delete | call | introduced v25.10.0 |
 | user.get_instance | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
@@ -895,14 +903,14 @@ causes a change.
 | vm.port_wizard | call | introduced v25.10.0; changed v28.0.0 |
 | vm.poweroff | call | introduced v25.10.0 |
 | vm.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
-| vm.query | event | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| vm.query | event | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | vm.random_mac | call | introduced v25.10.0 |
 | vm.reset | call | introduced v28.0.0 |
 | vm.resolution_choices | call | introduced v25.10.0 |
 | vm.restart | job | introduced v25.10.0 |
 | vm.resume | call | introduced v25.10.0 |
 | vm.start | call | introduced v25.10.0 |
-| vm.status | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| vm.status | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | vm.stop | job | introduced v25.10.0 |
 | vm.supports_virtualization | call | introduced v25.10.0 |
 | vm.suspend | call | introduced v25.10.0 |
@@ -924,7 +932,7 @@ causes a change.
 | webui.crypto.get_certificate_domain_names | call | introduced v25.10.0 |
 | webui.dataset.details | call | introduced v28.0.0 |
 | webui.enclosure.dashboard | call | introduced v25.10.0 |
-| webui.main.dashboard.sys_info | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| webui.main.dashboard.sys_info | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | zfs.resource.attachments | call | introduced v28.0.0 |
 | zfs.resource.checksum_choices | call | introduced v28.0.0 |
 | zfs.resource.compression_choices | call | introduced v28.0.0 |
@@ -942,7 +950,7 @@ causes a change.
 | zfs.resource.list | event | introduced v28.0.0 |
 | zfs.resource.processes | call | introduced v28.0.0 |
 | zfs.resource.promote | call | introduced v28.0.0 |
-| zfs.resource.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| zfs.resource.query | call | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | zfs.resource.recommended_zvol_blocksize | call | introduced v28.0.0 |
 | zfs.resource.recordsize_choices | call | introduced v28.0.0 |
 | zfs.resource.rename | call | introduced v28.0.0 |
@@ -963,14 +971,14 @@ causes a change.
 | zfs.resource.userspace.list | call | introduced v28.0.0 |
 | zfs.resource.userspace.set | call | introduced v28.0.0 |
 | zfs.tier.config | call | introduced v27.0.0 |
-| zfs.tier.dataset_set_tier | call | introduced v27.0.0 |
-| zfs.tier.rewrite_job_cancel | call | introduced v27.0.0 |
-| zfs.tier.rewrite_job_create | call | introduced v27.0.0 |
-| zfs.tier.rewrite_job_failures | call | introduced v27.0.0 |
-| zfs.tier.rewrite_job_query | call | introduced v27.0.0 |
+| zfs.tier.dataset_set_tier | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
+| zfs.tier.rewrite_job_cancel | call | introduced v27.0.0; changed v28.0.0 |
+| zfs.tier.rewrite_job_create | call | introduced v27.0.0; changed v28.0.0 |
+| zfs.tier.rewrite_job_failures | call | introduced v27.0.0; changed v28.0.0 |
+| zfs.tier.rewrite_job_query | call | introduced v27.0.0; changed v28.0.0 (via referenced types) |
 | zfs.tier.rewrite_job_query | event | introduced v27.0.0 |
-| zfs.tier.rewrite_job_recover | call | introduced v27.0.0 |
-| zfs.tier.rewrite_job_status | call | introduced v27.0.0 |
+| zfs.tier.rewrite_job_recover | call | introduced v27.0.0; changed v28.0.0 |
+| zfs.tier.rewrite_job_status | call | introduced v27.0.0; changed v28.0.0 |
 | zfs.tier.rewrite_job_status | event | introduced v27.0.0 |
 | zfs.tier.update | call | introduced v27.0.0 |
 | zpool.query | call | introduced v27.0.0 |
@@ -998,8 +1006,10 @@ causes a change.
 | Acltype | type | introduced v25.10.0 |
 | ACMEDNSAuthenticatorAttributeSchema | type | introduced v25.10.0 |
 | ACMEDNSAuthenticatorCreate | type | introduced v28.0.0 |
+| AcmeDnsAuthenticatorOVHSchemaInput | type | introduced v25.10.0; removed v28.0.0 |
+| AcmeDnsAuthenticatorOVHSchemaInput2 | type | introduced v25.10.0; removed v28.0.0 |
 | ACMEDNSAuthenticatorSchema | type | introduced v25.10.0 |
-| ACMEDNSAuthenticatorUpdate | type | introduced v25.10.0 |
+| ACMEDNSAuthenticatorUpdate | type | introduced v25.10.0; changed v28.0.0 |
 | Action | type | introduced v25.10.0; removed v27.0.0 |
 | ActiveDirectoryConfig | type | introduced v25.10.0 |
 | ActiveDirectoryConfigInput | type | introduced v25.10.0 |
@@ -1018,20 +1028,25 @@ causes a change.
 | AlertListCategoriesOptions | type | introduced v27.0.0 |
 | AlertListChangedEvent | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | AlertListRemovedEvent | type | introduced v25.10.0 |
-| AlertServiceAddedEvent | type | introduced v25.10.0 |
-| AlertServiceChangedEvent | type | introduced v25.10.0 |
-| AlertServiceCreate | type | introduced v25.10.0 |
-| AlertServiceEntry | type | introduced v25.10.0 |
-| AlertServiceQueryResultItem | type | introduced v25.10.0 |
+| AlertServiceAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| AlertserviceAWSSNSServiceModelInput | type | introduced v25.10.0; removed v28.0.0 |
+| AlertserviceAWSSNSServiceModelInput2 | type | introduced v25.10.0; removed v28.0.0 |
+| AlertServiceChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| AlertServiceCreate | type | introduced v25.10.0; changed v28.0.0 |
+| AlertServiceEntry | type | introduced v25.10.0; changed v28.0.0 |
+| AlertServiceEntryInput | type | introduced v25.10.0; removed v28.0.0 |
+| AlertserviceInfluxDBServiceModelInput | type | introduced v25.10.0; removed v28.0.0 |
+| AlertserviceInfluxDBServiceModelInput2 | type | introduced v25.10.0; removed v28.0.0 |
+| AlertServiceQueryResultItem | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | AlertServiceRemovedEvent | type | introduced v25.10.0 |
 | Algorithm | type | introduced v25.10.0; removed v27.0.0 |
-| ApiKeyAddedEvent | type | introduced v25.10.0; changed v27.0.0 |
-| ApiKeyChangedEvent | type | introduced v25.10.0; changed v27.0.0 |
-| ApiKeyCreate | type | introduced v25.10.0 |
+| ApiKeyAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| ApiKeyChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| ApiKeyCreate | type | introduced v25.10.0; changed v28.0.0 |
 | APIKeyCredentialData | type | introduced v25.10.0 |
-| ApiKeyEntry | type | introduced v25.10.0; changed v27.0.0 |
-| ApiKeyEntryInput | type | introduced v25.10.0; removed v27.0.0 |
-| ApiKeyEntryWithKey | type | introduced v25.10.0; changed v27.0.0 |
+| ApiKeyEntry | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
+| ApiKeyEntryInput | type | introduced v25.10.0; removed v28.0.0 |
+| ApiKeyEntryWithKey | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | ApiKeyQueryResultItem | type | introduced v25.10.0; changed v27.0.0 |
 | ApiKeyRemovedEvent | type | introduced v25.10.0 |
 | ApiKeyScramData | type | introduced v27.0.0 |
@@ -1040,9 +1055,9 @@ causes a change.
 | AppActiveWorkloads | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | AppActiveWorkloadsInput | type | introduced v25.10.0 |
 | AppAddedEvent | type | introduced v25.10.0 |
-| AppAvailableItem | type | introduced v25.10.0 |
+| AppAvailableItem | type | introduced v25.10.0; changed v28.0.0 |
 | AppAvailableItemQueryResultItem | type | introduced v25.10.0 |
-| AppBulkUpgradeJobResult | type | introduced v27.0.0; changed v28.0.0 (via referenced types) |
+| AppBulkUpgradeJobResult | type | introduced v27.0.0; changed v28.0.0 |
 | AppCertificate | type | introduced v25.10.0 |
 | AppChangedEvent | type | introduced v25.10.0 |
 | AppContainerDetails | type | introduced v25.10.0; changed v27.0.0 |
@@ -1053,7 +1068,7 @@ causes a change.
 | AppContainerLogsFollowTailEventSourceArgs | type | introduced v25.10.0 |
 | AppContainerLogsFollowTailEventSourceEvent | type | introduced v25.10.0 |
 | AppContainerLogsFollowTailEventSourceEvent2 | type | introduced v25.10.0 |
-| AppContainerResponse | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| AppContainerResponse | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | AppCreate | type | introduced v28.0.0 |
 | AppCreateArgs | type | introduced v25.10.0; removed v28.0.0 |
 | AppDelete | type | introduced v25.10.0; changed v27.0.0 |
@@ -1064,15 +1079,16 @@ causes a change.
 | AppImageDeleteOptions | type | introduced v25.10.0 |
 | AppImageDockerhubRateLimitInfo | type | introduced v28.0.0 |
 | AppImageDockerhubRateLimitResult | type | introduced v25.10.0; removed v28.0.0 |
-| AppImageEntry | type | introduced v25.10.0; changed v27.0.0 |
+| AppImageEntry | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | AppImageParsedRepoTags | type | introduced v25.10.0 |
 | AppImagePull | type | introduced v28.0.0 |
 | AppImagePullArgs | type | introduced v25.10.0; removed v28.0.0 |
 | AppImageQueryResultItem | type | introduced v25.10.0; changed v27.0.0 |
 | AppInfo | type | introduced v25.10.0; removed v28.0.0 |
-| AppLatestItem | type | introduced v25.10.0 |
+| AppLatestItem | type | introduced v25.10.0; changed v28.0.0 |
 | AppLatestItemQueryResultItem | type | introduced v25.10.0 |
 | AppNetworks | type | introduced v25.10.0 |
+| AppOptions | type | introduced v28.0.0 |
 | AppPullImages | type | introduced v25.10.0 |
 | AppQueryResultItem | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | AppRegistryCreate | type | introduced v25.10.0 |
@@ -1110,9 +1126,10 @@ causes a change.
 | AuthApiKeyPlain | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | AuthCommonOptions | type | introduced v25.10.0; changed v27.0.0 |
 | Authenticator | type | introduced v25.10.0 |
-| AuthGenerateOnetimePasswordArgs | type | introduced v25.10.0 |
-| AuthMeResult | type | introduced v25.10.0; changed v28.0.0 |
-| AuthMeSource | type | introduced v25.10.0 |
+| AuthGenerateOnetimePassword | type | introduced v28.0.0 |
+| AuthGenerateOnetimePasswordArgs | type | introduced v25.10.0; removed v28.0.0 |
+| AuthMeResult | type | introduced v25.10.0; removed v28.0.0 |
+| AuthMeSource | type | introduced v25.10.0; removed v28.0.0 |
 | Authmethod | type | introduced v25.10.0 |
 | AuthOTPToken | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | AuthPasswordPlain | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
@@ -1131,8 +1148,9 @@ causes a change.
 | AuthSessionsRemovedEventFields | type | introduced v25.10.0 |
 | AuthTokenPlain | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | AuthUserInfo | type | introduced v25.10.0; changed v28.0.0 |
+| AuthUserInfoSource | type | introduced v28.0.0 |
 | Autotrim | type | introduced v25.10.0 |
-| AWSSNSServiceModel | type | introduced v25.10.0 |
+| AWSSNSServiceModel | type | introduced v25.10.0; changed v28.0.0 |
 | AzureBlobCredentialsModel | type | introduced v25.10.0 |
 | B2CredentialsModel | type | introduced v25.10.0 |
 | BackupInfo | type | introduced v25.10.0; removed v28.0.0 |
@@ -1144,13 +1162,14 @@ causes a change.
 | BootAttachOptions | type | introduced v25.10.0 |
 | BootEnvironmentActivate | type | introduced v28.0.0 |
 | BootEnvironmentActivateArgs | type | introduced v25.10.0; removed v28.0.0 |
-| BootEnvironmentAddedEvent | type | introduced v25.10.0 |
-| BootEnvironmentChangedEvent | type | introduced v25.10.0 |
+| BootEnvironmentAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| BootEnvironmentChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
 | BootEnvironmentClone | type | introduced v28.0.0 |
 | BootEnvironmentCloneArgs | type | introduced v25.10.0; removed v28.0.0 |
 | BootEnvironmentDestroy | type | introduced v28.0.0 |
 | BootEnvironmentDestroyArgs | type | introduced v25.10.0; removed v28.0.0 |
-| BootEnvironmentEntry | type | introduced v25.10.0 |
+| BootEnvironmentEntry | type | introduced v25.10.0; changed v28.0.0 |
+| BootEnvironmentEntryInput | type | introduced v25.10.0; removed v28.0.0 |
 | BootEnvironmentKeep | type | introduced v28.0.0 |
 | BootEnvironmentKeepArgs | type | introduced v25.10.0; removed v28.0.0 |
 | BootEnvironmentQueryResultItem | type | introduced v25.10.0 |
@@ -1166,17 +1185,17 @@ causes a change.
 | CatalogAppsArgs | type | introduced v25.10.0; removed v27.0.0 |
 | CatalogAppsResponse | type | introduced v27.0.0 |
 | CatalogAppVersionDetails | type | introduced v25.10.0 |
-| CatalogEntry | type | introduced v25.10.0 |
+| CatalogEntry | type | introduced v25.10.0; changed v28.0.0 |
 | CatalogTrainInfo | type | introduced v25.10.0 |
 | CatalogTrainsResponse | type | introduced v27.0.0 |
 | CatalogUpdate | type | introduced v27.0.0 |
 | CatalogUpdateArgs | type | introduced v25.10.0; removed v27.0.0 |
-| CertificateAddedEvent | type | introduced v25.10.0; changed v25.10.2 |
-| CertificateChangedEvent | type | introduced v25.10.0; changed v25.10.2 |
+| CertificateAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| CertificateChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
 | CertificateCreate | type | introduced v28.0.0 |
 | CertificateCreateArgs | type | introduced v25.10.0; changed v27.0.0 (via referenced types); removed v28.0.0 |
-| CertificateEntry | type | introduced v25.10.0 |
-| CertificateEntryInput | type | introduced v25.10.0; removed v25.10.2 |
+| CertificateEntry | type | introduced v25.10.0; changed v28.0.0 |
+| CertificateEntryInput | type | introduced v25.10.0; removed v28.0.0 |
 | CertificateExtensions | type | introduced v25.10.0; changed v27.0.0 |
 | CertificateQueryResultItem | type | introduced v25.10.0 |
 | CertificateRemovedEvent | type | introduced v25.10.0 |
@@ -1198,7 +1217,7 @@ causes a change.
 | CloudBackupSnapshotItemType | type | introduced v25.10.0 |
 | CloudBackupSyncOptions | type | introduced v25.10.0 |
 | CloudBackupUpdate | type | introduced v25.10.0 |
-| CloudCredentialCreate | type | introduced v25.10.0; changed v27.0.0 |
+| CloudCredentialCreate | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | CloudCredentialUpdate | type | introduced v25.10.0; changed v27.0.0 |
 | CloudCron | type | introduced v25.10.0 |
 | CloudFlareSchema | type | introduced v25.10.0 |
@@ -1214,6 +1233,7 @@ causes a change.
 | CloudSyncListDirectoryArgs | type | introduced v25.10.0; removed v28.0.0 |
 | CloudSyncOneDriveListDrivesArgs | type | introduced v25.10.0 |
 | CloudSyncOneDriveListDrivesDrive | type | introduced v25.10.0 |
+| CloudSyncOptions | type | introduced v28.0.0 |
 | CloudSyncProvider | type | introduced v25.10.0 |
 | CloudSyncProviderTaskSchemaItem | type | introduced v25.10.0 |
 | CloudSyncQueryResultItem | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
@@ -1235,7 +1255,7 @@ causes a change.
 | ContainerCreateArgs | type | introduced v27.0.0; removed v28.0.0 |
 | ContainerCreateImage | type | introduced v27.0.0 |
 | ContainerDeleteOptions | type | introduced v27.0.0 |
-| ContainerDetails | type | introduced v25.10.0; changed v27.0.0 |
+| ContainerDetails | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | ContainerDeviceAddedEvent | type | introduced v27.0.0 |
 | ContainerDeviceChangedEvent | type | introduced v27.0.0 |
 | ContainerDeviceCreate | type | introduced v28.0.0 |
@@ -1245,6 +1265,7 @@ causes a change.
 | ContainerDeviceEntryInput | type | introduced v27.0.0 |
 | ContainerDeviceNicAttachChoices | type | introduced v28.0.0 |
 | ContainerDeviceNicAttachChoicesResult | type | introduced v27.0.0; removed v28.0.0 |
+| ContainerDeviceOptions | type | introduced v28.0.0 |
 | ContainerDeviceQueryResultItem | type | introduced v27.0.0 |
 | ContainerDeviceRemovedEvent | type | introduced v27.0.0 |
 | ContainerDeviceUpdate | type | introduced v27.0.0 |
@@ -1286,14 +1307,14 @@ causes a change.
 | Credentials | type | introduced v25.10.0 |
 | CredentialsAddedEvent | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | CredentialsChangedEvent | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| CredentialsEntry | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| CredentialsEntry | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | CredentialsEntryInput | type | introduced v25.10.0; changed v27.0.0 |
 | CredentialsQueryResultItem | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | CredentialsRemovedEvent | type | introduced v25.10.0 |
 | CredentialsVerifyData | type | introduced v28.0.0 |
 | CredentialsVerifyResult | type | introduced v25.10.0; removed v28.0.0 |
 | CredKRBPrincipal | type | introduced v25.10.0 |
-| CredKRBUser | type | introduced v25.10.0 |
+| CredKRBUser | type | introduced v25.10.0; changed v28.0.0 |
 | CredLDAPAnonymous | type | introduced v25.10.0 |
 | CredLDAPMTLS | type | introduced v25.10.0 |
 | CredLDAPPlain | type | introduced v25.10.0 |
@@ -1310,26 +1331,29 @@ causes a change.
 | DefaultIdmapConfiguration | type | introduced v27.0.0 |
 | DefaultOpt | type | introduced v25.10.0; changed v25.10.1 |
 | DefaultOptInput | type | introduced v25.10.1 |
+| DeviceDisk | type | introduced v28.0.0 |
+| DeviceDiskPartition | type | introduced v28.0.0 |
+| DeviceDiskType | type | introduced v28.0.0 |
 | DeviceGetInfoDisk | type | introduced v25.10.0 |
 | DeviceGetInfoOther | type | introduced v25.10.0 |
 | DeviceGetInfoOtherTypeInput | type | introduced v25.10.0 |
 | DigitalOceanSchema | type | introduced v25.10.0 |
-| DirectoryServicesEntry | type | introduced v25.10.0 |
-| DirectoryServicesLeaveArgs | type | introduced v25.10.0 |
+| DirectoryServicesEntry | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| DirectoryServicesLeaveArgs | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | DirectoryServicesStatus | type | introduced v25.10.0 |
 | DirectoryServicesStatusChangedEvent | type | introduced v25.10.0 |
 | DirectoryServicesStatusResult | type | introduced v25.10.0; removed v27.0.0 |
-| DirectoryServicesUpdateArgs | type | introduced v25.10.0 |
-| DISABLED_ACLResult | type | introduced v25.10.0 |
+| DirectoryServicesUpdateArgs | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| DISABLED_ACLResult | type | introduced v25.10.0; changed v28.0.0 |
 | DiskDetails | type | introduced v25.10.0 |
 | DiskDetailsTypeInput | type | introduced v25.10.0 |
-| DiskEntry | type | introduced v25.10.0; changed v27.0.0 |
+| DiskEntry | type | introduced v25.10.0; changed v27.0.0, v27.1.0 |
 | DiskEntryEnclosure | type | introduced v25.10.0 |
-| DiskEntryInput | type | introduced v25.10.0; removed v27.0.0 |
-| DiskQueryAddedEvent | type | introduced v25.10.0; changed v27.0.0 |
-| DiskQueryChangedEvent | type | introduced v25.10.0; changed v27.0.0 |
+| DiskEntryInput | type | introduced v25.10.0; removed v27.1.0 |
+| DiskQueryAddedEvent | type | introduced v25.10.0; changed v27.1.0 |
+| DiskQueryChangedEvent | type | introduced v25.10.0; changed v27.1.0 |
 | DiskQueryRemovedEvent | type | introduced v25.10.0 |
-| DiskQueryResultItem | type | introduced v25.10.0; changed v27.0.0 |
+| DiskQueryResultItem | type | introduced v25.10.0; changed v27.0.0, v27.1.0 |
 | DiskResetSedArgs | type | introduced v27.0.0 |
 | DiskSetupSedArgs | type | introduced v27.0.0 |
 | DiskTemperatureAggEntry | type | introduced v25.10.0 |
@@ -1338,11 +1362,12 @@ causes a change.
 | DiskWipeModeInput | type | introduced v25.10.0 |
 | DisplayDevice | type | introduced v25.10.0; removed v28.0.0 |
 | DisplayWebURIOptions | type | introduced v25.10.0; removed v28.0.0 |
-| DNSAuthenticatorAddedEvent | type | introduced v25.10.0 |
-| DNSAuthenticatorChangedEvent | type | introduced v25.10.0 |
+| DNSAuthenticatorAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| DNSAuthenticatorChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
 | DNSAuthenticatorCreateArgs | type | introduced v25.10.0; removed v28.0.0 |
-| DNSAuthenticatorEntry | type | introduced v25.10.0 |
-| DNSAuthenticatorQueryResultItem | type | introduced v25.10.0 |
+| DNSAuthenticatorEntry | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| DNSAuthenticatorEntryInput | type | introduced v25.10.0; removed v28.0.0 |
+| DNSAuthenticatorQueryResultItem | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | DNSAuthenticatorRemovedEvent | type | introduced v25.10.0 |
 | DNSQueryItem | type | introduced v25.10.0 |
 | DNSQueryItemQueryResultItem | type | introduced v25.10.0 |
@@ -1417,6 +1442,7 @@ causes a change.
 | FileFollowTailEventSourceArgs | type | introduced v25.10.0 |
 | FilesystemChownArgs | type | introduced v25.10.0 |
 | FilesystemChownOptions | type | introduced v25.10.0 |
+| FilesystemCompatibilityPathConsumer | type | introduced v28.0.0 |
 | FilesystemDirEntry | type | introduced v25.10.0; changed v28.0.0 |
 | FilesystemDirEntryType | type | introduced v25.10.0 |
 | FilesystemDirQueryResultItem | type | introduced v25.10.0; changed v28.0.0 |
@@ -1426,7 +1452,7 @@ causes a change.
 | FilesystemMkdirData | type | introduced v28.0.0 |
 | FilesystemMkdirOptions | type | introduced v25.10.0 |
 | FilesystemPutOptions | type | introduced v25.10.0 |
-| FilesystemSetaclArgs | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| FilesystemSetaclArgs | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | FilesystemSetAclOptions | type | introduced v25.10.0; changed v27.0.0 |
 | FilesystemSetpermArgs | type | introduced v25.10.0 |
 | FilesystemSetpermOptions | type | introduced v25.10.0 |
@@ -1434,7 +1460,7 @@ causes a change.
 | FilesystemSetZfsAttributesData | type | introduced v28.0.0 |
 | FilesystemSetZfsAttributesOptions | type | introduced v27.0.0 |
 | FilesystemStatData | type | introduced v25.10.0; changed v28.0.0 |
-| FilesystemStatfsData | type | introduced v25.10.0 |
+| FilesystemStatfsData | type | introduced v25.10.0; changed v28.0.0 |
 | FTPCredentialsModel | type | introduced v25.10.0 |
 | FTPEntry | type | introduced v25.10.0 |
 | FTPUpdate | type | introduced v28.0.0 |
@@ -1450,12 +1476,13 @@ causes a change.
 | GPUInfoAddr | type | introduced v25.10.0 |
 | GPUInfoDevice | type | introduced v25.10.0 |
 | GraphIdentifier | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| GraphiteExporter | type | introduced v25.10.0 |
-| GroupAddedEvent | type | introduced v25.10.0 |
-| GroupChangedEvent | type | introduced v25.10.0 |
+| GraphiteExporter | type | introduced v25.10.0; changed v28.0.0 |
+| GroupAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| GroupChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
 | GroupCreate | type | introduced v25.10.0 |
 | GroupDeleteOptions | type | introduced v25.10.0 |
-| GroupEntry | type | introduced v25.10.0 |
+| GroupEntry | type | introduced v25.10.0; changed v28.0.0 |
+| GroupEntryInput | type | introduced v25.10.0; removed v28.0.0 |
 | GroupGetGroupObj | type | introduced v28.0.0 |
 | GroupGetGroupObjArgs | type | introduced v25.10.0; removed v28.0.0 |
 | GroupGetGroupObjData | type | introduced v28.0.0 |
@@ -1467,7 +1494,7 @@ causes a change.
 | HostPorts | type | introduced v25.10.0 |
 | HTTPCredentialsModel | type | introduced v25.10.0 |
 | HubicCredentialsModel | type | introduced v25.10.0 |
-| InfluxDBServiceModel | type | introduced v25.10.0 |
+| InfluxDBServiceModel | type | introduced v25.10.0; changed v28.0.0 |
 | InitShutdownScriptAddedEvent | type | introduced v25.10.0 |
 | InitShutdownScriptChangedEvent | type | introduced v25.10.0 |
 | InitShutdownScriptCreate | type | introduced v25.10.0 |
@@ -1508,8 +1535,8 @@ causes a change.
 | Interval | type | introduced v27.0.0 |
 | Iotype | type | introduced v25.10.0 |
 | IPA_SMBDomain | type | introduced v25.10.0 |
-| IPAConfig | type | introduced v25.10.0 |
-| IPAConfigInput | type | introduced v25.10.0 |
+| IPAConfig | type | introduced v25.10.0; changed v28.0.0 |
+| IPAConfigInput | type | introduced v25.10.0; changed v28.0.0 |
 | IpmiChassisIdentifyRequest | type | introduced v25.10.2 |
 | IpmiChassisIdentifyRequestVerb | type | introduced v25.10.2 |
 | IpmiChassisIdentifyVerb | type | introduced v25.10.0; removed v25.10.2 |
@@ -1537,13 +1564,15 @@ causes a change.
 | IscsiGroup | type | introduced v25.10.0 |
 | IscsiInitiatorCreate | type | introduced v25.10.0 |
 | IscsiInitiatorUpdate | type | introduced v25.10.0 |
-| ISCSIPortalAddedEvent | type | introduced v25.10.0 |
-| ISCSIPortalChangedEvent | type | introduced v25.10.0 |
+| ISCSIPortalAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| ISCSIPortalChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
 | IscsiPortalCreate | type | introduced v25.10.0 |
-| ISCSIPortalEntry | type | introduced v25.10.0 |
+| ISCSIPortalEntry | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| ISCSIPortalEntryInput | type | introduced v25.10.0; removed v28.0.0 |
 | IscsiPortalIP | type | introduced v25.10.0 |
-| IscsiPortalIPInfo | type | introduced v25.10.0 |
-| ISCSIPortalQueryResultItem | type | introduced v25.10.0 |
+| IscsiPortalIPInfo | type | introduced v25.10.0; changed v28.0.0 |
+| IscsiPortalIPInfoInput | type | introduced v25.10.0; removed v28.0.0 |
+| ISCSIPortalQueryResultItem | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | ISCSIPortalRemovedEvent | type | introduced v25.10.0 |
 | IscsiPortalUpdate | type | introduced v25.10.0 |
 | IscsiSession | type | introduced v25.10.0; removed v27.0.0 |
@@ -1562,11 +1591,11 @@ causes a change.
 | IscsiTargetCreate | type | introduced v25.10.0 |
 | IscsiTargetCreateMode | type | introduced v25.10.0 |
 | IscsiTargetCreateModeInput | type | introduced v25.10.0 |
-| ISCSITargetEntry | type | introduced v25.10.0 |
+| ISCSITargetEntry | type | introduced v25.10.0; changed v28.0.0 |
 | ISCSITargetEntryInput | type | introduced v25.10.0 |
 | ISCSITargetExtentAddedEvent | type | introduced v25.10.0 |
 | ISCSITargetExtentChangedEvent | type | introduced v25.10.0 |
-| ISCSITargetExtentEntry | type | introduced v25.10.0; changed v27.0.0 |
+| ISCSITargetExtentEntry | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | ISCSITargetExtentEntryInput | type | introduced v25.10.0 |
 | ISCSITargetExtentQueryResultItem | type | introduced v25.10.0; changed v27.0.0 |
 | ISCSITargetExtentRemovedEvent | type | introduced v25.10.0 |
@@ -1590,10 +1619,11 @@ causes a change.
 | JBOFRemovedEvent | type | introduced v25.10.0 |
 | JBOFUpdate | type | introduced v25.10.0 |
 | KerberosEntry | type | introduced v25.10.0 |
-| KerberosKeytabAddedEvent | type | introduced v25.10.0 |
-| KerberosKeytabChangedEvent | type | introduced v25.10.0 |
-| KerberosKeytabCreate | type | introduced v25.10.0 |
-| KerberosKeytabEntry | type | introduced v25.10.0 |
+| KerberosKeytabAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| KerberosKeytabChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| KerberosKeytabCreate | type | introduced v25.10.0; changed v28.0.0 |
+| KerberosKeytabEntry | type | introduced v25.10.0; changed v28.0.0 |
+| KerberosKeytabEntryInput | type | introduced v25.10.0; removed v28.0.0 |
 | KerberosKeytabQueryResultItem | type | introduced v25.10.0 |
 | KerberosKeytabRemovedEvent | type | introduced v25.10.0 |
 | KerberosKeytabUpdate | type | introduced v25.10.0 |
@@ -1607,17 +1637,17 @@ causes a change.
 | KerberosUpdateArgs | type | introduced v25.10.0 |
 | KeychainCredentialAddedEvent | type | introduced v25.10.0 |
 | KeychainCredentialChangedEvent | type | introduced v25.10.0 |
-| KeychainCredentialCreateSSHCredentialsEntry | type | introduced v25.10.0 |
-| KeychainCredentialCreateSSHKeyPairEntry | type | introduced v25.10.0 |
+| KeychainCredentialCreateSSHCredentialsEntry | type | introduced v25.10.0; changed v28.0.0 |
+| KeychainCredentialCreateSSHKeyPairEntry | type | introduced v25.10.0; changed v28.0.0 |
 | KeychainCredentialDeleteOptions | type | introduced v25.10.0 |
-| KeychainCredentialEntry | type | introduced v25.10.0 |
+| KeychainCredentialEntry | type | introduced v25.10.0; changed v28.0.0 |
 | KeychainCredentialEntryInput | type | introduced v25.10.0 |
 | KeychainCredentialEntryType | type | introduced v25.10.0 |
 | KeychainCredentialEntryTypeInput | type | introduced v25.10.0 |
 | KeychainCredentialGenerateSshKeyPairResult | type | introduced v25.10.0; removed v28.0.0 |
 | KeychainCredentialQueryResultItem | type | introduced v25.10.0 |
 | KeychainCredentialRemoteSshHostKeyScanArgs | type | introduced v25.10.0 |
-| KeychainCredentialRemoteSSHSemiautomaticSetup | type | introduced v25.10.0 |
+| KeychainCredentialRemoteSSHSemiautomaticSetup | type | introduced v25.10.0; changed v28.0.0 |
 | KeychainCredentialRemovedEvent | type | introduced v25.10.0 |
 | KeychainCredentialSetupSSHConnectionKeyExisting | type | introduced v25.10.0 |
 | KeychainCredentialSetupSSHConnectionKeyNew | type | introduced v25.10.0 |
@@ -1673,7 +1703,7 @@ causes a change.
 | NFS4ACEType | type | introduced v25.10.0 |
 | NFS4ACETypeInput | type | introduced v25.10.0 |
 | NFS4ACL_Flags | type | introduced v25.10.0 |
-| NFS4ACLResult | type | introduced v25.10.0 |
+| NFS4ACLResult | type | introduced v25.10.0; changed v28.0.0 |
 | NFSEntry | type | introduced v25.10.0 |
 | NFSGetNfs3ClientsEntry | type | introduced v25.10.0 |
 | NFSGetNfs3ClientsQueryResultItem | type | introduced v25.10.0 |
@@ -1703,22 +1733,22 @@ causes a change.
 | NVMetHostEntryInput | type | introduced v25.10.0; removed v27.0.0 |
 | NVMetHostQueryResultItem | type | introduced v25.10.0; changed v27.0.0 |
 | NVMetHostRemovedEvent | type | introduced v25.10.0 |
-| NVMetHostSubsysAddedEvent | type | introduced v25.10.0; changed v27.0.0 |
-| NVMetHostSubsysChangedEvent | type | introduced v25.10.0; changed v27.0.0 |
+| NVMetHostSubsysAddedEvent | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
+| NVMetHostSubsysChangedEvent | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | NVMetHostSubsysCreate | type | introduced v25.10.0 |
-| NVMetHostSubsysEntry | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| NVMetHostSubsysEntryInput | type | introduced v25.10.0; removed v27.0.0 |
-| NVMetHostSubsysQueryResultItem | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| NVMetHostSubsysEntry | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| NVMetHostSubsysEntryInput | type | introduced v25.10.0; changed v27.0.0; removed v28.0.0 |
+| NVMetHostSubsysQueryResultItem | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | NVMetHostSubsysRemovedEvent | type | introduced v25.10.0 |
 | NVMetHostSubsysUpdate | type | introduced v25.10.0 |
 | NVMetHostUpdate | type | introduced v25.10.0; changed v27.0.0 |
-| NVMetNamespaceAddedEvent | type | introduced v25.10.0; changed v27.0.0 |
-| NVMetNamespaceChangedEvent | type | introduced v25.10.0; changed v27.0.0 |
-| NVMetNamespaceCreate | type | introduced v25.10.0 |
+| NVMetNamespaceAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| NVMetNamespaceChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| NVMetNamespaceCreate | type | introduced v25.10.0; changed v28.0.0 |
 | NVMetNamespaceDeleteOptions | type | introduced v25.10.0 |
-| NVMetNamespaceEntry | type | introduced v25.10.0; changed v27.0.0 |
-| NVMetNamespaceEntryInput | type | introduced v25.10.0; removed v27.0.0 |
-| NVMetNamespaceQueryResultItem | type | introduced v25.10.0; changed v27.0.0 |
+| NVMetNamespaceEntry | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
+| NVMetNamespaceEntryInput | type | introduced v25.10.0; removed v28.0.0 |
+| NVMetNamespaceQueryResultItem | type | introduced v25.10.0; changed v27.0.0, v28.0.0 (via referenced types) |
 | NVMetNamespaceRemovedEvent | type | introduced v25.10.0 |
 | NVMetNamespaceUpdate | type | introduced v25.10.0 |
 | NVMetPortAddedEvent | type | introduced v25.10.0 |
@@ -1729,26 +1759,28 @@ causes a change.
 | NVMetPortEntry | type | introduced v25.10.0 |
 | NVMetPortQueryResultItem | type | introduced v25.10.0 |
 | NVMetPortRemovedEvent | type | introduced v25.10.0 |
-| NVMetPortSubsysAddedEvent | type | introduced v25.10.0 |
-| NVMetPortSubsysChangedEvent | type | introduced v25.10.0 |
+| NVMetPortSubsysAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| NVMetPortSubsysChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
 | NVMetPortSubsysCreate | type | introduced v25.10.0 |
-| NVMetPortSubsysEntry | type | introduced v25.10.0 |
-| NVMetPortSubsysQueryResultItem | type | introduced v25.10.0 |
+| NVMetPortSubsysEntry | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| NVMetPortSubsysEntryInput | type | introduced v25.10.0; removed v28.0.0 |
+| NVMetPortSubsysQueryResultItem | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | NVMetPortSubsysRemovedEvent | type | introduced v25.10.0 |
 | NVMetPortSubsysUpdate | type | introduced v25.10.0 |
 | NVMetPortUpdateFC | type | introduced v25.10.0 |
 | NVMetPortUpdateRDMATCP | type | introduced v25.10.0 |
-| NVMetSubsysAddedEvent | type | introduced v25.10.0 |
-| NVMetSubsysChangedEvent | type | introduced v25.10.0 |
+| NVMetSubsysAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| NVMetSubsysChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
 | NVMetSubsysCreate | type | introduced v25.10.0 |
 | NVMetSubsysDeleteOptions | type | introduced v25.10.0 |
-| NVMetSubsysEntry | type | introduced v25.10.0 |
+| NVMetSubsysEntry | type | introduced v25.10.0; changed v28.0.0 |
+| NVMetSubsysEntryInput | type | introduced v25.10.0; removed v28.0.0 |
 | NVMetSubsysQueryResultItem | type | introduced v25.10.0 |
 | NVMetSubsysRemovedEvent | type | introduced v25.10.0 |
 | NVMetSubsysUpdate | type | introduced v25.10.0 |
 | OneDriveCredentialsModel | type | introduced v25.10.0 |
 | OpsGenieServiceModel | type | introduced v25.10.0 |
-| OVHSchema | type | introduced v25.10.0 |
+| OVHSchema | type | introduced v25.10.0; changed v28.0.0 |
 | PagerDutyServiceModel | type | introduced v25.10.0 |
 | Passkey | type | introduced v27.0.0 |
 | PCloudCredentialsModel | type | introduced v25.10.0 |
@@ -1763,7 +1795,7 @@ causes a change.
 | PoolAttach | type | introduced v25.10.0 |
 | PoolAttachment | type | introduced v25.10.0 |
 | PoolChangedEvent | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| PoolCreate | type | introduced v25.10.0; changed v27.0.0 |
+| PoolCreate | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | PoolCreateChecksum | type | introduced v25.10.0 |
 | PoolCreateDeduplication | type | introduced v25.10.0 |
 | PoolCreateEncryptionOptions | type | introduced v25.10.0; changed v27.0.0 |
@@ -1788,20 +1820,20 @@ causes a change.
 | PoolDatasetCreateFilesystemDeduplication | type | introduced v25.10.0 |
 | PoolDatasetCreateFilesystemReadonlyInput | type | introduced v25.10.0 |
 | PoolDatasetCreateUserProperty | type | introduced v25.10.0 |
-| PoolDatasetCreateVolume | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| PoolDatasetCreateVolume | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | PoolDatasetDatasetQuota | type | introduced v25.10.0 |
 | PoolDatasetDeleteOptions | type | introduced v25.10.0 |
 | PoolDatasetDeleteResult | type | introduced v25.10.0 |
 | PoolDatasetEncryptionSummary | type | introduced v25.10.0 |
 | PoolDatasetEncryptionSummaryOptions | type | introduced v25.10.0 |
 | PoolDatasetEncryptionSummaryOptionsDataset | type | introduced v25.10.0 |
-| PoolDatasetEntry | type | introduced v25.10.0; changed v27.0.0 |
+| PoolDatasetEntry | type | introduced v25.10.0; changed v27.0.0, v28.0.0 (via referenced types) |
 | PoolDatasetEntryInput | type | introduced v25.10.0; changed v27.0.0 |
 | PoolDatasetEntryProperty | type | introduced v25.10.0 |
 | PoolDatasetEntryUserProperties | type | introduced v25.10.0 |
 | PoolDatasetLockOptions | type | introduced v25.10.0 |
 | PoolDatasetProjectQuota | type | introduced v25.10.0 |
-| PoolDatasetQueryResultItem | type | introduced v25.10.0; changed v27.0.0 |
+| PoolDatasetQueryResultItem | type | introduced v25.10.0; changed v27.0.0, v28.0.0 (via referenced types) |
 | PoolDatasetRemovedEvent | type | introduced v25.10.0 |
 | PoolDatasetRenameOptions | type | introduced v25.10.0 |
 | PoolDatasetSetQuota | type | introduced v25.10.0 |
@@ -1876,17 +1908,18 @@ causes a change.
 | PoolUpdateTopology | type | introduced v25.10.0; changed v27.0.0 |
 | POSIXACE | type | introduced v25.10.0 |
 | POSIXACE_Perms | type | introduced v25.10.0 |
-| POSIXACLResult | type | introduced v25.10.0 |
+| POSIXACLResult | type | introduced v25.10.0; changed v28.0.0 |
 | PrimaryDomainIdmap | type | introduced v25.10.0 |
 | PrivateDatasetOpt | type | introduced v25.10.0; changed v25.10.1 |
 | PrivateDatasetOptInput | type | introduced v25.10.1 |
-| PrivilegeAddedEvent | type | introduced v25.10.0 |
-| PrivilegeChangedEvent | type | introduced v25.10.0 |
-| PrivilegeCreate | type | introduced v25.10.0 |
-| PrivilegeEntry | type | introduced v25.10.0 |
-| PrivilegeQueryResultItem | type | introduced v25.10.0 |
+| PrivilegeAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| PrivilegeChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| PrivilegeCreate | type | introduced v25.10.0; changed v28.0.0 |
+| PrivilegeEntry | type | introduced v25.10.0; changed v28.0.0 |
+| PrivilegeEntryInput | type | introduced v25.10.0; removed v28.0.0 |
+| PrivilegeQueryResultItem | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | PrivilegeRemovedEvent | type | introduced v25.10.0 |
-| PrivilegeRolesEntry | type | introduced v25.10.0 |
+| PrivilegeRolesEntry | type | introduced v25.10.0; changed v28.0.0 |
 | PrivilegeRolesQueryResultItem | type | introduced v25.10.0 |
 | PrivilegeUpdate | type | introduced v25.10.0 |
 | PropertyValue | type | introduced v25.10.0 |
@@ -1901,7 +1934,7 @@ causes a change.
 | RebootInfo | type | introduced v25.10.0 |
 | RebootRequiredReason | type | introduced v25.10.0 |
 | RegistryMirror | type | introduced v27.0.0; removed v28.0.0 |
-| RemoteInfo | type | introduced v25.10.0; changed v27.0.0 |
+| RemoteInfo | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | ReplicationAddedEvent | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | ReplicationChangedEvent | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | ReplicationConfigEntry | type | introduced v25.10.0 |
@@ -1910,13 +1943,13 @@ causes a change.
 | ReplicationCountEligibleManualSnapshotsResult | type | introduced v25.10.0; removed v28.0.0 |
 | ReplicationCountEligibleManualSnapshotsTransport | type | introduced v25.10.0 |
 | ReplicationCountEligibleManualSnapshotsTransportInput | type | introduced v25.10.0 |
-| ReplicationCreate | type | introduced v25.10.0 |
+| ReplicationCreate | type | introduced v25.10.0; changed v28.0.0 |
 | ReplicationCreateReadonlyInput | type | introduced v25.10.0 |
 | ReplicationEligibleManualSnapshots | type | introduced v28.0.0 |
-| ReplicationEntry | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| ReplicationEntry | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 |
 | ReplicationEntryInput | type | introduced v25.10.0; changed v27.0.0 |
 | ReplicationLifetimeModel | type | introduced v25.10.0 |
-| ReplicationQueryResultItem | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| ReplicationQueryResultItem | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | ReplicationRemovedEvent | type | introduced v25.10.0 |
 | ReplicationRestoreOptions | type | introduced v25.10.0 |
 | ReplicationRunOnetimeArgs | type | introduced v25.10.0; removed v28.0.0 |
@@ -1927,18 +1960,21 @@ causes a change.
 | ReportingEntry | type | introduced v25.10.0 |
 | ReportingExporterAttributeSchema | type | introduced v25.10.0 |
 | ReportingExporterSchema | type | introduced v25.10.0 |
-| ReportingExporterUpdate | type | introduced v25.10.0 |
-| ReportingExportsAddedEvent | type | introduced v25.10.0 |
-| ReportingExportsChangedEvent | type | introduced v25.10.0 |
+| ReportingExportersGraphiteExporterInput | type | introduced v25.10.0; removed v28.0.0 |
+| ReportingExportersGraphiteExporterInput2 | type | introduced v25.10.0; removed v28.0.0 |
+| ReportingExporterUpdate | type | introduced v25.10.0; changed v28.0.0 |
+| ReportingExportsAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| ReportingExportsChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
 | ReportingExportsCreate | type | introduced v28.0.0 |
 | ReportingExportsCreateArgs | type | introduced v25.10.0; removed v28.0.0 |
-| ReportingExportsEntry | type | introduced v25.10.0 |
-| ReportingExportsQueryResultItem | type | introduced v25.10.0 |
+| ReportingExportsEntry | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
+| ReportingExportsEntryInput | type | introduced v25.10.0; removed v28.0.0 |
+| ReportingExportsQueryResultItem | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | ReportingExportsRemovedEvent | type | introduced v25.10.0 |
-| ReportingGetDataResponse | type | introduced v25.10.0; changed v27.0.0, v28.0.0 (via referenced types) |
-| ReportingGraphsItem | type | introduced v25.10.0 |
+| ReportingGetDataResponse | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
+| ReportingGraphsItem | type | introduced v25.10.0; changed v28.0.0 |
 | ReportingGraphsItemQueryResultItem | type | introduced v25.10.0 |
-| ReportingNetdataGraphsItem | type | introduced v25.10.0 |
+| ReportingNetdataGraphsItem | type | introduced v25.10.0; changed v28.0.0 |
 | ReportingNetdataGraphsItemQueryResultItem | type | introduced v25.10.0 |
 | ReportingQuery | type | introduced v25.10.0 |
 | ReportingRealtimeEventSourceArgs | type | introduced v25.10.0 |
@@ -1971,18 +2007,19 @@ causes a change.
 | RsyncTaskCreateModeInput | type | introduced v25.10.0 |
 | RsyncTaskEntry | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | RsyncTaskEntryInput | type | introduced v25.10.0 |
+| RsyncTaskOptions | type | introduced v28.0.0 |
 | RsyncTaskQueryResultItem | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | RsyncTaskRemovedEvent | type | introduced v25.10.0 |
 | RsyncTaskSchedule | type | introduced v25.10.0 |
 | RsyncTaskUpdate | type | introduced v25.10.0 |
 | S3AccesskeyAddedEvent | type | introduced v27.0.0 |
 | S3AccesskeyChangedEvent | type | introduced v27.0.0 |
-| S3AccesskeyCreate | type | introduced v27.0.0 |
-| S3AccesskeyEntry | type | introduced v27.0.0 |
+| S3AccesskeyCreate | type | introduced v27.0.0; changed v28.0.0 |
+| S3AccesskeyEntry | type | introduced v27.0.0; changed v28.0.0 |
 | S3AccesskeyEntryInput | type | introduced v27.0.0 |
 | S3AccesskeyEntryStatus | type | introduced v27.0.0 |
 | S3AccesskeyEntryStatusInput | type | introduced v27.0.0 |
-| S3AccesskeyEntryWithSecret | type | introduced v27.0.0 |
+| S3AccesskeyEntryWithSecret | type | introduced v27.0.0; changed v28.0.0 |
 | S3AccesskeyQueryResultItem | type | introduced v27.0.0 |
 | S3AccesskeyRemovedEvent | type | introduced v27.0.0 |
 | S3AccesskeyUpdate | type | introduced v27.0.0 |
@@ -1995,7 +2032,7 @@ causes a change.
 | S3Update | type | introduced v27.0.0; changed v27.1.0 |
 | Schema | type | introduced v25.10.0 |
 | Security | type | introduced v25.10.0 |
-| SerialInfo | type | introduced v25.10.0 |
+| SerialInfo | type | introduced v25.10.0; changed v28.0.0 |
 | Serialspeed | type | introduced v25.10.0 |
 | ServerAuthExtendedKeyUsageModel | type | introduced v27.0.0 |
 | ServerECCSRExtensionsModel | type | introduced v27.0.0 |
@@ -2011,32 +2048,34 @@ causes a change.
 | ServiceQueryResultItem | type | introduced v25.10.0 |
 | ServiceRemovedEvent | type | introduced v25.10.0 |
 | ServiceUpdate | type | introduced v25.10.0 |
-| SetupSSHConnectionManual | type | introduced v25.10.0 |
+| SetupSSHConnectionManual | type | introduced v25.10.0; changed v28.0.0 |
 | SetupSSHConnectionManualSetup | type | introduced v25.10.0 |
-| SetupSSHConnectionSemiautomatic | type | introduced v25.10.0 |
+| SetupSSHConnectionSemiautomatic | type | introduced v25.10.0; changed v28.0.0 |
 | SFTPCredentialsModel | type | introduced v25.10.0 |
 | SharingNFSAddedEvent | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | SharingNFSChangedEvent | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
-| SharingNFSEntry | type | introduced v25.10.0; changed v27.0.0 |
+| SharingNFSEntry | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | SharingNFSEntryInput | type | introduced v25.10.0; changed v27.0.0 |
-| SharingNFSQueryResultItem | type | introduced v25.10.0; changed v27.0.0 |
+| SharingNFSOptions | type | introduced v28.0.0 |
+| SharingNFSQueryResultItem | type | introduced v25.10.0; changed v27.0.0, v28.0.0 (via referenced types) |
 | SharingNFSRemovedEvent | type | introduced v25.10.0 |
 | SharingS3AddedEvent | type | introduced v27.0.0; changed v27.1.0 (via referenced types) |
 | SharingS3ChangedEvent | type | introduced v27.0.0; changed v27.1.0 (via referenced types) |
 | SharingS3Create | type | introduced v27.0.0; changed v27.1.0 |
-| SharingS3Entry | type | introduced v27.0.0; changed v27.1.0 |
+| SharingS3Entry | type | introduced v27.0.0; changed v27.1.0, v28.0.0 |
 | SharingS3EntryInput | type | introduced v27.0.0; changed v27.1.0 |
-| SharingS3QueryResultItem | type | introduced v27.0.0; changed v27.1.0 |
-| SharingS3RecoverableBucket | type | introduced v27.0.0; changed v27.1.0 |
+| SharingS3Options | type | introduced v28.0.0 |
+| SharingS3QueryResultItem | type | introduced v27.0.0; changed v27.1.0, v28.0.0 (via referenced types) |
+| SharingS3RecoverableBucket | type | introduced v27.0.0; changed v27.1.0, v28.0.0 |
 | SharingS3RecoverBucket | type | introduced v27.0.0 |
-| SharingS3RecoveredBucket | type | introduced v27.0.0; changed v27.1.0 (via referenced types) |
+| SharingS3RecoveredBucket | type | introduced v27.0.0; changed v27.1.0 (via referenced types), v28.0.0 |
 | SharingS3RemovedEvent | type | introduced v27.0.0 |
 | SharingS3Update | type | introduced v27.0.0; changed v27.1.0 |
 | SharingSMBAddedEvent | type | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types) |
 | SharingSMBChangedEvent | type | introduced v25.10.0; changed v25.10.1 (via referenced types), v27.0.0 (via referenced types), v27.1.0 (via referenced types) |
 | SharingSmbDefaultOptInput | type | introduced v25.10.0; removed v25.10.1 |
 | SharingSmbDefaultOptInput2 | type | introduced v25.10.0; removed v25.10.1 |
-| SharingSMBEntry | type | introduced v25.10.0; changed v25.10.1, v27.0.0, v27.1.0 (via referenced types) |
+| SharingSMBEntry | type | introduced v25.10.0; changed v25.10.1, v27.0.0, v27.1.0 (via referenced types), v28.0.0 (via referenced types) |
 | SharingSMBEntryInput | type | introduced v25.10.0; changed v25.10.1, v27.0.0, v27.1.0 |
 | SharingSMBEntryPurposeInput | type | introduced v25.10.0; removed v25.10.1 |
 | SharingSMBEntryPurposeInput2 | type | introduced v25.10.0; removed v25.10.1 |
@@ -2045,9 +2084,10 @@ causes a change.
 | SharingSmbLegacyOptInput2 | type | introduced v25.10.0; removed v27.1.0 |
 | SharingSmbMultiprotocolOptInput | type | introduced v25.10.0; removed v25.10.1 |
 | SharingSmbMultiprotocolOptInput2 | type | introduced v25.10.0; removed v25.10.1 |
+| SharingSMBOptions | type | introduced v28.0.0 |
 | SharingSmbPrivateDatasetOptInput | type | introduced v25.10.0; removed v25.10.1 |
 | SharingSmbPrivateDatasetOptInput2 | type | introduced v25.10.0; removed v25.10.1 |
-| SharingSMBQueryResultItem | type | introduced v25.10.0; changed v25.10.1, v27.0.0, v27.1.0 (via referenced types) |
+| SharingSMBQueryResultItem | type | introduced v25.10.0; changed v25.10.1, v27.0.0, v27.1.0 (via referenced types), v28.0.0 (via referenced types) |
 | SharingSMBRemovedEvent | type | introduced v25.10.0 |
 | SharingSMBSetaclArgs | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
 | SharingSMBSharePrecheckArgs | type | introduced v25.10.0 |
@@ -2062,6 +2102,7 @@ causes a change.
 | SharingWebshareCreate | type | introduced v27.0.0; changed v28.0.0 |
 | SharingWebshareEntry | type | introduced v27.0.0; changed v28.0.0 |
 | SharingWebshareEntryInput | type | introduced v27.0.0 |
+| SharingWebshareOptions | type | introduced v28.0.0 |
 | SharingWebshareQueryResultItem | type | introduced v27.0.0; changed v28.0.0 |
 | SharingWebshareRemovedEvent | type | introduced v27.0.0 |
 | SharingWebshareUpdate | type | introduced v27.0.0; changed v28.0.0 |
@@ -2070,7 +2111,7 @@ causes a change.
 | SigningKeyUsageModel | type | introduced v27.0.0 |
 | SlackServiceModel | type | introduced v25.10.0 |
 | SmbAuditConfig | type | introduced v25.10.0 |
-| SMBEntry | type | introduced v25.10.0; changed v27.0.0, v27.1.0 |
+| SMBEntry | type | introduced v25.10.0; changed v27.0.0, v27.1.0, v28.0.0 |
 | SMBEntryEncryption | type | introduced v25.10.0 |
 | SMBEntryEncryptionInput | type | introduced v25.10.0 |
 | SMBShareAcl | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
@@ -2092,16 +2133,17 @@ causes a change.
 | SourceValueType | type | introduced v25.10.0 |
 | SourceValueTypeInput | type | introduced v28.0.0 |
 | SSHCredentials | type | introduced v25.10.0 |
-| SSHCredentialsEntry | type | introduced v25.10.0 |
+| SSHCredentialsEntry | type | introduced v25.10.0; changed v28.0.0 |
 | SSHEntry | type | introduced v25.10.0 |
 | SSHKeyPair | type | introduced v25.10.0 |
 | SSHKeyPairEntry | type | introduced v25.10.0; removed v28.0.0 |
 | SSHUpdate | type | introduced v25.10.0 |
 | State | type | introduced v25.10.0; removed v27.0.0 |
-| StaticRouteAddedEvent | type | introduced v25.10.0 |
-| StaticRouteChangedEvent | type | introduced v25.10.0 |
+| StaticRouteAddedEvent | type | introduced v25.10.0; changed v28.0.0 |
+| StaticRouteChangedEvent | type | introduced v25.10.0; changed v28.0.0 |
 | StaticRouteCreate | type | introduced v25.10.0 |
-| StaticRouteEntry | type | introduced v25.10.0 |
+| StaticRouteEntry | type | introduced v25.10.0; changed v28.0.0 |
+| StaticRouteEntryInput | type | introduced v25.10.0; removed v28.0.0 |
 | StaticRouteQueryResultItem | type | introduced v25.10.0 |
 | StaticRouteRemovedEvent | type | introduced v25.10.0 |
 | StaticRouteUpdate | type | introduced v25.10.0 |
@@ -2122,7 +2164,7 @@ causes a change.
 | SupportUpdate | type | introduced v25.10.0 |
 | SwiftCredentialsModel | type | introduced v25.10.0 |
 | Sync | type | introduced v25.10.0 |
-| SysInfo | type | introduced v25.10.0; changed v27.0.0 |
+| SysInfo | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | Sysloglevel | type | introduced v25.10.0 |
 | SyslogServer | type | introduced v25.10.0 |
 | SyslogServerInput | type | introduced v25.10.0 |
@@ -2132,7 +2174,7 @@ causes a change.
 | SystemAdvancedUpdate | type | introduced v25.10.0; changed v27.0.0 |
 | SystemDatasetEntry | type | introduced v25.10.0 |
 | SystemDatasetUpdate | type | introduced v25.10.0 |
-| SystemGeneralEntry | type | introduced v25.10.0; changed v27.0.0 |
+| SystemGeneralEntry | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | SystemGeneralUpdateArgs | type | introduced v25.10.0 |
 | SystemInfoResult | type | introduced v25.10.0 |
 | SystemProductTypeResult | type | introduced v25.10.0 |
@@ -2150,7 +2192,7 @@ causes a change.
 | Tag | type | introduced v25.10.0 |
 | Target | type | introduced v25.10.0 |
 | TelegramServiceModel | type | introduced v25.10.0 |
-| TierInfo | type | introduced v25.10.0; changed v27.0.0 (via referenced types) |
+| TierInfo | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
 | TierInfoInput | type | introduced v27.0.0 |
 | Time | type | introduced v25.10.0 |
 | TimeLockedOpt | type | introduced v25.10.0; changed v25.10.1 |
@@ -2226,7 +2268,7 @@ causes a change.
 | UpdateUpdate | type | introduced v25.10.0 |
 | UpgradeOptions | type | introduced v25.10.0; removed v28.0.0 |
 | UpgradeSummaryOptions | type | introduced v25.10.0; removed v28.0.0 |
-| UPSEntry | type | introduced v25.10.0 |
+| UPSEntry | type | introduced v25.10.0; changed v28.0.0 |
 | UPSEntryMode | type | introduced v25.10.0 |
 | UPSEntryModeInput | type | introduced v25.10.0 |
 | UPSUpdate | type | introduced v27.0.0 |
@@ -2266,12 +2308,12 @@ causes a change.
 | Vendor | type | introduced v25.10.0 |
 | Versioning | type | introduced v27.0.0 |
 | VictorOpsServiceModel | type | introduced v25.10.0 |
-| VMAddedEvent | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| VMAddedEvent | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | VMBootloaderOptions | type | introduced v28.0.0 |
 | VMBootloaderOptionsResult | type | introduced v25.10.0; removed v28.0.0 |
 | VMBootloaderOvmfChoicesResult | type | introduced v25.10.0; removed v28.0.0 |
 | VMCDROMDevice | type | introduced v25.10.0 |
-| VMChangedEvent | type | introduced v25.10.0; changed v27.0.0 (via referenced types), v28.0.0 (via referenced types) |
+| VMChangedEvent | type | introduced v25.10.0; changed v28.0.0 (via referenced types) |
 | VMCpuModelChoicesResult | type | introduced v25.10.0; removed v28.0.0 |
 | VMCreate | type | introduced v28.0.0 |
 | VMCreateArgs | type | introduced v25.10.0; changed v27.0.0; removed v28.0.0 |
@@ -2311,7 +2353,7 @@ causes a change.
 | VMDisplayDeviceInfo | type | introduced v28.0.0 |
 | VMDisplayWebURIOptions | type | introduced v28.0.0 |
 | VMEntry | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
-| VMEntryInput | type | introduced v25.10.0; changed v27.0.0, v28.0.0 (via referenced types) |
+| VMEntryInput | type | introduced v25.10.0; changed v28.0.0 |
 | VMFlags | type | introduced v28.0.0 |
 | VMFlagsResult | type | introduced v25.10.0; removed v28.0.0 |
 | VMGetDisplayWebUri | type | introduced v28.0.0 |
@@ -2335,8 +2377,8 @@ causes a change.
 | VMRAWDeviceInput | type | introduced v25.10.0 |
 | VMRemovedEvent | type | introduced v25.10.0 |
 | VMStartOptions | type | introduced v25.10.0 |
-| VMStatus | type | introduced v25.10.0; changed v27.0.0 |
-| VMStatusInput | type | introduced v25.10.0; removed v27.0.0 |
+| VMStatus | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
+| VMStatusInput | type | introduced v25.10.0; removed v28.0.0 |
 | VMStopOptions | type | introduced v25.10.0 |
 | VMUpdate | type | introduced v25.10.0; changed v27.0.0 |
 | VMUSBDevice | type | introduced v25.10.0 |
@@ -2399,7 +2441,7 @@ causes a change.
 | ZFSResourceEncryptionUnlockSummaryArgsData | type | introduced v28.0.0 |
 | ZFSResourceEncryptionUnlockSummaryEntry | type | introduced v28.0.0 |
 | ZFSResourceEncryptionUnlockSummaryKey | type | introduced v28.0.0 |
-| ZFSResourceEntry | type | introduced v25.10.0; changed v27.0.0 |
+| ZFSResourceEntry | type | introduced v25.10.0; changed v27.0.0, v28.0.0 (via referenced types) |
 | ZFSResourceEntryInput | type | introduced v28.0.0 |
 | ZFSResourceListAddedEvent | type | introduced v28.0.0 |
 | ZFSResourceListChangedEvent | type | introduced v28.0.0 |
@@ -2442,11 +2484,11 @@ causes a change.
 | ZFSResourceUserspaceQuery | type | introduced v28.0.0 |
 | ZFSResourceUserspaceQuota | type | introduced v28.0.0 |
 | ZFSResourceUserspaceSetArgsData | type | introduced v28.0.0 |
-| ZfsTierDatasetSetTierArgs | type | introduced v27.0.0 |
+| ZfsTierDatasetSetTierArgs | type | introduced v27.0.0; changed v28.0.0 |
 | ZfsTierEntry | type | introduced v27.0.0 |
 | ZfsTierRewriteJobCancelArgs | type | introduced v27.0.0 |
 | ZfsTierRewriteJobCreateArgs | type | introduced v27.0.0 |
-| ZfsTierRewriteJobEntry | type | introduced v25.10.0; changed v27.0.0 |
+| ZfsTierRewriteJobEntry | type | introduced v25.10.0; changed v27.0.0, v28.0.0 |
 | ZfsTierRewriteJobEntryInput | type | introduced v27.0.0 |
 | ZfsTierRewriteJobEntryStatus | type | introduced v27.0.0 |
 | ZfsTierRewriteJobEntryStatusInput | type | introduced v25.10.0 |
@@ -2463,7 +2505,7 @@ causes a change.
 | ZfsTierRewriteJobRecoverArgs | type | introduced v27.0.0 |
 | ZfsTierRewriteJobStats | type | introduced v27.0.0 |
 | ZfsTierRewriteJobStatusArgs | type | introduced v27.0.0 |
-| ZfsTierRewriteJobStatusEntry | type | introduced v27.0.0 |
+| ZfsTierRewriteJobStatusEntry | type | introduced v27.0.0; changed v28.0.0 |
 | ZfsTierRewriteJobStatusEntryInput | type | introduced v27.0.0 |
 | ZfsTierRewriteJobStatusEventSourceArgs | type | introduced v27.0.0 |
 | ZfsTierRewriteJobStatusEventSourceEvent | type | introduced v27.0.0 |
