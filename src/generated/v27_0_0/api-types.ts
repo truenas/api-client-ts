@@ -64,6 +64,7 @@ import type {
   NFS4ACEInput,
   NFS4ACL_Flags,
   NVMetSubsysEntry,
+  NVMetSubsysEntryInput,
   OneDriveCredentialsModel,
   PCloudCredentialsModel,
   POSIXACE,
@@ -122,6 +123,7 @@ import type {
   UserTwofactorConfigEntry,
   VMDeviceEntry,
   VMDeviceEntryInput,
+  VMStatusInput,
   VMWareEntryStateStateInput,
   Volblocksize,
   WebDavCredentialsModel,
@@ -412,10 +414,6 @@ export interface AlertListChangedEvent {
   id: number;
   fields: AlertInput;
 }
-export interface ApiKeyAddedEvent {
-  id: number;
-  fields: ApiKeyEntry;
-}
 export interface ApiKeyEntry {
   id: number;
   name: string;
@@ -430,10 +428,6 @@ export interface ApiKeyEntry {
   local: boolean;
   revoked: boolean;
   revoked_reason: string | null;
-}
-export interface ApiKeyChangedEvent {
-  id: number;
-  fields: ApiKeyEntry;
 }
 export interface ApiKeyEntryWithKey {
   id: number;
@@ -1543,14 +1537,6 @@ export interface DiskEntry {
   sed: boolean | null;
   sed_status?: string | null;
 }
-export interface DiskQueryAddedEvent {
-  id: string;
-  fields: DiskEntry;
-}
-export interface DiskQueryChangedEvent {
-  id: string;
-  fields: DiskEntry;
-}
 export interface DiskQueryResultItem {
   identifier?: string;
   name?: string;
@@ -2044,16 +2030,21 @@ export interface NVMetHostQueryResultItem {
 }
 export interface NVMetHostSubsysAddedEvent {
   id: number;
-  fields: NVMetHostSubsysEntry;
+  fields: NVMetHostSubsysEntryInput;
+}
+export interface NVMetHostSubsysEntryInput {
+  id: number;
+  host: NVMetHostEntry;
+  subsys: NVMetSubsysEntryInput;
+}
+export interface NVMetHostSubsysChangedEvent {
+  id: number;
+  fields: NVMetHostSubsysEntryInput;
 }
 export interface NVMetHostSubsysEntry {
   id: number;
   host: NVMetHostEntry;
   subsys: NVMetSubsysEntry;
-}
-export interface NVMetHostSubsysChangedEvent {
-  id: number;
-  fields: NVMetHostSubsysEntry;
 }
 export interface NVMetHostSubsysQueryResultItem {
   id?: number;
@@ -2068,10 +2059,6 @@ export interface NVMetHostUpdate {
   dhchap_dhgroup?: ("2048-BIT" | "3072-BIT" | "4096-BIT" | "6144-BIT" | "8192-BIT") | null;
   dhchap_hash?: "SHA-256" | "SHA-384" | "SHA-512";
 }
-export interface NVMetNamespaceAddedEvent {
-  id: number;
-  fields: NVMetNamespaceEntry;
-}
 export interface NVMetNamespaceEntry {
   id: number;
   nsid?: number | null;
@@ -2085,10 +2072,6 @@ export interface NVMetNamespaceEntry {
   device_nguid: string;
   enabled?: boolean;
   locked: boolean | null;
-}
-export interface NVMetNamespaceChangedEvent {
-  id: number;
-  fields: NVMetNamespaceEntry;
 }
 export interface NVMetNamespaceQueryResultItem {
   id?: number;
@@ -4198,13 +4181,8 @@ export interface VMEntryInput {
   devices: VMDeviceEntryInput[];
   display_available: boolean;
   id: number;
-  status: VMStatus | null;
+  status: VMStatusInput | null;
   enable_secure_boot?: boolean;
-}
-export interface VMStatus {
-  state: string;
-  pid: number | null;
-  domain_state: string | null;
 }
 export interface VMChangedEvent {
   id: number;
@@ -4279,6 +4257,11 @@ export interface VMEntry {
   id: number;
   status: VMStatus;
   enable_secure_boot?: boolean;
+}
+export interface VMStatus {
+  state: string;
+  pid: number | null;
+  domain_state: string | null;
 }
 export interface VMQueryResultItem {
   command_line_args?: string;

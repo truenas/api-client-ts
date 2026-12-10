@@ -7,16 +7,13 @@ import type { ApiEventDirectory as PreviousApiEventDirectory } from '../v25_10_5
 
 import type {
   AlertListRemovedEvent,
-  ApiKeyRemovedEvent,
   CloudBackupRemovedEvent,
   CloudSyncRemovedEvent,
   CredentialsRemovedEvent,
-  DiskQueryRemovedEvent,
   InterfaceRemovedEvent,
   NTPServerRemovedEvent,
   NVMetHostRemovedEvent,
   NVMetHostSubsysRemovedEvent,
-  NVMetNamespaceRemovedEvent,
   PeriodicSnapshotTaskRemovedEvent,
   PoolDatasetRemovedEvent,
   PoolRemovedEvent,
@@ -30,8 +27,6 @@ import type {
 import type {
   AlertListAddedEvent,
   AlertListChangedEvent,
-  ApiKeyAddedEvent,
-  ApiKeyChangedEvent,
   CloudBackupAddedEvent,
   CloudBackupChangedEvent,
   CloudSyncAddedEvent,
@@ -46,8 +41,6 @@ import type {
   CoreGetJobsChangedEvent,
   CredentialsAddedEvent,
   CredentialsChangedEvent,
-  DiskQueryAddedEvent,
-  DiskQueryChangedEvent,
   InterfaceAddedEvent,
   InterfaceChangedEvent,
   NTPServerAddedEvent,
@@ -56,8 +49,6 @@ import type {
   NVMetHostChangedEvent,
   NVMetHostSubsysAddedEvent,
   NVMetHostSubsysChangedEvent,
-  NVMetNamespaceAddedEvent,
-  NVMetNamespaceChangedEvent,
   PeriodicSnapshotTaskAddedEvent,
   PeriodicSnapshotTaskChangedEvent,
   PoolAddedEvent,
@@ -107,12 +98,6 @@ export interface ApiEventDirectoryDelta {
     removed: AlertListRemovedEvent;
   };
 
-  'api_key.query': {
-    added: ApiKeyAddedEvent;
-    changed: ApiKeyChangedEvent;
-    removed: ApiKeyRemovedEvent;
-  };
-
   'cloud_backup.query': {
     added: CloudBackupAddedEvent;
     changed: CloudBackupChangedEvent;
@@ -148,12 +133,6 @@ export interface ApiEventDirectoryDelta {
     changed: CoreGetJobsChangedEvent;
   };
 
-  'disk.query': {
-    added: DiskQueryAddedEvent;
-    changed: DiskQueryChangedEvent;
-    removed: DiskQueryRemovedEvent;
-  };
-
   'interface.query': {
     added: InterfaceAddedEvent;
     changed: InterfaceChangedEvent;
@@ -170,12 +149,6 @@ export interface ApiEventDirectoryDelta {
     added: NVMetHostSubsysAddedEvent;
     changed: NVMetHostSubsysChangedEvent;
     removed: NVMetHostSubsysRemovedEvent;
-  };
-
-  'nvmet.namespace.query': {
-    added: NVMetNamespaceAddedEvent;
-    changed: NVMetNamespaceChangedEvent;
-    removed: NVMetNamespaceRemovedEvent;
   };
 
   'pool.dataset.query': {

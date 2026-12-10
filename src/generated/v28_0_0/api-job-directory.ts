@@ -8,13 +8,14 @@ import type { ApiJobDirectory as PreviousApiJobDirectory } from '../v27_1_0/api-
 import type {
   AppRollbackOptions,
   AppUpdate,
-  CertificateEntry,
+  CertificateUpdate,
   KMIPEntry,
   TunableCreate,
   TunableUpdate,
   ZFSFileAttrsData,
 } from '../v25_10_0/api-types';
 import type {
+  PoolEntry,
   SystemSecurityEntry,
 } from '../v27_0_0/api-types';
 import type {
@@ -22,18 +23,28 @@ import type {
   AppCreate,
   AppEntry,
   AppImagePull,
+  AppOptions,
   AppUpgradeBulkEntry,
   AppUpgradeOptions,
   AuditExport,
   CertificateCreate,
+  CertificateEntry,
   ContainerCreate,
   ContainerEntry,
+  DISABLED_ACLResult,
+  DirectoryServicesEntry,
+  DirectoryServicesLeaveArgs,
+  DirectoryServicesUpdateArgs,
   DockerEntry,
   DockerUpdate,
   FilesystemSetZfsAttributesData,
+  FilesystemSetaclArgs,
   KMIPUpdate,
   MailSendMessage,
   MailUpdate,
+  NFS4ACLResult,
+  POSIXACLResult,
+  PoolCreate,
   ReplicationRunOnetimeArgsData,
   SupportAttachTicket,
   SystemSecurityUpdate,
@@ -58,7 +69,7 @@ export interface ApiJobDirectoryDelta {
   };
 
   'app.create': {
-    params: [app_create: AppCreate];
+    params: [app_create: AppCreate, options?: AppOptions];
     response: AppEntry;
   };
 
@@ -78,7 +89,7 @@ export interface ApiJobDirectoryDelta {
   };
 
   'app.update': {
-    params: [app_name: string, update?: AppUpdate];
+    params: [app_name: string, update?: AppUpdate, options?: AppOptions];
     response: AppEntry;
   };
 
@@ -102,9 +113,24 @@ export interface ApiJobDirectoryDelta {
     response: CertificateEntry;
   };
 
+  'certificate.update': {
+    params: [id: number, certificate_update?: CertificateUpdate];
+    response: CertificateEntry;
+  };
+
   'container.create': {
     params: [container_create: ContainerCreate];
     response: ContainerEntry;
+  };
+
+  'directoryservices.leave': {
+    params: [credential: DirectoryServicesLeaveArgs];
+    response: null;
+  };
+
+  'directoryservices.update': {
+    params: [directoryservices_update?: DirectoryServicesUpdateArgs];
+    response: DirectoryServicesEntry;
   };
 
   'docker.update': {
@@ -117,6 +143,11 @@ export interface ApiJobDirectoryDelta {
     response: ZFSFileAttrsData;
   };
 
+  'filesystem.setacl': {
+    params: [filesystem_acl: FilesystemSetaclArgs];
+    response: NFS4ACLResult | POSIXACLResult | DISABLED_ACLResult;
+  };
+
   'kmip.update': {
     params: [kmip_update: KMIPUpdate];
     response: KMIPEntry;
@@ -125,6 +156,11 @@ export interface ApiJobDirectoryDelta {
   'mail.send': {
     params: [message: MailSendMessage, config?: MailUpdate];
     response: null;
+  };
+
+  'pool.create': {
+    params: [data: PoolCreate];
+    response: PoolEntry;
   };
 
   'replication.run_onetime': {

@@ -7,16 +7,21 @@ import type { ApiJobDirectory as PreviousApiJobDirectory } from '../v25_10_5/api
 
 import type {
   AppCreateArgs,
+  AppImagePullArgs,
   AppRollbackOptions,
   AppUpdate,
   CertificateEntry,
   DISABLED_ACLResult,
+  FilesystemChownArgs,
+  FilesystemSetpermArgs,
   MailSendMessage,
   NFS4ACLResult,
   POSIXACLResult,
+  PoolDdtPruneArgs,
   SupportNewTicketCommunity,
   SupportNewTicketEnterprise,
   UpgradeOptions,
+  VMDeviceConvertArgs,
   ZFSFileAttrsData,
 } from '../v25_10_0/api-types';
 import type {
@@ -61,6 +66,11 @@ export interface ApiJobDirectoryDelta {
   'app.delete': {
     params: [app_name: string, options?: AppDelete];
     response: true;
+  };
+
+  'app.image.pull': {
+    params: [image_pull: AppImagePullArgs];
+    response: null;
   };
 
   'app.redeploy': {
@@ -123,6 +133,11 @@ export interface ApiJobDirectoryDelta {
     response: DockerEntry;
   };
 
+  'filesystem.chown': {
+    params: [filesystem_chown: FilesystemChownArgs];
+    response: null;
+  };
+
   'filesystem.set_zfs_attributes': {
     params: [set_zfs_file_attributes: FilesystemSetZfsAttributesArgs];
     response: ZFSFileAttrsData;
@@ -133,6 +148,11 @@ export interface ApiJobDirectoryDelta {
     response: NFS4ACLResult | POSIXACLResult | DISABLED_ACLResult;
   };
 
+  'filesystem.setperm': {
+    params: [filesystem_setperm: FilesystemSetpermArgs];
+    response: null;
+  };
+
   'mail.send': {
     params: [message: MailSendMessage, config?: MailUpdate];
     response: null;
@@ -141,6 +161,11 @@ export interface ApiJobDirectoryDelta {
   'pool.create': {
     params: [data: PoolCreate];
     response: PoolEntry;
+  };
+
+  'pool.ddt_prune': {
+    params: [options: PoolDdtPruneArgs];
+    response: null;
   };
 
   'pool.prefetch': {
@@ -186,6 +211,11 @@ export interface ApiJobDirectoryDelta {
   'truenas.set_production': {
     params: [production: boolean, attach_debug?: boolean];
     response: SupportNewTicket | null;
+  };
+
+  'vm.device.convert': {
+    params: [vm_convert: VMDeviceConvertArgs];
+    response: boolean;
   };
 
   'zpool.scrub.run': {

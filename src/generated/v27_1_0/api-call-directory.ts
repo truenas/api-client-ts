@@ -11,9 +11,12 @@ import type {
 } from '../shared/query-types';
 
 import type {
+  DiskUpdate,
   SharingS3RecoverBucket,
 } from '../v27_0_0/api-types';
 import type {
+  DiskEntry,
+  DiskQueryResultItem,
   S3Entry,
   S3Update,
   SMBEntry,
@@ -33,6 +36,17 @@ import type {
 
 /** Entries added or changed in this version (directly, or through a referenced type). */
 export interface ApiCallDirectoryDelta {
+  'disk.query': {
+    params: [filters?: QueryFilters<DiskEntry>, options?: QueryOptions<DiskEntry>];
+    response: DiskEntry[] | DiskEntry | DiskQueryResultItem[] | DiskQueryResultItem | number;
+    entity: DiskEntry;
+  };
+
+  'disk.update': {
+    params: [id: string, data: DiskUpdate];
+    response: DiskEntry;
+  };
+
   's3.config': {
     params: [];
     response: S3Entry;

@@ -4,8 +4,11 @@
  */
 
 import type {
+  Advpowermgmt,
+  DiskEntryEnclosure,
   ExternalOpt,
   ExternalOptInput,
+  Hddstandby,
   SMBEntryEncryption,
   SMBEntryEncryptionInput,
   SmbAuditConfig,
@@ -47,6 +50,68 @@ export const TruesearchIndexPassProgressType = {
 } as const;
 export type TruesearchIndexPassProgressType = (typeof TruesearchIndexPassProgressType)[keyof typeof TruesearchIndexPassProgressType];
 
+export interface DiskEntry {
+  identifier: string;
+  name: string;
+  subsystem: string;
+  number: number;
+  serial: string;
+  lunid: string | null;
+  size: number | null;
+  description: string;
+  transfermode: string;
+  hddstandby: Hddstandby;
+  advpowermgmt: Advpowermgmt;
+  expiretime: {$date: number} | null;
+  model: string | null;
+  rotationrate: number | null;
+  type: string | null;
+  zfs_guid: string | null;
+  bus: string;
+  devname: string;
+  enclosure: DiskEntryEnclosure | null;
+  pool: string | null;
+  passwd?: string;
+  kmip_uid?: string | null;
+  sed: boolean | null;
+  sed_status?: string | null;
+  sed_min_password_length?: number | null;
+}
+export interface DiskQueryAddedEvent {
+  id: string;
+  fields: DiskEntry;
+}
+export interface DiskQueryChangedEvent {
+  id: string;
+  fields: DiskEntry;
+}
+export interface DiskQueryResultItem {
+  identifier?: string;
+  name?: string;
+  subsystem?: string;
+  number?: number;
+  serial?: string;
+  lunid?: string | null;
+  size?: number | null;
+  description?: string;
+  transfermode?: string;
+  hddstandby?: Hddstandby;
+  advpowermgmt?: Advpowermgmt;
+  expiretime?: {$date: number} | null;
+  model?: string | null;
+  rotationrate?: number | null;
+  type?: string | null;
+  zfs_guid?: string | null;
+  bus?: string;
+  devname?: string;
+  enclosure?: DiskEntryEnclosure | null;
+  pool?: string | null;
+  passwd?: string;
+  kmip_uid?: string | null;
+  sed?: boolean | null;
+  sed_status?: string | null;
+  sed_min_password_length?: number | null;
+}
 export interface LegacyOpt {
   recyclebin?: boolean;
   path_suffix?: string | null;

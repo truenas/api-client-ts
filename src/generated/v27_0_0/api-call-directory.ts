@@ -23,6 +23,10 @@ import type {
   AuthRespOTPRequired,
   AzureBlobCredentialsModel,
   B2CredentialsModel,
+  BootEnvironmentActivateArgs,
+  BootEnvironmentCloneArgs,
+  BootEnvironmentDestroyArgs,
+  BootEnvironmentEntry,
   BoxCredentialsModel,
   CatalogAppVersionDetails,
   CatalogEntry,
@@ -36,6 +40,8 @@ import type {
   DropboxCredentialsModel,
   FTPCredentialsModel,
   FailoverRebootInfo,
+  FilesystemDirEntry,
+  FilesystemMkdirArgs,
   GoogleCloudStorageCredentialsModel,
   GoogleDriveCredentialsModel,
   GooglePhotosCredentialsModel,
@@ -44,6 +50,7 @@ import type {
   InterfaceCreate,
   IscsiExtentCreate,
   IscsiExtentUpdate,
+  KeychainCredentialRemoteSshHostKeyScanArgs,
   MegaCredentialsModel,
   NVMetHostSubsysCreate,
   NVMetHostSubsysUpdate,
@@ -58,6 +65,7 @@ import type {
   PoolDatasetProjectQuota,
   PoolDatasetUpdate,
   PoolDatasetUserGroupQuota,
+  PoolSnapshotCloneArgs,
   PoolSnapshotCreateUpdateEntry,
   PoolSnapshotTaskCreate,
   PoolSnapshotTaskUpdate,
@@ -371,6 +379,21 @@ export interface ApiCallDirectoryDelta {
     response: AuthRespSuccess | AuthRespAuthErr | AuthRespExpired | AuthRespOTPRequired | AuthRespAuthRedirect | AuthRespDenied;
   };
 
+  'boot.environment.activate': {
+    params: [boot_environment_activate: BootEnvironmentActivateArgs];
+    response: BootEnvironmentEntry;
+  };
+
+  'boot.environment.clone': {
+    params: [boot_environment_clone: BootEnvironmentCloneArgs];
+    response: BootEnvironmentEntry;
+  };
+
+  'boot.environment.destroy': {
+    params: [boot_environment_destroy: BootEnvironmentDestroyArgs];
+    response: null;
+  };
+
   'boot.get_state': {
     params: [];
     response: BootGetState;
@@ -608,6 +631,11 @@ export interface ApiCallDirectoryDelta {
     response: ACLTemplateEntry[];
   };
 
+  'filesystem.mkdir': {
+    params: [filesystem_mkdir: FilesystemMkdirArgs];
+    response: FilesystemDirEntry;
+  };
+
   'interface.available_fec_modes': {
     params: [id: string];
     response: ('AUTO' | 'OFF' | 'RS' | 'BASER' | 'LLRS')[];
@@ -674,6 +702,11 @@ export interface ApiCallDirectoryDelta {
   'iscsi.global.update': {
     params: [iscsi_update?: ISCSIGlobalUpdateArgs];
     response: ISCSIGlobalEntry;
+  };
+
+  'keychaincredential.remote_ssh_host_key_scan': {
+    params: [keychain_remote_ssh_host_key_scan: KeychainCredentialRemoteSshHostKeyScanArgs];
+    response: string;
   };
 
   'lxc.bridge_choices': {
@@ -800,6 +833,11 @@ export interface ApiCallDirectoryDelta {
     params: [filters?: QueryFilters<PoolEntry>, options?: QueryOptions<PoolEntry>];
     response: PoolEntry[] | PoolEntry | PoolQueryResultItem[] | PoolQueryResultItem | number;
     entity: PoolEntry;
+  };
+
+  'pool.snapshot.clone': {
+    params: [data: PoolSnapshotCloneArgs];
+    response: true;
   };
 
   'pool.snapshot.create': {

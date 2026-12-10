@@ -5,13 +5,19 @@
 
 import type {
   Aclmode,
+  ActiveDirectoryConfig,
+  ActiveDirectoryConfigInput,
   AppImageAuthConfig,
+  AppImageParsedRepoTags,
   AppVersionInfo,
   Atime,
   AuditEntrySpace,
-  AuthMeSource,
   Authenticator,
+  AzureBlobCredentialsModel,
+  B2CredentialsModel,
+  Blocksize,
   Bootloader,
+  BoxCredentialsModel,
   Casesensitivity,
   CloudCron,
   CloudFlareSchema,
@@ -20,47 +26,106 @@ import type {
   CloudSyncCreateDirectionInput,
   CloudTaskAttributes,
   CloudTaskAttributesInput,
+  CredKRBPrincipal,
+  CredLDAPAnonymous,
+  CredLDAPMTLS,
+  CredLDAPPlain,
   DigitalOceanSchema,
   DockerStatusInfoStatusInput,
+  DropboxCredentialsModel,
+  Endpoint,
   Exec,
+  ExternalOpt,
+  FTPCredentialsModel,
   FilesystemDirEntryType,
   FilesystemMkdirOptions,
   GetDisplayDevice,
-  GraphiteExporter,
+  GoogleCloudStorageCredentialsModel,
+  GoogleDriveCredentialsModel,
+  GooglePhotosCredentialsModel,
+  HTTPCredentialsModel,
+  HubicCredentialsModel,
+  IPA_SMBDomain,
   InterfaceCreateAlias,
   InterfaceCreateAlias2,
   InterfaceCreateFailoverAlias,
   InterfaceCreateFailoverAlias2,
   InterfaceCreateTypeInput,
   InterfaceEntryAlias,
-  KeychainCredentialEntry,
+  IscsiExtentCreateType,
+  IscsiGroup,
+  IscsiTargetCreateMode,
+  IscsiTargetParameters,
+  KeychainCredentialEntryType,
+  KeychainCredentialSetupSSHConnectionKeyExisting,
+  KeychainCredentialSetupSSHConnectionKeyNew,
+  KeychainCredentialSetupSSHConnectionSemiAutomaticSetup,
+  LDAPConfig,
+  LDAPConfigInput,
+  Level,
   MailEntryOAuth,
-  OVHSchema,
+  MailServiceModel,
+  Maintainer,
+  MattermostServiceModel,
+  MegaCredentialsModel,
+  NFS4ACE,
+  NFS4ACEInput,
+  NFS4ACL_Flags,
+  NVMetPortEntry,
+  OneDriveCredentialsModel,
+  OpsGenieServiceModel,
+  PCloudCredentialsModel,
+  POSIXACE,
+  PagerDutyServiceModel,
+  PoolCreateChecksum,
+  PoolCreateDeduplication,
   PoolDatasetCreateFilesystemAcltypeInput,
   PoolDatasetCreateFilesystemChecksum,
   PoolDatasetCreateFilesystemDeduplication,
   PoolDatasetCreateFilesystemReadonlyInput,
   PoolDatasetCreateUserProperty,
+  PoolDatasetEntryProperty,
+  PoolDatasetEntryUserProperties,
   PoolDatasetUpdateUserProperty,
   PoolScrubEntry,
   Protocol,
   QueryOptionsModel,
+  Readonly,
+  ReplicationCountEligibleManualSnapshotsTransport,
   ReplicationCountEligibleManualSnapshotsTransportInput,
   ReplicationCreateReadonlyInput,
   ReplicationLifetimeModel,
   ReplicationTimeCronModel,
   Route53Schema,
+  Rpm,
   RsyncTaskCreateDirection,
   RsyncTaskCreateMode,
   RsyncTaskSchedule,
+  SFTPCredentialsModel,
+  SMBEntryEncryption,
+  SNMPTrapServiceModel,
+  SSHCredentials,
+  SSHKeyPair,
+  STIGType,
   Security,
+  SetupSSHConnectionManualSetup,
   ShellSchema,
+  Shutdown,
+  SlackServiceModel,
+  SmbAuditConfig,
   Snapdev,
   Snapdir,
+  StorjIxCredentialsModel,
+  StorjIxCredentialsModelInput,
+  SwiftCredentialsModel,
   Sync,
+  TelegramServiceModel,
   Time,
   TunableCreateType,
   TwoFactorAuthServices,
+  UPSEntryMode,
+  Unixcharset,
+  UnmappedGroupEntry,
   UserTwofactorConfigEntry,
   VMCDROMDevice,
   VMDiskDevice,
@@ -72,15 +137,27 @@ import type {
   VMRAWDevice,
   VMRAWDeviceInput,
   VMUSBDevice,
+  VictorOpsServiceModel,
   Volblocksize,
+  WebDavCredentialsModel,
+  YandexCredentialsModel,
   ZFSFileAttrsData,
   ZFSPropertiesEntry,
 } from '../v25_10_0/api-types';
 import type {
+  DefaultOpt,
   DockerStatusInfoStatus,
+  FCPStorageOpt,
+  MultiprotocolOpt,
+  PrivateDatasetOpt,
+  Purpose,
+  TimeLockedOpt,
+  TimeMachineOpt,
+  VeeamRepositoryOpt,
 } from '../v25_10_1/api-types';
 import type {
   AppActiveWorkloads,
+  AppContainerDetailsState,
   AuditExportQueryOptions,
   CertificateExtensions,
   ContainerCreateImage,
@@ -90,16 +167,34 @@ import type {
   ContainerNICDeviceInput,
   ContainerStatus,
   ContainerUSBDevice,
-  CredentialsEntry,
   DefaultIdmapConfiguration,
+  FilesystemSetAclOptions,
   FilesystemSetZfsAttributesOptions,
   InterfaceEntryState,
   IsolatedIdmapConfiguration,
+  Layout,
+  NVMetHostEntry,
   PoolCreateEncryptionOptions,
-  TierInfo,
+  PoolCreateTopology,
+  PoolSnapshotTaskDBEntry,
+  S3AccesskeyEntryStatus,
+  S3CredentialsModel,
   TierInfoInput,
-  VMStatus,
+  Versioning,
+  ZfsTierRewriteJobEntryStatus,
+  ZfsTierRewriteJobStats,
 } from '../v27_0_0/api-types';
+import type {
+  LegacyOpt,
+  S3GrantEntry,
+} from '../v27_1_0/api-types';
+
+export const AuthUserInfoSource = {
+  Local: 'LOCAL',
+  Activedirectory: 'ACTIVEDIRECTORY',
+  Ldap: 'LDAP',
+} as const;
+export type AuthUserInfoSource = (typeof AuthUserInfoSource)[keyof typeof AuthUserInfoSource];
 
 export const Compression = {
   On: 'ON',
@@ -163,6 +258,12 @@ export const Compression = {
 } as const;
 export type Compression = (typeof Compression)[keyof typeof Compression];
 
+export const DeviceDiskType = {
+  Hdd: 'HDD',
+  Ssd: 'SSD',
+} as const;
+export type DeviceDiskType = (typeof DeviceDiskType)[keyof typeof DeviceDiskType];
+
 export const Service = {
   Middleware: 'MIDDLEWARE',
   S3: 'S3',
@@ -200,11 +301,24 @@ export const ZFSResourceUserspaceEntryTypeInput = {
 } as const;
 export type ZFSResourceUserspaceEntryTypeInput = (typeof ZFSResourceUserspaceEntryTypeInput)[keyof typeof ZFSResourceUserspaceEntryTypeInput];
 
+export type AppContainerResponse = Record<string, ContainerDetails>;
+
 export type DockerBackupMap = Record<string, DockerBackupEntry>;
 
 export interface ACMEDNSAuthenticatorCreate {
   attributes: CloudFlareSchema | DigitalOceanSchema | OVHSchema | Route53Schema | ShellSchema;
   name: string;
+}
+export interface OVHSchema {
+  authenticator: "OVH";
+  application_key: string;
+  application_secret: string;
+  consumer_key: string;
+  endpoint: Endpoint;
+}
+export interface ACMEDNSAuthenticatorUpdate {
+  attributes?: CloudFlareSchema | DigitalOceanSchema | OVHSchema | Route53Schema | ShellSchema;
+  name?: string;
 }
 export interface Aggregations {
   min: {
@@ -241,6 +355,152 @@ export interface AlertListAddedEvent {
 export interface AlertListChangedEvent {
   id: number;
   fields: Alert;
+}
+export interface AlertServiceAddedEvent {
+  id: number;
+  fields: AlertServiceEntry;
+}
+export interface AlertServiceEntry {
+  name: string;
+  attributes:
+    | AWSSNSServiceModel
+    | InfluxDBServiceModel
+    | MailServiceModel
+    | MattermostServiceModel
+    | OpsGenieServiceModel
+    | PagerDutyServiceModel
+    | SlackServiceModel
+    | SNMPTrapServiceModel
+    | TelegramServiceModel
+    | VictorOpsServiceModel;
+  level: Level;
+  enabled?: boolean;
+  id: number;
+  type__title: string;
+}
+export interface AWSSNSServiceModel {
+  type: "AWSSNS";
+  region: string;
+  topic_arn: string;
+  aws_access_key_id: string;
+  aws_secret_access_key: string;
+}
+export interface InfluxDBServiceModel {
+  type: "InfluxDB";
+  host: string;
+  username: string;
+  password: string;
+  database: string;
+  series_name: string;
+}
+export interface AlertServiceChangedEvent {
+  id: number;
+  fields: AlertServiceEntry;
+}
+export interface AlertServiceCreate {
+  name: string;
+  attributes:
+    | AWSSNSServiceModel
+    | InfluxDBServiceModel
+    | MailServiceModel
+    | MattermostServiceModel
+    | OpsGenieServiceModel
+    | PagerDutyServiceModel
+    | SlackServiceModel
+    | SNMPTrapServiceModel
+    | TelegramServiceModel
+    | VictorOpsServiceModel;
+  level: Level;
+  enabled?: boolean;
+}
+export interface AlertServiceQueryResultItem {
+  name?: string;
+  attributes?:
+    | AWSSNSServiceModel
+    | InfluxDBServiceModel
+    | MailServiceModel
+    | MattermostServiceModel
+    | OpsGenieServiceModel
+    | PagerDutyServiceModel
+    | SlackServiceModel
+    | SNMPTrapServiceModel
+    | TelegramServiceModel
+    | VictorOpsServiceModel;
+  level?: Level;
+  enabled?: boolean;
+  id?: number;
+  type__title?: string;
+}
+export interface ApiKeyAddedEvent {
+  id: number;
+  fields: ApiKeyEntry;
+}
+export interface ApiKeyEntry {
+  id: number;
+  name: string;
+  username: string | null;
+  user_identifier: number | string;
+  iterations: number;
+  salt: string;
+  stored_key: string;
+  server_key: string;
+  created_at: {$date: number};
+  expires_at?: {$date: number} | null;
+  local: boolean;
+  revoked: boolean;
+  revoked_reason: string | null;
+}
+export interface ApiKeyChangedEvent {
+  id: number;
+  fields: ApiKeyEntry;
+}
+export interface ApiKeyCreate {
+  name: string;
+  username: string;
+  expires_at?: {$date: number} | null;
+}
+export interface ApiKeyEntryWithKey {
+  id: number;
+  name: string;
+  username: string | null;
+  user_identifier: number | string;
+  iterations: number;
+  salt: string;
+  stored_key: string;
+  server_key: string;
+  created_at: {$date: number};
+  expires_at?: {$date: number} | null;
+  local: boolean;
+  revoked: boolean;
+  revoked_reason: string | null;
+  key: string;
+  client_key: string;
+}
+export interface AppAvailableItem {
+  app_readme: string | null;
+  categories: string[];
+  description: string;
+  healthy: boolean;
+  healthy_error?: string | null;
+  home: string;
+  location: string;
+  latest_version: string | null;
+  latest_app_version: string | null;
+  latest_human_version: string | null;
+  last_update: {$date: number} | null;
+  name: string;
+  recommended: boolean;
+  title: string;
+  maintainers: Maintainer[];
+  tags: string[];
+  screenshots: string[];
+  sources: string[];
+  icon_url?: string | null;
+  catalog: string;
+  installed: boolean;
+  train: string;
+  popularity_rank: number | null;
+  [k: string]: unknown;
 }
 export interface AppBulkUpgradeJobResult {
   app_name: string;
@@ -297,9 +557,50 @@ export interface AppImageDockerhubRateLimitInfo {
   remaining_time_limit_in_secs?: number | null;
   error?: string | null;
 }
+export interface AppImageEntry {
+  id: string;
+  repo_tags: string[];
+  repo_digests: string[];
+  size: number;
+  dangling: boolean;
+  update_available: boolean;
+  created: string | null;
+  author: string | null;
+  comment: string | null;
+  parsed_repo_tags?: AppImageParsedRepoTags[] | null;
+}
 export interface AppImagePull {
   auth_config?: AppImageAuthConfig | null;
   image: string;
+}
+export interface AppLatestItem {
+  app_readme: string | null;
+  categories: string[];
+  description: string;
+  healthy: boolean;
+  healthy_error?: string | null;
+  home: string;
+  location: string;
+  latest_version: string | null;
+  latest_app_version: string | null;
+  latest_human_version: string | null;
+  last_update: {$date: number} | null;
+  name: string;
+  recommended: boolean;
+  title: string;
+  maintainers: Maintainer[];
+  tags: string[];
+  screenshots: string[];
+  sources: string[];
+  icon_url?: string | null;
+  catalog: string;
+  installed: boolean;
+  train: string;
+  popularity_rank: number | null;
+  [k: string]: unknown;
+}
+export interface AppOptions {
+  force_path_conflicts?: boolean;
 }
 export interface AppQueryResultItem {
   name?: string;
@@ -340,6 +641,7 @@ export interface AppUpgradeOptions {
     [k: string]: unknown;
   };
   snapshot_hostpaths?: boolean;
+  force_path_conflicts?: boolean;
 }
 export interface AppUpgradeSummary {
   latest_version: string;
@@ -418,33 +720,8 @@ export interface AuditQueryResultItemQueryResultItem {
   success?: boolean;
   [k: string]: unknown;
 }
-export interface AuthMeResult {
-  pw_name: string;
-  pw_gecos: string;
-  pw_dir: string;
-  pw_shell: string;
-  pw_uid: number;
-  pw_gid: number;
-  grouplist: number[] | null;
-  sid: string | null;
-  source: AuthMeSource;
-  local: boolean;
-  attributes: {
-    [k: string]: unknown;
-  };
-  two_factor_config: {
-    [k: string]: unknown;
-  };
-  privilege: ComposedPrivilege;
-  account_attributes: string[];
-}
-export interface ComposedPrivilege {
-  roles: string[];
-  allowlist: {
-    [k: string]: string;
-  }[];
-  web_shell?: boolean;
-  webui_access?: boolean;
+export interface AuthGenerateOnetimePassword {
+  username: string;
 }
 export interface AuthRespScram {
   response_type: "SCRAM_RESPONSE";
@@ -461,16 +738,22 @@ export interface AuthUserInfo {
   pw_gid: number;
   grouplist: number[] | null;
   sid: string | null;
-  source: AuthMeSource;
+  source: AuthUserInfoSource;
   local: boolean;
   attributes: {
     [k: string]: unknown;
   };
-  two_factor_config: {
-    [k: string]: unknown;
-  };
+  two_factor_config: UserTwofactorConfigEntry | null;
   privilege: ComposedPrivilege;
   account_attributes: string[];
+}
+export interface ComposedPrivilege {
+  roles: string[];
+  allowlist: {
+    [k: string]: string;
+  }[];
+  web_shell?: boolean;
+  webui_access?: boolean;
 }
 export interface AuthRespSuccess {
   response_type: "SUCCESS";
@@ -480,6 +763,25 @@ export interface AuthRespSuccess {
 }
 export interface BootEnvironmentActivate {
   id: string;
+}
+export interface BootEnvironmentAddedEvent {
+  id: string;
+  fields: BootEnvironmentEntry;
+}
+export interface BootEnvironmentEntry {
+  id: string;
+  dataset: string;
+  active: boolean;
+  activated: boolean;
+  created: {$date: number};
+  used_bytes: number;
+  used: string;
+  keep: boolean;
+  can_activate: boolean;
+}
+export interface BootEnvironmentChangedEvent {
+  id: string;
+  fields: BootEnvironmentEntry;
 }
 export interface BootEnvironmentClone {
   id: string;
@@ -491,6 +793,70 @@ export interface BootEnvironmentDestroy {
 export interface BootEnvironmentKeep {
   id: string;
   value: boolean;
+}
+export interface CatalogEntry {
+  id: string;
+  label: string;
+  preferred_trains: string[];
+  location: string;
+}
+export interface CertificateAddedEvent {
+  id: number;
+  fields: CertificateEntry;
+}
+export interface CertificateEntry {
+  id: number;
+  type: number;
+  name: string;
+  certificate: string | null;
+  privatekey: string | null;
+  CSR: string | null;
+  acme_uri: string | null;
+  domains_authenticators: {
+    [k: string]: unknown;
+  } | null;
+  renew_days: number | null;
+  acme: {
+    [k: string]: unknown;
+  } | null;
+  add_to_trusted_store: boolean;
+  root_path: string;
+  certificate_path: string | null;
+  privatekey_path: string | null;
+  csr_path: string | null;
+  cert_type: string;
+  cert_type_existing: boolean;
+  cert_type_CSR: boolean;
+  cert_type_CA: boolean;
+  chain_list: string[];
+  key_length: number | null;
+  key_type: string | null;
+  country: string | null;
+  state: string | null;
+  city: string | null;
+  organization: string | null;
+  organizational_unit: string | null;
+  common: string | null;
+  san: string[] | null;
+  email: string | null;
+  DN: string | null;
+  subject_name_hash: number | null;
+  extensions: {
+    [k: string]: unknown;
+  };
+  digest_algorithm: string | null;
+  lifetime: number | null;
+  from: string | null;
+  until: string | null;
+  serial: number | null;
+  chain: boolean | null;
+  fingerprint: string | null;
+  expired: boolean | null;
+  parsed: boolean;
+}
+export interface CertificateChangedEvent {
+  id: number;
+  fields: CertificateEntry;
 }
 export interface CertificateCreate {
   name: string;
@@ -552,6 +918,30 @@ export interface CloudBackupEntry {
   cache_path?: string | null;
   rate_limit?: number | null;
 }
+export interface CredentialsEntry {
+  id: number;
+  name: string;
+  provider:
+    | AzureBlobCredentialsModel
+    | B2CredentialsModel
+    | BoxCredentialsModel
+    | DropboxCredentialsModel
+    | FTPCredentialsModel
+    | GoogleCloudStorageCredentialsModel
+    | GoogleDriveCredentialsModel
+    | GooglePhotosCredentialsModel
+    | HTTPCredentialsModel
+    | HubicCredentialsModel
+    | MegaCredentialsModel
+    | OneDriveCredentialsModel
+    | PCloudCredentialsModel
+    | S3CredentialsModel
+    | SFTPCredentialsModel
+    | StorjIxCredentialsModel
+    | SwiftCredentialsModel
+    | WebDavCredentialsModel
+    | YandexCredentialsModel;
+}
 export interface CloudBackupQueryResultItem {
   id?: number;
   description?: string;
@@ -578,6 +968,29 @@ export interface CloudBackupQueryResultItem {
   absolute_paths?: boolean;
   cache_path?: string | null;
   rate_limit?: number | null;
+}
+export interface CloudCredentialCreate {
+  name: string;
+  provider:
+    | AzureBlobCredentialsModel
+    | B2CredentialsModel
+    | BoxCredentialsModel
+    | DropboxCredentialsModel
+    | FTPCredentialsModel
+    | GoogleCloudStorageCredentialsModel
+    | GoogleDriveCredentialsModel
+    | GooglePhotosCredentialsModel
+    | HTTPCredentialsModel
+    | HubicCredentialsModel
+    | MegaCredentialsModel
+    | OneDriveCredentialsModel
+    | PCloudCredentialsModel
+    | S3CredentialsModel
+    | SFTPCredentialsModel
+    | StorjIxCredentialsModelInput
+    | SwiftCredentialsModel
+    | WebDavCredentialsModel
+    | YandexCredentialsModel;
 }
 export interface CloudSyncEntry {
   id: number;
@@ -618,6 +1031,9 @@ export interface CloudSyncListDirectory {
   encryption_salt?: string;
   attributes: CloudTaskAttributesInput;
   args?: string;
+}
+export interface CloudSyncOptions {
+  force_path_conflicts?: boolean;
 }
 export interface CloudSyncQueryResultItem {
   id?: number;
@@ -674,6 +1090,12 @@ export interface ContainerCreate {
   pool?: string | null;
   image: ContainerCreateImage;
 }
+export interface ContainerDetails {
+  id: string;
+  service_name: string;
+  image: string;
+  state: AppContainerDetailsState;
+}
 export interface ContainerDeviceCreate {
   attributes: ContainerFilesystemDevice | ContainerGPUDevice | ContainerNICDeviceInput | ContainerUSBDevice;
   container: number;
@@ -681,6 +1103,9 @@ export interface ContainerDeviceCreate {
 export interface ContainerDeviceNicAttachChoices {
   BRIDGE: string[];
   MACVLAN: string[];
+}
+export interface ContainerDeviceOptions {
+  force_path_conflicts?: boolean;
 }
 export interface ContainerEntry {
   id: number;
@@ -739,6 +1164,121 @@ export interface CredentialsVerifyData {
   error?: string | null;
   excerpt?: string | null;
 }
+export interface CredKRBUser {
+  credential_type: "KERBEROS_USER";
+  username: string;
+  password: string;
+}
+export interface DeviceDisk {
+  name: string;
+  sectorsize: number | null;
+  number: number;
+  subsystem: string;
+  driver: string;
+  hctl: string;
+  size: number | null;
+  mediasize: number | null;
+  vendor: string | null;
+  ident: string;
+  serial: string;
+  model: string | null;
+  descr: string | null;
+  lunid: string | null;
+  bus: string;
+  type: DeviceDiskType;
+  blocks: number | null;
+  serial_lunid: string | null;
+  rotationrate: number | null;
+  stripesize: null;
+  parts: DeviceDiskPartition[];
+  dif: boolean;
+}
+export interface DeviceDiskPartition {
+  name: string;
+  id: string;
+  path: string;
+  disk: string;
+  fs_label: string | null;
+  partition_type: string;
+  partition_number: number;
+  partition_uuid: string;
+  start_sector: number;
+  end_sector: number;
+  start: number;
+  end: number;
+  size: number;
+  encrypted_provider: string | null;
+}
+export interface DirectoryServicesEntry {
+  id: number;
+  service_type: ("ACTIVEDIRECTORY" | "IPA" | "LDAP") | null;
+  credential: (CredKRBUser | CredKRBPrincipal | CredLDAPPlain | CredLDAPAnonymous | CredLDAPMTLS) | null;
+  enable: boolean;
+  enable_account_cache?: boolean;
+  enable_dns_updates?: boolean;
+  timeout?: number;
+  kerberos_realm?: string | null;
+  configuration?: (ActiveDirectoryConfig | IPAConfig | LDAPConfig) | null;
+}
+export interface IPAConfig {
+  target_server: string;
+  hostname: string;
+  domain: string;
+  basedn: string;
+  smb_domain?: IPA_SMBDomain | null;
+  validate_certificates?: boolean;
+}
+export interface DirectoryServicesLeaveArgs {
+  credential: CredKRBUser;
+}
+export interface DirectoryServicesUpdateArgs {
+  service_type?: ("ACTIVEDIRECTORY" | "IPA" | "LDAP") | null;
+  credential?: (CredKRBUser | CredKRBPrincipal | CredLDAPPlain | CredLDAPAnonymous | CredLDAPMTLS) | null;
+  enable?: boolean;
+  enable_account_cache?: boolean;
+  enable_dns_updates?: boolean;
+  timeout?: number;
+  kerberos_realm?: string | null;
+  configuration?: (ActiveDirectoryConfigInput | IPAConfigInput | LDAPConfigInput) | null;
+  force?: boolean;
+}
+export interface IPAConfigInput {
+  service_type: "IPA";
+  target_server: string;
+  hostname: string;
+  domain: string;
+  basedn: string;
+  smb_domain?: IPA_SMBDomain | null;
+  validate_certificates?: boolean;
+}
+export interface DISABLED_ACLResult {
+  path: string;
+  user: string | null;
+  group: string | null;
+  uid: number | null;
+  gid: number | null;
+  acltype: "DISABLED";
+  acl: null;
+  trivial: true;
+}
+export interface DNSAuthenticatorAddedEvent {
+  id: number;
+  fields: DNSAuthenticatorEntry;
+}
+export interface DNSAuthenticatorEntry {
+  id: number;
+  attributes: CloudFlareSchema | DigitalOceanSchema | OVHSchema | Route53Schema | ShellSchema;
+  name: string;
+}
+export interface DNSAuthenticatorChangedEvent {
+  id: number;
+  fields: DNSAuthenticatorEntry;
+}
+export interface DNSAuthenticatorQueryResultItem {
+  id?: number;
+  attributes?: CloudFlareSchema | DigitalOceanSchema | OVHSchema | Route53Schema | ShellSchema;
+  name?: string;
+}
 export interface DockerAddressPool {
   base: string;
   size: number;
@@ -786,6 +1326,12 @@ export interface DockerUpdate {
   cidr_v6?: string;
   registry_mirrors?: DockerRegistryMirror[];
   migrate_applications?: boolean;
+}
+export interface FilesystemCompatibilityPathConsumer {
+  service: string;
+  id: number | string;
+  name: string;
+  path: string;
 }
 export interface FilesystemDirEntry {
   name: string;
@@ -887,6 +1433,17 @@ export interface FilesystemMkdirData {
   path: string;
   options?: FilesystemMkdirOptions;
 }
+export interface FilesystemSetaclArgs {
+  path: string;
+  dacl: NFS4ACEInput[] | POSIXACE[];
+  options?: FilesystemSetAclOptions;
+  nfs41_flags?: NFS4ACL_Flags;
+  uid?: number | null;
+  user?: string | null;
+  gid?: number | null;
+  group?: string | null;
+  acltype?: ("NFS4" | "POSIX1E") | null;
+}
 export interface FilesystemSetZfsAttributesData {
   path: string;
   zfs_file_attributes: ZFSFileAttrsData;
@@ -927,6 +1484,29 @@ export interface FilesystemStatData {
   )[];
   user: string | null;
   group: string | null;
+}
+export interface FilesystemStatfsData {
+  flags: unknown[];
+  fsid: string;
+  fstype: unknown;
+  source: string;
+  dest: string;
+  blocksize: number;
+  total_blocks: number;
+  free_blocks: number;
+  avail_blocks: number;
+  total_blocks_str: string;
+  free_blocks_str: string;
+  avail_blocks_str: string;
+  files: number;
+  free_files: number;
+  name_max: number;
+  total_bytes: number;
+  free_bytes: number;
+  avail_bytes: number;
+  total_bytes_str: string;
+  free_bytes_str: string;
+  avail_bytes_str: string;
 }
 export interface FTPUpdate {
   port?: number;
@@ -970,6 +1550,41 @@ export interface FTPUpdate {
   ssltls_certificate?: number | null;
   options?: string;
 }
+export interface GraphiteExporter {
+  exporter_type: "GRAPHITE";
+  destination_ip: string;
+  destination_port: number;
+  prefix?: string;
+  namespace: string;
+  update_every?: number;
+  buffer_on_failures?: number;
+  send_names_instead_of_ids?: boolean;
+  matching_charts?: string;
+}
+export interface GroupAddedEvent {
+  id: number;
+  fields: GroupEntry;
+}
+export interface GroupEntry {
+  id: number;
+  gid: number;
+  name: string;
+  builtin: boolean;
+  sudo_commands?: string[];
+  sudo_commands_nopasswd?: string[];
+  smb?: boolean;
+  userns_idmap?: "DIRECT" | number | null;
+  group: string;
+  local: boolean;
+  sid: string | null;
+  roles: string[];
+  users?: number[];
+  immutable: boolean;
+}
+export interface GroupChangedEvent {
+  id: number;
+  fields: GroupEntry;
+}
 export interface GroupGetGroupObj {
   groupname?: string | null;
   gid?: number | null;
@@ -980,7 +1595,7 @@ export interface GroupGetGroupObjData {
   gr_gid: number;
   gr_mem: string[];
   sid?: string | null;
-  source: AuthMeSource;
+  source: AuthUserInfoSource;
   local: boolean;
 }
 export interface InterfaceAddedEvent {
@@ -1095,6 +1710,110 @@ export interface InterfaceUpdate {
   mtu?: number | null;
   fec_mode?: "AUTO" | "OFF" | "RS" | "BASER" | "LLRS";
 }
+export interface ISCSIPortalAddedEvent {
+  id: number;
+  fields: ISCSIPortalEntry;
+}
+export interface ISCSIPortalEntry {
+  id: number;
+  listen: IscsiPortalIPInfo[];
+  tag: number;
+  comment?: string;
+}
+export interface IscsiPortalIPInfo {
+  ip: string;
+  port: number;
+}
+export interface ISCSIPortalChangedEvent {
+  id: number;
+  fields: ISCSIPortalEntry;
+}
+export interface ISCSIPortalQueryResultItem {
+  id?: number;
+  listen?: IscsiPortalIPInfo[];
+  tag?: number;
+  comment?: string;
+}
+export interface ISCSITargetEntry {
+  id: number;
+  name: string;
+  alias?: string | null;
+  mode?: IscsiTargetCreateMode;
+  groups?: IscsiGroup[];
+  auth_networks?: string[];
+  rel_tgt_id: number;
+  iscsi_parameters?: IscsiTargetParameters | null;
+}
+export interface ISCSITargetExtentEntry {
+  id: number;
+  name: string;
+  type?: IscsiExtentCreateType;
+  disk?: string | null;
+  serial?: string | null;
+  path?: string | null;
+  dataset: string | null;
+  relative_path: string | null;
+  filesize?: string | number;
+  blocksize?: Blocksize;
+  pblocksize?: boolean;
+  avail_threshold?: number | null;
+  comment?: string;
+  naa: string;
+  insecure_tpc?: boolean;
+  xen?: boolean;
+  rpm?: Rpm;
+  ro?: boolean;
+  enabled?: boolean;
+  vendor: string;
+  product_id?: string | null;
+  locked: boolean | null;
+}
+export interface KerberosKeytabAddedEvent {
+  id: number;
+  fields: KerberosKeytabEntry;
+}
+export interface KerberosKeytabEntry {
+  id: number;
+  name: string;
+  file: string | null;
+}
+export interface KerberosKeytabChangedEvent {
+  id: number;
+  fields: KerberosKeytabEntry;
+}
+export interface KerberosKeytabCreate {
+  name: string;
+  file: string | null;
+}
+export interface KeychainCredentialCreateSSHCredentialsEntry {
+  name: string;
+  type: "SSH_CREDENTIALS";
+  attributes: SSHCredentials;
+}
+export interface KeychainCredentialCreateSSHKeyPairEntry {
+  name: string;
+  type: "SSH_KEY_PAIR";
+  attributes: SSHKeyPair;
+}
+export interface KeychainCredentialEntry {
+  id: number;
+  name: string;
+  type: KeychainCredentialEntryType;
+  attributes: SSHKeyPair | SSHCredentials;
+}
+export interface KeychainCredentialRemoteSSHSemiautomaticSetup {
+  name: string;
+  url: string;
+  verify_ssl?: boolean;
+  token?: string | null;
+  admin_username?: string;
+  password?: string | null;
+  otp_token?: string | null;
+  username?: string;
+  private_key: number;
+  connect_timeout?: number;
+  sudo?: boolean;
+}
 export interface KMIPUpdate {
   enabled?: boolean;
   manage_sed_disks?: boolean;
@@ -1152,6 +1871,17 @@ export interface MailUpdate {
   pass?: string | null;
   oauth?: MailEntryOAuth | null;
 }
+export interface NFS4ACLResult {
+  path: string;
+  user: string | null;
+  group: string | null;
+  uid: number | null;
+  gid: number | null;
+  acltype: "NFS4";
+  acl: NFS4ACE[];
+  aclflags: NFS4ACL_Flags;
+  trivial: boolean;
+}
 export interface NFSUpdate {
   servers?: number | null;
   allow_nonroot?: boolean;
@@ -1166,6 +1896,121 @@ export interface NFSUpdate {
   statd_lockd_log?: boolean;
   userd_manage_gids?: boolean;
   rdma?: boolean;
+}
+export interface NVMetHostSubsysAddedEvent {
+  id: number;
+  fields: NVMetHostSubsysEntry;
+}
+export interface NVMetHostSubsysEntry {
+  id: number;
+  host: NVMetHostEntry;
+  subsys: NVMetSubsysEntry;
+}
+export interface NVMetSubsysEntry {
+  id: number;
+  name: string;
+  subnqn?: string | null;
+  serial: string;
+  allow_any_host?: boolean;
+  pi_enable?: boolean | null;
+  qid_max?: number | null;
+  ieee_oui?: string | null;
+  ana?: boolean | null;
+  hosts?: number[] | null;
+  namespaces?: number[] | null;
+  ports?: number[] | null;
+}
+export interface NVMetHostSubsysChangedEvent {
+  id: number;
+  fields: NVMetHostSubsysEntry;
+}
+export interface NVMetHostSubsysQueryResultItem {
+  id?: number;
+  host?: NVMetHostEntry;
+  subsys?: NVMetSubsysEntry;
+}
+export interface NVMetNamespaceAddedEvent {
+  id: number;
+  fields: NVMetNamespaceEntry;
+}
+export interface NVMetNamespaceEntry {
+  id: number;
+  nsid?: number | null;
+  subsys: NVMetSubsysEntry;
+  device_type: "ZVOL" | "FILE";
+  device_path: string;
+  dataset: string | null;
+  relative_path: string | null;
+  filesize?: number | null;
+  device_uuid: string;
+  device_nguid: string;
+  enabled?: boolean;
+  locked: boolean | null;
+}
+export interface NVMetNamespaceChangedEvent {
+  id: number;
+  fields: NVMetNamespaceEntry;
+}
+export interface NVMetNamespaceCreate {
+  nsid?: number | null;
+  device_type: "ZVOL" | "FILE";
+  device_path: string;
+  filesize?: number | null;
+  enabled?: boolean;
+  subsys_id: number;
+}
+export interface NVMetNamespaceQueryResultItem {
+  id?: number;
+  nsid?: number | null;
+  subsys?: NVMetSubsysEntry;
+  device_type?: "ZVOL" | "FILE";
+  device_path?: string;
+  dataset?: string | null;
+  relative_path?: string | null;
+  filesize?: number | null;
+  device_uuid?: string;
+  device_nguid?: string;
+  enabled?: boolean;
+  locked?: boolean | null;
+}
+export interface NVMetPortSubsysAddedEvent {
+  id: number;
+  fields: NVMetPortSubsysEntry;
+}
+export interface NVMetPortSubsysEntry {
+  id: number;
+  port: NVMetPortEntry;
+  subsys: NVMetSubsysEntry;
+}
+export interface NVMetPortSubsysChangedEvent {
+  id: number;
+  fields: NVMetPortSubsysEntry;
+}
+export interface NVMetPortSubsysQueryResultItem {
+  id?: number;
+  port?: NVMetPortEntry;
+  subsys?: NVMetSubsysEntry;
+}
+export interface NVMetSubsysAddedEvent {
+  id: number;
+  fields: NVMetSubsysEntry;
+}
+export interface NVMetSubsysChangedEvent {
+  id: number;
+  fields: NVMetSubsysEntry;
+}
+export interface PoolCreate {
+  name: string;
+  encryption?: boolean;
+  dedup_table_quota?: "AUTO" | "CUSTOM" | null;
+  dedup_table_quota_value?: number | null;
+  deduplication?: PoolCreateDeduplication;
+  checksum?: PoolCreateChecksum;
+  encryption_options?: PoolCreateEncryptionOptions;
+  topology: PoolCreateTopology;
+  allow_duplicate_serials?: boolean;
+  all_sed?: boolean;
+  force_topology?: boolean;
 }
 export interface PoolDatasetChecksumChoicesResult {
   ON: "ON";
@@ -1245,6 +2090,116 @@ export interface PoolDatasetCreateVolume {
   volsize: number;
   volblocksize?: Volblocksize;
 }
+export interface PoolDatasetEntry {
+  id?: string;
+  type?: string;
+  name?: string;
+  pool?: string;
+  encrypted?: boolean;
+  encryption_root?: string | null;
+  key_loaded?: boolean | null;
+  children?: unknown[];
+  user_properties?: PoolDatasetEntryUserProperties;
+  locked?: boolean;
+  tier?: TierInfo | null;
+  deduplication?: PoolDatasetEntryProperty;
+  aclmode?: PoolDatasetEntryProperty;
+  acltype?: PoolDatasetEntryProperty;
+  xattr?: PoolDatasetEntryProperty;
+  atime?: PoolDatasetEntryProperty;
+  casesensitivity?: PoolDatasetEntryProperty;
+  checksum?: PoolDatasetEntryProperty;
+  exec?: PoolDatasetEntryProperty;
+  sync?: PoolDatasetEntryProperty;
+  compression?: PoolDatasetEntryProperty;
+  compressratio?: PoolDatasetEntryProperty;
+  origin?: PoolDatasetEntryProperty;
+  quota?: PoolDatasetEntryProperty;
+  refquota?: PoolDatasetEntryProperty;
+  reservation?: PoolDatasetEntryProperty;
+  refreservation?: PoolDatasetEntryProperty;
+  copies?: PoolDatasetEntryProperty;
+  snapdir?: PoolDatasetEntryProperty;
+  readonly?: PoolDatasetEntryProperty;
+  recordsize?: PoolDatasetEntryProperty;
+  sparse?: PoolDatasetEntryProperty;
+  volsize?: PoolDatasetEntryProperty;
+  volblocksize?: PoolDatasetEntryProperty;
+  key_format?: PoolDatasetEntryProperty;
+  encryption_algorithm?: PoolDatasetEntryProperty;
+  used?: PoolDatasetEntryProperty;
+  usedbychildren?: PoolDatasetEntryProperty;
+  usedbydataset?: PoolDatasetEntryProperty;
+  usedbyrefreservation?: PoolDatasetEntryProperty;
+  usedbysnapshots?: PoolDatasetEntryProperty;
+  available?: PoolDatasetEntryProperty;
+  special_small_block_size?: PoolDatasetEntryProperty;
+  pbkdf2iters?: PoolDatasetEntryProperty;
+  creation?: PoolDatasetEntryProperty;
+  snapdev?: PoolDatasetEntryProperty;
+  mountpoint?: string | null;
+  [k: string]: unknown;
+}
+export interface TierInfo {
+  tier_type: "REGULAR" | "PERFORMANCE";
+  tier_job?: ZfsTierRewriteJobEntry | null;
+}
+export interface ZfsTierRewriteJobEntry {
+  tier_job_id: string;
+  dataset_name: string;
+  job_uuid: string;
+  status: ZfsTierRewriteJobEntryStatus;
+}
+export interface PoolDatasetQueryResultItem {
+  id?: string;
+  type?: string;
+  name?: string;
+  pool?: string;
+  encrypted?: boolean;
+  encryption_root?: string | null;
+  key_loaded?: boolean | null;
+  children?: unknown[];
+  user_properties?: PoolDatasetEntryUserProperties;
+  locked?: boolean;
+  tier?: TierInfo | null;
+  deduplication?: PoolDatasetEntryProperty;
+  aclmode?: PoolDatasetEntryProperty;
+  acltype?: PoolDatasetEntryProperty;
+  xattr?: PoolDatasetEntryProperty;
+  atime?: PoolDatasetEntryProperty;
+  casesensitivity?: PoolDatasetEntryProperty;
+  checksum?: PoolDatasetEntryProperty;
+  exec?: PoolDatasetEntryProperty;
+  sync?: PoolDatasetEntryProperty;
+  compression?: PoolDatasetEntryProperty;
+  compressratio?: PoolDatasetEntryProperty;
+  origin?: PoolDatasetEntryProperty;
+  quota?: PoolDatasetEntryProperty;
+  refquota?: PoolDatasetEntryProperty;
+  reservation?: PoolDatasetEntryProperty;
+  refreservation?: PoolDatasetEntryProperty;
+  copies?: PoolDatasetEntryProperty;
+  snapdir?: PoolDatasetEntryProperty;
+  readonly?: PoolDatasetEntryProperty;
+  recordsize?: PoolDatasetEntryProperty;
+  sparse?: PoolDatasetEntryProperty;
+  volsize?: PoolDatasetEntryProperty;
+  volblocksize?: PoolDatasetEntryProperty;
+  key_format?: PoolDatasetEntryProperty;
+  encryption_algorithm?: PoolDatasetEntryProperty;
+  used?: PoolDatasetEntryProperty;
+  usedbychildren?: PoolDatasetEntryProperty;
+  usedbydataset?: PoolDatasetEntryProperty;
+  usedbyrefreservation?: PoolDatasetEntryProperty;
+  usedbysnapshots?: PoolDatasetEntryProperty;
+  available?: PoolDatasetEntryProperty;
+  special_small_block_size?: PoolDatasetEntryProperty;
+  pbkdf2iters?: PoolDatasetEntryProperty;
+  creation?: PoolDatasetEntryProperty;
+  snapdev?: PoolDatasetEntryProperty;
+  mountpoint?: string | null;
+  [k: string]: unknown;
+}
 export interface PoolDatasetUpdate {
   comments?: string;
   sync?: Sync;
@@ -1284,6 +2239,56 @@ export interface PoolScrubChangedEvent {
   id: number;
   fields: PoolScrubEntry;
 }
+export interface POSIXACLResult {
+  path: string;
+  user: string | null;
+  group: string | null;
+  uid: number | null;
+  gid: number | null;
+  acltype: "POSIX1E";
+  acl: POSIXACE[];
+  trivial: boolean;
+}
+export interface PrivilegeAddedEvent {
+  id: number;
+  fields: PrivilegeEntry;
+}
+export interface PrivilegeEntry {
+  id: number;
+  builtin_name: string | null;
+  name: string;
+  local_groups: (GroupEntry | UnmappedGroupEntry)[];
+  ds_groups: (GroupEntry | UnmappedGroupEntry)[];
+  roles?: string[];
+  web_shell: boolean;
+}
+export interface PrivilegeChangedEvent {
+  id: number;
+  fields: PrivilegeEntry;
+}
+export interface PrivilegeCreate {
+  name: string;
+  local_groups?: number[];
+  ds_groups?: (number | string)[];
+  roles?: string[];
+  web_shell: boolean;
+}
+export interface PrivilegeQueryResultItem {
+  id?: number;
+  builtin_name?: string | null;
+  name?: string;
+  local_groups?: (GroupEntry | UnmappedGroupEntry)[];
+  ds_groups?: (GroupEntry | UnmappedGroupEntry)[];
+  roles?: string[];
+  web_shell?: boolean;
+}
+export interface PrivilegeRolesEntry {
+  name: string;
+  title: string;
+  includes: string[];
+  builtin: boolean;
+  stig: STIGType | null;
+}
 export interface PropertyValueInput {
   raw: string;
   source: SourceValueInput | null;
@@ -1293,9 +2298,195 @@ export interface SourceValueInput {
   type: SourceValueTypeInput;
   value: string | null;
 }
+export interface RemoteInfo {
+  platform: string;
+  version: string;
+  license: {
+    [k: string]: unknown;
+  } | null;
+  system_serial: string;
+  hostname: string;
+  uptime_seconds: number;
+  datetime: {$date: number};
+}
+export interface ReplicationCreate {
+  name: string;
+  direction: CloudSyncCreateDirectionInput;
+  transport: ReplicationCountEligibleManualSnapshotsTransportInput;
+  ssh_credentials?: number | null;
+  netcat_active_side?: ("LOCAL" | "REMOTE") | null;
+  netcat_active_side_listen_address?: string | null;
+  netcat_active_side_port_min?: number | null;
+  netcat_active_side_port_max?: number | null;
+  netcat_passive_side_connect_address?: string | null;
+  sudo?: boolean;
+  /**
+   * @minItems 1
+   */
+  source_datasets: [string, ...string[]];
+  target_dataset: string;
+  recursive: boolean;
+  exclude?: string[];
+  properties?: boolean;
+  properties_exclude?: string[];
+  properties_override?: {
+    [k: string]: string;
+  };
+  replicate?: boolean;
+  encryption?: boolean;
+  encryption_inherit?: boolean | null;
+  encryption_key?: string | null;
+  encryption_key_format?: ("HEX" | "PASSPHRASE") | null;
+  encryption_key_location?: string | null;
+  periodic_snapshot_tasks?: number[];
+  naming_schema?: string[];
+  also_include_naming_schema?: string[];
+  name_regex?: string | null;
+  auto: boolean;
+  schedule?: ReplicationTimeCronModel | null;
+  restrict_schedule?: ReplicationTimeCronModel | null;
+  only_matching_schedule?: boolean;
+  allow_from_scratch?: boolean;
+  readonly?: ReplicationCreateReadonlyInput;
+  hold_pending_snapshots?: boolean;
+  retention_policy: "SOURCE" | "CUSTOM" | "NONE";
+  lifetime_value?: number | null;
+  lifetime_unit?: ("HOUR" | "DAY" | "WEEK" | "MONTH" | "YEAR") | null;
+  lifetimes?: ReplicationLifetimeModel[];
+  compression?: ("LZ4" | "PIGZ" | "PLZIP") | null;
+  speed_limit?: number | null;
+  large_block?: boolean;
+  embed?: boolean;
+  compressed?: boolean;
+  retries?: number;
+  logging_level?: ("DEBUG" | "INFO" | "WARNING" | "ERROR") | null;
+  enabled?: boolean;
+}
 export interface ReplicationEligibleManualSnapshots {
   total: number;
   eligible: number;
+}
+export interface ReplicationEntry {
+  id: number;
+  name: string;
+  direction: CloudSyncCreateDirection;
+  transport: ReplicationCountEligibleManualSnapshotsTransport;
+  ssh_credentials?: KeychainCredentialEntry | null;
+  netcat_active_side?: ("LOCAL" | "REMOTE") | null;
+  netcat_active_side_listen_address?: string | null;
+  netcat_active_side_port_min?: number | null;
+  netcat_active_side_port_max?: number | null;
+  netcat_passive_side_connect_address?: string | null;
+  sudo?: boolean;
+  /**
+   * @minItems 1
+   */
+  source_datasets: [string, ...string[]];
+  target_dataset: string;
+  recursive: boolean;
+  exclude?: string[];
+  properties?: boolean;
+  properties_exclude?: string[];
+  properties_override?: {
+    [k: string]: string;
+  };
+  replicate?: boolean;
+  encryption?: boolean;
+  encryption_inherit?: boolean | null;
+  encryption_key?: string | null;
+  encryption_key_format?: ("HEX" | "PASSPHRASE") | null;
+  encryption_key_location?: string | null;
+  periodic_snapshot_tasks: PoolSnapshotTaskDBEntry[];
+  naming_schema?: string[];
+  also_include_naming_schema?: string[];
+  name_regex?: string | null;
+  auto: boolean;
+  schedule?: ReplicationTimeCronModel | null;
+  restrict_schedule?: ReplicationTimeCronModel | null;
+  only_matching_schedule?: boolean;
+  allow_from_scratch?: boolean;
+  readonly?: Readonly;
+  hold_pending_snapshots?: boolean;
+  retention_policy: "SOURCE" | "CUSTOM" | "NONE";
+  lifetime_value?: number | null;
+  lifetime_unit?: ("HOUR" | "DAY" | "WEEK" | "MONTH" | "YEAR") | null;
+  lifetimes?: ReplicationLifetimeModel[];
+  compression?: ("LZ4" | "PIGZ" | "PLZIP") | null;
+  speed_limit?: number | null;
+  large_block?: boolean;
+  embed?: boolean;
+  compressed?: boolean;
+  retries?: number;
+  logging_level?: ("DEBUG" | "INFO" | "WARNING" | "ERROR") | null;
+  enabled?: boolean;
+  state: {
+    [k: string]: unknown;
+  };
+  job: {
+    [k: string]: unknown;
+  } | null;
+  has_encrypted_dataset_keys: boolean;
+}
+export interface ReplicationQueryResultItem {
+  id?: number;
+  name?: string;
+  direction?: CloudSyncCreateDirection;
+  transport?: ReplicationCountEligibleManualSnapshotsTransport;
+  ssh_credentials?: KeychainCredentialEntry | null;
+  netcat_active_side?: ("LOCAL" | "REMOTE") | null;
+  netcat_active_side_listen_address?: string | null;
+  netcat_active_side_port_min?: number | null;
+  netcat_active_side_port_max?: number | null;
+  netcat_passive_side_connect_address?: string | null;
+  sudo?: boolean;
+  /**
+   * @minItems 1
+   */
+  source_datasets?: [string, ...string[]];
+  target_dataset?: string;
+  recursive?: boolean;
+  exclude?: string[];
+  properties?: boolean;
+  properties_exclude?: string[];
+  properties_override?: {
+    [k: string]: string;
+  };
+  replicate?: boolean;
+  encryption?: boolean;
+  encryption_inherit?: boolean | null;
+  encryption_key?: string | null;
+  encryption_key_format?: ("HEX" | "PASSPHRASE") | null;
+  encryption_key_location?: string | null;
+  periodic_snapshot_tasks?: PoolSnapshotTaskDBEntry[];
+  naming_schema?: string[];
+  also_include_naming_schema?: string[];
+  name_regex?: string | null;
+  auto?: boolean;
+  schedule?: ReplicationTimeCronModel | null;
+  restrict_schedule?: ReplicationTimeCronModel | null;
+  only_matching_schedule?: boolean;
+  allow_from_scratch?: boolean;
+  readonly?: Readonly;
+  hold_pending_snapshots?: boolean;
+  retention_policy?: "SOURCE" | "CUSTOM" | "NONE";
+  lifetime_value?: number | null;
+  lifetime_unit?: ("HOUR" | "DAY" | "WEEK" | "MONTH" | "YEAR") | null;
+  lifetimes?: ReplicationLifetimeModel[];
+  compression?: ("LZ4" | "PIGZ" | "PLZIP") | null;
+  speed_limit?: number | null;
+  large_block?: boolean;
+  embed?: boolean;
+  compressed?: boolean;
+  retries?: number;
+  logging_level?: ("DEBUG" | "INFO" | "WARNING" | "ERROR") | null;
+  enabled?: boolean;
+  state?: {
+    [k: string]: unknown;
+  };
+  job?: {
+    [k: string]: unknown;
+  } | null;
+  has_encrypted_dataset_keys?: boolean;
 }
 export interface ReplicationRunOnetimeArgsData {
   direction: CloudSyncCreateDirectionInput;
@@ -1348,10 +2539,35 @@ export interface ReplicationRunOnetimeArgsData {
   only_from_scratch?: boolean;
   mount?: boolean;
 }
+export interface ReportingExporterUpdate {
+  enabled?: boolean;
+  attributes?: GraphiteExporter;
+  name?: string;
+}
+export interface ReportingExportsAddedEvent {
+  id: number;
+  fields: ReportingExportsEntry;
+}
+export interface ReportingExportsEntry {
+  id: number;
+  enabled: boolean;
+  attributes: GraphiteExporter;
+  name: string;
+}
+export interface ReportingExportsChangedEvent {
+  id: number;
+  fields: ReportingExportsEntry;
+}
 export interface ReportingExportsCreate {
   enabled: boolean;
   attributes: GraphiteExporter;
   name: string;
+}
+export interface ReportingExportsQueryResultItem {
+  id?: number;
+  enabled?: boolean;
+  attributes?: GraphiteExporter;
+  name?: string;
 }
 export interface ReportingGetDataResponse {
   name: string;
@@ -1361,6 +2577,18 @@ export interface ReportingGetDataResponse {
   start: number;
   end: number;
   legend: string[];
+}
+export interface ReportingGraphsItem {
+  name: string;
+  title: string;
+  vertical_label: string;
+  identifiers: string[] | null;
+}
+export interface ReportingNetdataGraphsItem {
+  name: string;
+  title: string;
+  vertical_label: string;
+  identifiers: string[] | null;
 }
 export interface ReportingUpdate {
   tier0_days?: number;
@@ -1398,6 +2626,9 @@ export interface RsyncTaskEntry {
     [k: string]: unknown;
   } | null;
 }
+export interface RsyncTaskOptions {
+  force_path_conflicts?: boolean;
+}
 export interface RsyncTaskQueryResultItem {
   id?: number;
   path?: string;
@@ -1429,6 +2660,325 @@ export interface RsyncTaskQueryResultItem {
     [k: string]: unknown;
   } | null;
 }
+export interface S3AccesskeyCreate {
+  name: string;
+  username: string;
+  access_key?: string | null;
+  enabled?: boolean;
+  expires_at?: {$date: number} | null;
+  manage_buckets?: boolean;
+  secret?: string | null;
+}
+export interface S3AccesskeyEntry {
+  id: number;
+  name: string;
+  username: string | null;
+  user_identifier: number | string;
+  local: boolean;
+  access_key: string;
+  enabled: boolean;
+  expires_at?: {$date: number} | null;
+  created_at: {$date: number};
+  last_used_at?: {$date: number} | null;
+  manage_buckets?: boolean;
+  status: S3AccesskeyEntryStatus;
+}
+export interface S3AccesskeyEntryWithSecret {
+  id: number;
+  name: string;
+  username: string | null;
+  user_identifier: number | string;
+  local: boolean;
+  access_key: string;
+  enabled: boolean;
+  expires_at?: {$date: number} | null;
+  created_at: {$date: number};
+  last_used_at?: {$date: number} | null;
+  manage_buckets?: boolean;
+  status: S3AccesskeyEntryStatus;
+  secret: string;
+}
+export interface SerialInfo {
+  name: string;
+  location: string;
+  drivername: string;
+  start: string;
+  description: string;
+}
+export interface SetupSSHConnectionManual {
+  private_key: KeychainCredentialSetupSSHConnectionKeyNew | KeychainCredentialSetupSSHConnectionKeyExisting;
+  connection_name: string;
+  setup_type?: "MANUAL";
+  manual_setup: SetupSSHConnectionManualSetup;
+}
+export interface SetupSSHConnectionSemiautomatic {
+  private_key: KeychainCredentialSetupSSHConnectionKeyNew | KeychainCredentialSetupSSHConnectionKeyExisting;
+  connection_name: string;
+  setup_type?: "SEMI-AUTOMATIC";
+  semi_automatic_setup: KeychainCredentialSetupSSHConnectionSemiAutomaticSetup;
+}
+export interface SharingNFSEntry {
+  id: number;
+  path: string;
+  dataset: string | null;
+  relative_path: string | null;
+  aliases?: string[];
+  comment?: string;
+  networks?: string[];
+  hosts?: string[];
+  ro?: boolean;
+  maproot_user?: string | null;
+  maproot_group?: string | null;
+  mapall_user?: string | null;
+  mapall_group?: string | null;
+  security?: ("SYS" | "KRB5" | "KRB5I" | "KRB5P")[];
+  enabled?: boolean;
+  locked: boolean | null;
+  expose_snapshots?: boolean;
+  tier?: TierInfo | null;
+}
+export interface SharingNFSOptions {
+  force_path_conflicts?: boolean;
+}
+export interface SharingNFSQueryResultItem {
+  id?: number;
+  path?: string;
+  dataset?: string | null;
+  relative_path?: string | null;
+  aliases?: string[];
+  comment?: string;
+  networks?: string[];
+  hosts?: string[];
+  ro?: boolean;
+  maproot_user?: string | null;
+  maproot_group?: string | null;
+  mapall_user?: string | null;
+  mapall_group?: string | null;
+  security?: ("SYS" | "KRB5" | "KRB5I" | "KRB5P")[];
+  enabled?: boolean;
+  locked?: boolean | null;
+  expose_snapshots?: boolean;
+  tier?: TierInfo | null;
+}
+export interface SharingS3Entry {
+  id: number;
+  name: string;
+  dataset: string;
+  layout?: Layout;
+  enabled?: boolean;
+  owner: string;
+  owner_uid: number;
+  grants?: S3GrantEntry[];
+  permissions_model?: "S3" | "MULTIPROTOCOL";
+  object_ownership?: "BUCKET_OWNER_ENFORCED" | "BUCKET_OWNER_PREFERRED" | "OBJECT_WRITER";
+  versioning?: Versioning;
+  snapshot_versions?: string[];
+  snapshot_versions_max?: number;
+  multipart_etag?: "COMPOSITE" | "MINTED";
+  object_lock?: boolean;
+  object_lock_default_mode?: ("GOVERNANCE" | "COMPLIANCE") | null;
+  object_lock_default_days?: number | null;
+  audit?:
+    | (
+        | "GetObject"
+        | "PutObject"
+        | "DeleteObject"
+        | "GetObjectTagging"
+        | "PutObjectTagging"
+        | "DeleteObjectTagging"
+        | "ListBucket"
+        | "GetBucketLocation"
+        | "ListBucketMultipartUploads"
+        | "ListMultipartUploadParts"
+        | "AbortMultipartUpload"
+        | "PutObjectRetention"
+        | "PutObjectLegalHold"
+        | "ListAllMyBuckets"
+        | "GetObjectAcl"
+        | "PutObjectAcl"
+        | "GetBucketAcl"
+        | "PutBucketAcl"
+        | "PutBucketVersioning"
+        | "CreateBucket"
+        | "DeleteBucket"
+        | "GetBucketPolicy"
+        | "PutBucketPolicy"
+        | "DeleteBucketPolicy"
+      )[]
+    | "ALL"
+    | null;
+  audit_overflow?: ("DROP" | "BACKPRESSURE") | null;
+  locked?: boolean | null;
+  tier?: TierInfo | null;
+}
+export interface SharingS3Options {
+  force_path_conflicts?: boolean;
+}
+export interface SharingS3QueryResultItem {
+  id?: number;
+  name?: string;
+  dataset?: string;
+  layout?: Layout;
+  enabled?: boolean;
+  owner?: string;
+  owner_uid?: number;
+  grants?: S3GrantEntry[];
+  permissions_model?: "S3" | "MULTIPROTOCOL";
+  object_ownership?: "BUCKET_OWNER_ENFORCED" | "BUCKET_OWNER_PREFERRED" | "OBJECT_WRITER";
+  versioning?: Versioning;
+  snapshot_versions?: string[];
+  snapshot_versions_max?: number;
+  multipart_etag?: "COMPOSITE" | "MINTED";
+  object_lock?: boolean;
+  object_lock_default_mode?: ("GOVERNANCE" | "COMPLIANCE") | null;
+  object_lock_default_days?: number | null;
+  audit?:
+    | (
+        | "GetObject"
+        | "PutObject"
+        | "DeleteObject"
+        | "GetObjectTagging"
+        | "PutObjectTagging"
+        | "DeleteObjectTagging"
+        | "ListBucket"
+        | "GetBucketLocation"
+        | "ListBucketMultipartUploads"
+        | "ListMultipartUploadParts"
+        | "AbortMultipartUpload"
+        | "PutObjectRetention"
+        | "PutObjectLegalHold"
+        | "ListAllMyBuckets"
+        | "GetObjectAcl"
+        | "PutObjectAcl"
+        | "GetBucketAcl"
+        | "PutBucketAcl"
+        | "PutBucketVersioning"
+        | "CreateBucket"
+        | "DeleteBucket"
+        | "GetBucketPolicy"
+        | "PutBucketPolicy"
+        | "DeleteBucketPolicy"
+      )[]
+    | "ALL"
+    | null;
+  audit_overflow?: ("DROP" | "BACKPRESSURE") | null;
+  locked?: boolean | null;
+  tier?: TierInfo | null;
+}
+export interface SharingS3RecoverableBucket {
+  name: string;
+  dataset: string;
+  layout?: Layout;
+  enabled?: boolean;
+  owner: string;
+  owner_uid: number;
+  grants?: S3GrantEntry[];
+  permissions_model?: "S3" | "MULTIPROTOCOL";
+  object_ownership?: "BUCKET_OWNER_ENFORCED" | "BUCKET_OWNER_PREFERRED" | "OBJECT_WRITER";
+  versioning?: Versioning;
+  snapshot_versions?: string[];
+  snapshot_versions_max?: number;
+  multipart_etag?: "COMPOSITE" | "MINTED";
+  object_lock?: boolean;
+  object_lock_default_mode?: ("GOVERNANCE" | "COMPLIANCE") | null;
+  object_lock_default_days?: number | null;
+  audit?:
+    | (
+        | "GetObject"
+        | "PutObject"
+        | "DeleteObject"
+        | "GetObjectTagging"
+        | "PutObjectTagging"
+        | "DeleteObjectTagging"
+        | "ListBucket"
+        | "GetBucketLocation"
+        | "ListBucketMultipartUploads"
+        | "ListMultipartUploadParts"
+        | "AbortMultipartUpload"
+        | "PutObjectRetention"
+        | "PutObjectLegalHold"
+        | "ListAllMyBuckets"
+        | "GetObjectAcl"
+        | "PutObjectAcl"
+        | "GetBucketAcl"
+        | "PutBucketAcl"
+        | "PutBucketVersioning"
+        | "CreateBucket"
+        | "DeleteBucket"
+        | "GetBucketPolicy"
+        | "PutBucketPolicy"
+        | "DeleteBucketPolicy"
+      )[]
+    | "ALL"
+    | null;
+  audit_overflow?: ("DROP" | "BACKPRESSURE") | null;
+}
+export interface SharingS3RecoveredBucket {
+  dataset: string;
+  bucket: SharingS3Entry | null;
+  error: string | null;
+}
+export interface SharingSMBEntry {
+  id: number;
+  purpose?: Purpose;
+  name: string;
+  path: string | "EXTERNAL";
+  dataset: string | null;
+  relative_path: string | null;
+  enabled?: boolean;
+  comment?: string;
+  readonly?: boolean;
+  browsable?: boolean;
+  access_based_share_enumeration?: boolean;
+  locked: boolean | null;
+  audit?: SmbAuditConfig;
+  options?:
+    | (
+        | LegacyOpt
+        | DefaultOpt
+        | TimeMachineOpt
+        | MultiprotocolOpt
+        | TimeLockedOpt
+        | PrivateDatasetOpt
+        | ExternalOpt
+        | VeeamRepositoryOpt
+        | FCPStorageOpt
+      )
+    | null;
+  tier?: TierInfo | null;
+}
+export interface SharingSMBOptions {
+  force_path_conflicts?: boolean;
+}
+export interface SharingSMBQueryResultItem {
+  id?: number;
+  purpose?: Purpose;
+  name?: string;
+  path?: string | "EXTERNAL";
+  dataset?: string | null;
+  relative_path?: string | null;
+  enabled?: boolean;
+  comment?: string;
+  readonly?: boolean;
+  browsable?: boolean;
+  access_based_share_enumeration?: boolean;
+  locked?: boolean | null;
+  audit?: SmbAuditConfig;
+  options?:
+    | (
+        | LegacyOpt
+        | DefaultOpt
+        | TimeMachineOpt
+        | MultiprotocolOpt
+        | TimeLockedOpt
+        | PrivateDatasetOpt
+        | ExternalOpt
+        | VeeamRepositoryOpt
+        | FCPStorageOpt
+      )
+    | null;
+  tier?: TierInfo | null;
+}
 export interface SharingWebshareCreate {
   name: string;
   path: string;
@@ -1448,6 +2998,9 @@ export interface SharingWebshareEntry {
   locked: boolean | null;
   tier?: TierInfo | null;
 }
+export interface SharingWebshareOptions {
+  force_path_conflicts?: boolean;
+}
 export interface SharingWebshareQueryResultItem {
   id?: number;
   name?: string;
@@ -1466,6 +3019,29 @@ export interface SharingWebshareUpdate {
   enabled?: boolean;
   readonly?: boolean;
   is_home_base?: boolean;
+}
+export interface SMBEntry {
+  id: number;
+  netbiosname: string;
+  netbiosalias: string[];
+  workgroup: string;
+  description: string;
+  minimum_protocol: "SMB1" | "SMB2" | "SMB3";
+  unixcharset: Unixcharset;
+  localmaster: boolean;
+  syslog: boolean;
+  search_protocols?: "SPOTLIGHT"[];
+  admin_group: string | null;
+  guest: string;
+  filemask: string | "DEFAULT";
+  dirmask: string | "DEFAULT";
+  ntlmv1_auth: boolean;
+  encryption: SMBEntryEncryption;
+  bindip: string[];
+  server_sid: string | null;
+  smb_options: string;
+  debug: boolean;
+  stateful_failover: boolean;
 }
 export interface SNMPEntry {
   id: number;
@@ -1496,10 +3072,68 @@ export interface SNMPUpdate {
   options?: string;
   zilstat?: boolean;
 }
+export interface SSHCredentialsEntry {
+  id: number;
+  name: string;
+  type: "SSH_CREDENTIALS";
+  attributes: SSHCredentials;
+}
+export interface StaticRouteAddedEvent {
+  id: number;
+  fields: StaticRouteEntry;
+}
+export interface StaticRouteEntry {
+  destination: string;
+  gateway: string;
+  description?: string;
+  id: number;
+}
+export interface StaticRouteChangedEvent {
+  id: number;
+  fields: StaticRouteEntry;
+}
 export interface SupportAttachTicket {
   ticket: number;
   filename: string;
   token?: string;
+}
+export interface SysInfo {
+  platform: string;
+  version: string;
+  license: {
+    [k: string]: unknown;
+  } | null;
+  system_serial: string;
+  hostname: string;
+  uptime_seconds: number;
+  datetime: {$date: number};
+  remote_info: RemoteInfo | null;
+}
+export interface SystemGeneralEntry {
+  id: number;
+  ui_certificate: number | null;
+  ui_httpsport: number;
+  ui_httpsredirect: boolean;
+  ui_httpsprotocols: ("TLSv1" | "TLSv1.1" | "TLSv1.2" | "TLSv1.3")[];
+  ui_port: number;
+  /**
+   * @minItems 1
+   */
+  ui_address: [string, ...string[]];
+  /**
+   * @minItems 1
+   */
+  ui_v6address: [string, ...string[]];
+  ui_allowlist: string[];
+  ui_consolemsg: boolean;
+  ui_x_frame_options: "SAMEORIGIN" | "DENY" | "ALLOW_ALL";
+  kbdmap: string;
+  timezone: string;
+  usage_collection: boolean | null;
+  wizardshown: boolean;
+  usage_collection_is_set: boolean;
+  ds_auth: boolean;
+  ui_certificate_name: string | null;
 }
 export interface SystemSecurityUpdate {
   enable_fips?: boolean;
@@ -1559,6 +3193,29 @@ export interface TwoFactorAuthUpdate {
   window?: number;
   force?: boolean;
 }
+export interface UPSEntry {
+  powerdown: boolean;
+  rmonitor: boolean;
+  id: number;
+  nocommwarntime: number | null;
+  remoteport: number;
+  shutdowntimer: number;
+  hostsync: number;
+  description: string;
+  driver: string;
+  extrausers: string;
+  identifier: string;
+  mode: UPSEntryMode;
+  monpwd: string;
+  monuser: string;
+  options: string;
+  optionsupsd: string;
+  port: string;
+  remotehost: string;
+  shutdown: Shutdown;
+  shutdowncmd: string | null;
+  complete_identifier: string;
+}
 export interface UserGetUserObj {
   username?: string | null;
   uid?: number | null;
@@ -1574,7 +3231,7 @@ export interface UserGetUserObjData {
   pw_gid: number;
   grouplist: number[] | null;
   sid: string | null;
-  source: AuthMeSource;
+  source: AuthUserInfoSource;
   local: boolean;
 }
 export interface UserRenew2FaSecret {
@@ -1678,6 +3335,11 @@ export interface VMNICDevice {
   nic_attach?: string | null;
   mac?: string | null;
   pci_address?: VMNICPciAddress | null;
+}
+export interface VMStatus {
+  state: string;
+  pid: number | null;
+  domain_state: string | null;
 }
 export interface VMBootloaderOptions {
   UEFI?: "UEFI";
@@ -2256,6 +3918,19 @@ export interface ZFSResourceEncryptionUnlockSummaryEntry {
   unlock_error: string | null;
   unlock_successful: boolean;
 }
+export interface ZFSResourceEntry {
+  createtxg: number;
+  guid: number;
+  name: string;
+  pool: string;
+  properties: ZFSPropertiesEntry | null;
+  type: "FILESYSTEM" | "VOLUME";
+  user_properties: {
+    [k: string]: string;
+  } | null;
+  children: unknown[] | null;
+  tier?: TierInfo | null;
+}
 export interface ZFSResourceEntryInput {
   createtxg: number;
   guid: number;
@@ -2652,4 +4327,17 @@ export interface ZFSResourceUserspaceSetArgsData {
    * @minItems 1
    */
   quotas: [ZFSResourceUserspaceQuota, ...ZFSResourceUserspaceQuota[]];
+}
+export interface ZfsTierDatasetSetTierArgs {
+  dataset_name: string;
+  tier_type: "REGULAR" | "PERFORMANCE";
+  move_existing_data?: boolean;
+}
+export interface ZfsTierRewriteJobStatusEntry {
+  tier_job_id: string;
+  dataset_name: string;
+  job_uuid: string;
+  status: ZfsTierRewriteJobEntryStatus;
+  stats: ZfsTierRewriteJobStats | null;
+  error: string | null;
 }

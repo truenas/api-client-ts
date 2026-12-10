@@ -6,6 +6,7 @@
 import type { ApiEventDirectory as PreviousApiEventDirectory } from '../v27_0_0/api-event-directory';
 
 import type {
+  DiskQueryRemovedEvent,
   SharingSMBRemovedEvent,
 } from '../v25_10_0/api-types';
 import type {
@@ -13,6 +14,8 @@ import type {
   TruesearchStatusEventSourceArgs,
 } from '../v27_0_0/api-types';
 import type {
+  DiskQueryAddedEvent,
+  DiskQueryChangedEvent,
   SharingS3AddedEvent,
   SharingS3ChangedEvent,
   SharingSMBAddedEvent,
@@ -22,6 +25,12 @@ import type {
 
 /** Entries added or changed in this version (directly, or through a referenced type). */
 export interface ApiEventDirectoryDelta {
+  'disk.query': {
+    added: DiskQueryAddedEvent;
+    changed: DiskQueryChangedEvent;
+    removed: DiskQueryRemovedEvent;
+  };
+
   'sharing.s3.query': {
     added: SharingS3AddedEvent;
     changed: SharingS3ChangedEvent;

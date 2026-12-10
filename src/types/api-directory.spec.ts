@@ -65,8 +65,9 @@ describe('the surface a client is typed against', () => {
     // In the shared base. `core.get_jobs` used to stand here and no longer
     // can: v27 added `exc_info.errname`, so its shape is not identical across
     // versions any more and the base dropped it.
+    // `alertservice.query` stood here too, until v28 changed its alert service models.
     api.query('cronjob.query');
-    api.query('alertservice.query');
+    api.query('service.query');
 
     // @ts-expect-error not in the shared base — naming a version is the fix.
     api.query('pool.query');
