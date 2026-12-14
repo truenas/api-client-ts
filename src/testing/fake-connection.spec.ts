@@ -24,6 +24,9 @@ const DRIVEN = [
   'closed$',
   'closes$',
   'closesSubject',
+  'isClosed',
+  'lost',
+  'lostRequests',
   'messages',
   'messages$',
   'opened',
@@ -59,6 +62,8 @@ const INERT = [
   // The real connection's traffic seam. The fake's frames are scripted
   // through `receive` and read through `sent`, which serves the same purpose.
   'interceptor',
+  // Pings a real socket; the fake never yields one, so it never runs.
+  'keepAlive',
   'lastAttempted',
   'lastErrorMessage',
   'lastErrorMessage$',
@@ -82,7 +87,11 @@ const INERT = [
   'setEndpoint',
   'socketMessages$',
   'systemName',
+  // The real connection's record of what each socket was given; the fake keeps
+  // its own, `unanswered`, and reports its losses through `lostRequests`.
+  'trackWrittenRequests',
   'writeToNextSocket',
+  'written',
   'ws',
   'ws$',
 ] as const;
@@ -162,6 +171,7 @@ describe('FakeConnection surface', () => {
       'simulateOpen',
       'strict',
       'terminated',
+      'unanswered',
       'write',
     ]);
   });

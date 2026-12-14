@@ -20,6 +20,7 @@ import {
   take,
   takeWhile,
   tap,
+  throwError,
 } from 'rxjs';
 import type {
   QueryFilters,
@@ -51,6 +52,7 @@ import type {
   QuerySingleOptions,
 } from '@/types/query.type';
 import { TrueNasApiError } from '@/errors/api.errors';
+import { ConnectionLostError } from '@/errors/connection.errors';
 import { isJobFinished, Job } from '@/types/job.type';
 import { createJsonRpcMessage } from '@/utils/jsonrpc.utils';
 import { subscriptionName } from '@/utils/subscription.utils';
@@ -188,7 +190,7 @@ export class TrueNasApi<D extends ApiDirectoryShape = BaseApiDirectory> {
       // createJsonRpcMessage always returns a message with an id
       const messageId = message.id ?? '';
 
-      const reply = this.connection.messages().pipe(
+      const answer = this.connection.messages().pipe(
         withId(messageId),
         map(msg => {
           // The whole error, not just its reason: `errname` and `extra` are
@@ -197,9 +199,10 @@ export class TrueNasApi<D extends ApiDirectoryShape = BaseApiDirectory> {
             throw new TrueNasApiError(msg.error, method);
           }
           return msg.result as T;
-        }),
-        take(1)
+        })
       );
+      // An answer lost with its socket never arrives; this ends the wait.
+      const reply = merge(answer, this.connection.lost(method, messageId)).pipe(take(1));
 
       // `send` queues on `ws$` and holds a subscription until a socket
       // appears. Tying it to the caller's lifetime means a request made while
@@ -319,8 +322,12 @@ export class TrueNasApi<D extends ApiDirectoryShape = BaseApiDirectory> {
         ignoreElements()
       );
 
+      // A job that ended while its socket was down sends no event the next
+      // socket hears, so a start written to a lost socket fails instead.
+      const lost = this.connection.lost(method, message.id ?? '');
+
       const sending = this.connection.send(message);
-      return merge(started, refused).pipe(
+      return merge(started, refused, lost).pipe(
         take(1),
         finalize(() => sending.unsubscribe())
       );
@@ -578,8 +585,14 @@ export class TrueNasApi<D extends ApiDirectoryShape = BaseApiDirectory> {
 
     // Opening read, so an already-finished job is still reported. `share`d
     // because two consumers read it — the snapshot and the not-found signal —
-    // and it must stay one request.
-    const read$ = readJob().pipe(share());
+    // and it must stay one request. One lost with its socket is made good by
+    // the read after the reconnect, below.
+    const read$ = readJob().pipe(
+      catchError((error: unknown) =>
+        error instanceof ConnectionLostError ? EMPTY : throwError(() => error)
+      ),
+      share()
+    );
 
     // No such job: middleware has reaped it, or the id was never real. The
     // stream has to end — completing empty is what this did before the read
@@ -634,7 +647,10 @@ export class TrueNasApi<D extends ApiDirectoryShape = BaseApiDirectory> {
     // dropped — and a short job whose terminal event lands there would leave
     // this observable hanging forever, since `takeWhile` never sees the state
     // that ends it.
-    return merge(snapshot$, updates$, rereadJob$).pipe(
+    //
+    // `closed$` fails the stream on `close()`: the reads above swallow theirs.
+    const closed$ = this.connection.lost('core.get_jobs');
+    return merge(snapshot$, updates$, rereadJob$, closed$).pipe(
       takeWhile(job => !isJobFinished(job), true), // Include the final state
       takeUntil(merge(missing$, gone$))
     );

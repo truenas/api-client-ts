@@ -155,6 +155,28 @@ describe('TrueNasConnection with maxConcurrentCalls', () => {
       const methods = vi.mocked(socket.next).mock.calls.map(([message]) => message.method);
       expect(methods).toEqual(['test.method']);
     });
+
+    it('does not count a skipped ping as unanswered', () => {
+      connection = createConnection(1);
+      openSocket();
+
+      connection.send(call('a'));
+      vi.advanceTimersByTime(pingDelay * 5);
+
+      expect(connection.opened.value).toBe(true);
+    });
+
+    it('still drops the socket when a ping sent before every place was taken goes unanswered', () => {
+      vi.mocked(randomUUID).mockReturnValueOnce('handshake').mockReturnValue('ping');
+      connection = createConnection(2);
+      openSocket();
+
+      vi.advanceTimersByTime(pingDelay);
+      connection.send(call('a'));
+      vi.advanceTimersByTime(pingDelay * 2);
+
+      expect(connection.opened.value).toBe(false);
+    });
   });
 
   describe('a lost socket', () => {

@@ -40,6 +40,8 @@ const websocketPath = '/api/v25.10.0';
 const retryDelay = 10_000;
 const pingDelay = 20_000;
 const handshakeResponse: TrueNasMessage = { id: 'test-uuid', result: {} };
+/** Every id is 'test-uuid', so this answers whichever ping is awaited. */
+const pong: TrueNasMessage = { id: 'test-uuid', result: 'pong' };
 
 function createConnection(opts: ConnectionOptions = {}): TrueNasConnection {
   return new TrueNasConnection(
@@ -372,17 +374,58 @@ describe('TrueNasConnection', () => {
     it('sends ping every 20 seconds while connected', () => {
       const { connection, socket } = establishConnection();
       const nextSpy = vi.spyOn(socket, 'next');
-      nextSpy.mockClear();
 
-      vi.advanceTimersByTime(pingDelay);
-      expect(nextSpy).toHaveBeenCalledTimes(1);
-
-      vi.advanceTimersByTime(pingDelay);
-      expect(nextSpy).toHaveBeenCalledTimes(2);
-
-      vi.advanceTimersByTime(pingDelay);
-      expect(nextSpy).toHaveBeenCalledTimes(3);
+      for (let pings = 1; pings <= 3; pings++) {
+        nextSpy.mockClear();
+        vi.advanceTimersByTime(pingDelay);
+        expect(nextSpy).toHaveBeenCalledWith(expect.objectContaining({ method: 'core.ping' }));
+        socket.next(pong);
+      }
       connection.close();
+    });
+
+    describe('a ping that goes unanswered', () => {
+      it('sends no second ping while the first is awaited', () => {
+        const { connection, socket } = establishConnection();
+        vi.advanceTimersByTime(pingDelay);
+        const nextSpy = vi.spyOn(socket, 'next');
+
+        vi.advanceTimersByTime(pingDelay);
+
+        expect(nextSpy).not.toHaveBeenCalled();
+        connection.close();
+      });
+
+      it('drops the socket after two intervals, reporting a 1006, and reconnects', () => {
+        const { connection, socket } = establishConnection();
+        const closes: ConnectionClose[] = [];
+        connection.closes$.subscribe(close => closes.push(close));
+        const sockets = mockSocketInstances.length;
+
+        vi.advanceTimersByTime(pingDelay * 2);
+        expect(connection.opened.value).toBe(true);
+
+        vi.advanceTimersByTime(pingDelay);
+
+        expect(connection.opened.value).toBe(false);
+        expect(closes).toEqual([expect.objectContaining({ code: 1006, reason: '', wasOpen: true, refused: false })]);
+        expect(mockSocketInstances.length).toBe(sockets + 1);
+        // The close event that follows the teardown reports nothing more.
+        socket.simulateClose(1006, '');
+        expect(closes).toHaveLength(1);
+        connection.close();
+      });
+
+      it('keeps a socket whose ping is answered late but within the limit', () => {
+        const { connection, socket } = establishConnection();
+
+        vi.advanceTimersByTime(pingDelay * 2);
+        socket.next(pong);
+        vi.advanceTimersByTime(pingDelay * 2);
+
+        expect(connection.opened.value).toBe(true);
+        connection.close();
+      });
     });
 
     it('stops pinging when connection is manually closed', () => {
