@@ -347,7 +347,8 @@ the client is doing.
 - **Calls, queries and job starts** error with `ConnectionLostError` when their
   socket closes before they are answered. They, and tracked jobs, error with its
   subclass `ClientClosedError` when the client is closed. Its `method` names the
-  call. Unlike a `TrueNasApiError`, the outcome is unknown.
+  call, or `core.get_jobs` for a tracked job. Unlike a `TrueNasApiError`, the
+  outcome is unknown.
 - **Logins** error with `AuthError`. Check `code` against `AuthErrorCode`.
 - **`createTrueNasClient`** rejects with a `VersionDiscoveryError` subclass, such
   as `VersionTooOldError`, `VersionTooNewError` or

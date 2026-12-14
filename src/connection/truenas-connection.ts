@@ -517,8 +517,9 @@ export class TrueNasConnection {
    * `requestId`, only the close ends it.
    *
    * A request not written yet when a socket closes is not lost: it goes out on
-   * the next one. Subscribe before `send`, as a reply is listened for, since a
-   * loss is only reported to whoever listens when it happens.
+   * the next one. Subscribe in the same synchronous tick as `send`, as a reply
+   * is listened for, since a loss is only reported to whoever listens when it
+   * happens.
    */
   lost(method: string, requestId?: string): Observable<never> {
     return defer(() => {
