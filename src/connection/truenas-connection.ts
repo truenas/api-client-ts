@@ -28,7 +28,9 @@ import {
   observeOn,
   asapScheduler,
   Subscription,
+  defer,
 } from 'rxjs';
+import { ClientClosedError, ConnectionLostError } from '@/errors/connection.errors';
 import { Logger, noopLogger } from '@/logger';
 import { TrueNasMessage } from '@/types/truenas-message.type';
 import { createJsonRpcMessage } from '@/utils/jsonrpc.utils';
@@ -270,10 +272,23 @@ export class TrueNasConnection {
   /** Answers given here, to calls ended without being sent. See `refuseHeldCalls()`. */
   private readonly refusals$ = new Subject<TrueNasMessage>();
 
+  /** Each request written to a socket and not answered yet, by id: that socket. */
+  private readonly written = new Map<string, TrueNasSocket>();
+
+  /**
+   * The ids of requests whose socket closed before they were answered. See
+   * `lost()`. Protected so the testing entry's `FakeConnection` can report its
+   * own simulated closes.
+   */
+  protected readonly lostRequests = new Subject<string>();
+
+  /** Set by `close()`; nothing is written after it. */
+  private isClosed = false;
+
   /**
    * observable which always emits messages from the current socket, the
    * refusals `refuseHeldCalls()` gives, and the frames an `interceptor`
-   * injects. Assigned in the constructor, which has it.
+   * injects. Completes on `close()`. Assigned in the constructor, which has it.
    */
   messages$: Observable<TrueNasMessage>;
 
@@ -307,10 +322,15 @@ export class TrueNasConnection {
     // Injected frames arrive on a later tick, as the appliance's would: a verb
     // writes its call before it listens for the answer, so an answer given
     // inside `outgoing` would be lost.
-    this.messages$ = interceptor?.injected$
+    const messages = interceptor?.injected$
       ? merge(this.socketMessages$, this.refusals$, interceptor.injected$.pipe(observeOn(asapScheduler), share()))
       : merge(this.socketMessages$, this.refusals$);
+    // Ended by `close()` rather than left to its inputs: `refusals$` and
+    // `injected$` never complete on their own.
+    this.messages$ = defer(() => this.isClosed ? EMPTY : messages.pipe(takeUntil(this.closeConnection)));
     this.endpoint$.next(resolveEndpoint(hostnames, protocol));
+
+    this.trackWrittenRequests();
 
     // Ping while a socket exists, and only then: a socket arriving starts a
     // fresh 20-second interval, a socket going away (or the gate closing) ends
@@ -451,8 +471,9 @@ export class TrueNasConnection {
    */
   send(message: TrueNasMessage): Subscription {
     // A frame the interceptor keeps is never written, so there is nothing left
-    // for a caller to give up on: an already-closed handle says so.
-    if (this.interceptor?.outgoing?.(message) === false) {
+    // for a caller to give up on: an already-closed handle says so. Nor is one
+    // sent after `close()`.
+    if (this.isClosed || this.interceptor?.outgoing?.(message) === false) {
       return Subscription.EMPTY;
     }
     // Asked before the limiter: a kept frame is answered through `injected$`,
@@ -489,18 +510,82 @@ export class TrueNasConnection {
     return ids.length;
   }
 
+  /**
+   * Never emits; errors once the request `requestId` is lost with the socket it
+   * was written to, with a `ConnectionLostError`, or once the connection is
+   * closed, with a `ClientClosedError`, at once if it already was. Without
+   * `requestId`, only the close ends it.
+   *
+   * A request not written yet when a socket closes is not lost: it goes out on
+   * the next one. Subscribe in the same synchronous tick as `send`, as a reply
+   * is listened for, since a loss is only reported to whoever listens when it
+   * happens.
+   */
+  lost(method: string, requestId?: string): Observable<never> {
+    return defer(() => {
+      if (this.isClosed) {
+        return throwError(() => new ClientClosedError(method));
+      }
+      const closed = this.closeConnection.pipe(
+        map((): never => { throw new ClientClosedError(method); }),
+      );
+      if (requestId === undefined) {
+        return closed;
+      }
+      const lostWithSocket = this.lostRequests.pipe(
+        filter(id => id === requestId),
+        map((): never => { throw new ConnectionLostError(method); }),
+      );
+      return merge(lostWithSocket, closed);
+    });
+  }
+
   /** Writes to the current socket, or to the next one once it opens. */
   private writeToNextSocket(message: TrueNasMessage): Subscription {
     return this.ws$.pipe(
       filter(ws => ws !== null),
       take(1),
-    ).subscribe(ws => ws.next(message))
+    ).subscribe(ws => {
+      if (isRequest(message)) {
+        this.written.set(String(message.id), ws);
+      }
+      ws.next(message);
+    })
+  }
+
+  /**
+   * Keeps `written` in step with the sockets: an answer removes its request,
+   * and a socket going away, whether lost or torn down by the gate or an
+   * endpoint change, reports every request written to it as lost.
+   */
+  private trackWrittenRequests(): void {
+    this.socketMessages$.pipe(takeUntil(this.closeConnection)).subscribe(message => {
+      if (message.id !== undefined && message.id !== null && !message.method) {
+        this.written.delete(String(message.id));
+      }
+    });
+
+    let current: TrueNasSocket | null = null;
+    this.ws$.pipe(takeUntil(this.closeConnection)).subscribe(ws => {
+      const gone = current;
+      current = ws;
+      if (gone && gone !== ws) {
+        const lostIds = [...this.written].filter(([, socket]) => socket === gone).map(([id]) => id);
+        lostIds.forEach(id => this.written.delete(id));
+        lostIds.forEach(id => this.lostRequests.next(id));
+      }
+    });
   }
 
   /**
    * manually closes this connection and prevents it from retrying/opening any more.
+   * Every call still pending fails with a `ClientClosedError` (see `lost()`),
+   * and `messages()` completes.
    */
   close() {
+    if (this.isClosed) return;
+    this.isClosed = true;
+    this.written.clear();
     this.closeConnection.next();
     this.closeConnection.complete();
     this.closesSubject.complete();
@@ -705,6 +790,10 @@ const notAuthenticatedRefusal = (id: string): TrueNasMessage => ({
     },
   },
 });
+
+/** A frame that expects an answer: one with an `id` and a `method`. */
+const isRequest = (message: TrueNasMessage): boolean =>
+  message.id !== undefined && message.id !== null && Boolean(message.method);
 
 /**
  * the canonical closed connection.

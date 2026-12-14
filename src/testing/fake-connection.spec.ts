@@ -24,6 +24,9 @@ const DRIVEN = [
   'closed$',
   'closes$',
   'closesSubject',
+  'isClosed',
+  'lost',
+  'lostRequests',
   'messages',
   'messages$',
   'opened',
@@ -82,7 +85,11 @@ const INERT = [
   'setEndpoint',
   'socketMessages$',
   'systemName',
+  // The real connection's record of what each socket was given; the fake keeps
+  // its own, `unanswered`, and reports its losses through `lostRequests`.
+  'trackWrittenRequests',
   'writeToNextSocket',
+  'written',
   'ws',
   'ws$',
 ] as const;
@@ -162,6 +169,7 @@ describe('FakeConnection surface', () => {
       'simulateOpen',
       'strict',
       'terminated',
+      'unanswered',
       'write',
     ]);
   });

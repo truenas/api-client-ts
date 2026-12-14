@@ -62,6 +62,9 @@ export class FakeConnection extends TrueNasConnection {
   /** Frames handed to `send` while closed, waiting for the socket. */
   private readonly queued: TrueNasMessage[] = [];
 
+  /** Ids of requests written since the last open and not answered yet. */
+  private readonly unanswered = new Set<string>();
+
   private readonly autoReplies = new Map<string, (frame: TrueNasMessage) => void>();
 
   /** Set by `close()`. Latched, because the real connection cannot come back. */
@@ -188,6 +191,9 @@ export class FakeConnection extends TrueNasConnection {
 
   private write(message: TrueNasMessage): void {
     this.frames.push(message);
+    if (message.id !== undefined && message.id !== null && message.method) {
+      this.unanswered.add(String(message.id));
+    }
 
     const answer =
       this.autoReplies.get(String(message.method)) ??
@@ -219,6 +225,9 @@ export class FakeConnection extends TrueNasConnection {
 
   /** Deliver a message as if middleware had sent it. */
   receive(message: TrueNasMessage): void {
+    if (message.id !== undefined && message.id !== null && !message.method) {
+      this.unanswered.delete(String(message.id));
+    }
     this.incoming.next(message);
   }
 
@@ -273,6 +282,8 @@ export class FakeConnection extends TrueNasConnection {
   /**
    * Lower `opened`, fire `closed` and report the close on `closes$`, as a live
    * socket closing with `code` would. 1008 is the appliance refusing the client.
+   * Every call written since the last open and not answered fails with a
+   * `ConnectionLostError`, as its answer would be lost with the socket.
    *
    * Named for what it simulates rather than overriding `close()`, which on the
    * real connection means "stop, and do not retry" — a different verb that
@@ -283,6 +294,9 @@ export class FakeConnection extends TrueNasConnection {
 
     this.opened.next(false);
     this.closed.next();
+    const lostIds = [...this.unanswered];
+    this.unanswered.clear();
+    lostIds.forEach(id => this.lostRequests.next(id));
     this.closesSubject.next({
       code,
       reason,

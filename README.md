@@ -112,6 +112,27 @@ A failed call errors with a `TrueNasApiError`. Its `message` is middleware's own
 reason, and the rest of the error is there too: `errname` (such as `EINVAL`),
 and `data.extra`, where a validation error names the fields it rejected.
 
+A call whose socket closes after the request was written errors with a
+`ConnectionLostError` instead, and one still pending when the client is closed
+errors with a `ClientClosedError`, which is a kind of `ConnectionLostError`.
+The two errors mean different things. A `TrueNasApiError` means middleware
+refused the call and did nothing. A `ConnectionLostError` means the outcome is
+unknown: the call may or may not have run, so read the state again before
+retrying it:
+
+```typescript
+client.api.call('pool.dataset.create', [{ name: 'tank/media' }]).subscribe({
+  error: (error) => {
+    if (error instanceof ConnectionLostError) return checkWhetherItExists();
+    if (error instanceof TrueNasApiError) return showRefusal(error.message);
+  },
+});
+```
+
+A call made while no socket is open is still sent on the next one. Job starts
+behave the same way. A job already started and followed with `trackJob` or
+`job` is read again after a reconnect, and fails only when the client is closed.
+
 ## Queries
 
 ```typescript
@@ -323,6 +344,11 @@ the client is doing.
 
 - **Calls, queries and job starts** error with `TrueNasApiError`. Its `message`
   is middleware's reason, and `errname`, `code` and `data` carry the rest.
+- **Calls, queries and job starts** error with `ConnectionLostError` when their
+  socket closes before they are answered. They, and tracked jobs, error with its
+  subclass `ClientClosedError` when the client is closed. Its `method` names the
+  call, or `core.get_jobs` for a tracked job. Unlike a `TrueNasApiError`, the
+  outcome is unknown.
 - **Logins** error with `AuthError`. Check `code` against `AuthErrorCode`.
 - **`createTrueNasClient`** rejects with a `VersionDiscoveryError` subclass, such
   as `VersionTooOldError`, `VersionTooNewError` or

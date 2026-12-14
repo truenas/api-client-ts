@@ -46,8 +46,9 @@ describe('TrueNasApi', () => {
     api = new TrueNasApi(authenticated$, connection);
   });
 
-  // Ordinary teardown: nothing pends on an unclosed fake, but closing is what
-  // a consumer would do, and the spec should not look like an exception.
+  // Ordinary teardown: closing is what a consumer would do, and the spec should
+  // not look like an exception. It fails every call still unanswered with a
+  // `ClientClosedError`, so a spec that leaves one pending handles the error.
   afterEach(() => {
     connection.close();
   });
@@ -727,7 +728,7 @@ describe('TrueNasApi', () => {
    * would quietly ask the server twice for the same thing.
    */
   it('issues exactly one core.get_jobs read per tracked job', () => {
-    api.trackJob(77).subscribe();
+    api.trackJob(77).subscribe({ error: () => undefined });
 
     const reads = connection.sent.filter(m => m.method === 'core.get_jobs');
 
@@ -768,6 +769,8 @@ describe('TrueNasApi', () => {
           percents.push(job.progress?.percent ?? -1);
         },
         complete: () => (completed = true),
+        // Still running at teardown in some specs, which `close()` fails.
+        error: () => undefined,
       });
       return { states, percents, done: () => completed };
     }
@@ -982,8 +985,11 @@ describe('TrueNasApi', () => {
      * The verbs are deferred, so nothing is sent until something subscribes —
      * hence the `.subscribe()` on each call below rather than a bare
      * invocation. That is the point of the deferral: an observable nobody
-     * subscribed to has not asked the server for anything.
+     * subscribed to has not asked the server for anything. Nothing answers
+     * them, so teardown's `close()` fails them: `unanswered` takes that.
      */
+    const unanswered = { error: () => undefined };
+
     const sentParams = (): unknown =>
       (connection.sent[0] as TrueNasMessage)
         .params;
@@ -1005,7 +1011,7 @@ describe('TrueNasApi', () => {
           select: ['id'],
           limit: 10,
         })
-        .subscribe();
+        .subscribe(unanswered);
 
       expect(sentParams()).toEqual([
         [['uid', '>', 1000]],
@@ -1014,7 +1020,7 @@ describe('TrueNasApi', () => {
     });
 
     it('defaults to no filters and no options', () => {
-      queryApi().query('user.query').subscribe();
+      queryApi().query('user.query').subscribe(unanswered);
 
       expect(sentParams()).toEqual([[], {}]);
     });
@@ -1022,7 +1028,7 @@ describe('TrueNasApi', () => {
     it('adds get:true for queryOne, preserving the caller options', () => {
       queryApi()
         .queryOne('user.query', [['id', '=', 1]], { select: ['id'] })
-        .subscribe();
+        .subscribe(unanswered);
 
       expect(sentParams()).toEqual([
         [['id', '=', 1]],
@@ -1031,7 +1037,7 @@ describe('TrueNasApi', () => {
     });
 
     it('sends only count:true for queryCount', () => {
-      queryApi().queryCount('user.query', [['uid', '>', 1000]]).subscribe();
+      queryApi().queryCount('user.query', [['uid', '>', 1000]]).subscribe(unanswered);
 
       expect(sentParams()).toEqual([[['uid', '>', 1000]], { count: true }]);
     });
