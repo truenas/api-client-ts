@@ -189,6 +189,23 @@ describe('TrueNasConnection over a custom transport', () => {
     connection.close();
   });
 
+  it('ignores an open reported after the attempt gave up on the transport', () => {
+    const connection = connect(['peer'], 1_000);
+    vi.advanceTimersByTime(1_000);
+    expect(connection.connectionAttempts.value).toBe(1);
+
+    transports[0].events.opened();
+
+    expect(transports[0].written).toEqual([]);
+    expect(connection.connectionAttempts.value).toBe(1);
+    vi.advanceTimersByTime(retryDelay);
+    transports[1].lose(1006);
+    vi.advanceTimersByTime(retryDelay);
+    expect(transports).toHaveLength(3);
+    expect(connection.lastErrorMessage.value).toBeNull();
+    connection.close();
+  });
+
   it('completes the transport on setEnabled(false), setEndpoint and close()', () => {
     const connection = connect(['peer-a']);
     latest().open();

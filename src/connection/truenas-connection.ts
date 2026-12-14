@@ -625,6 +625,9 @@ export class TrueNasConnection {
 
       const ws = this.transport({ hostname, protocol, path: this.websocketPath }, {
         opened: () => {
+          // Torn down already (lost race, timeout, gate): an open now is not
+          // this attempt's, and must not reset the count or stop its retries.
+          if (subscriber.closed) return;
           if (built) {
             announceOpen(ws);
           } else {
