@@ -3,12 +3,18 @@
  * catch the API drifting from the docs but not a README snippet that no longer
  * compiles. `ops.smbStatus` snippets live in `client/smb-status-ops.spec.ts`.
  */
-import type { Observable } from 'rxjs';
+import { EMPTY, type Observable } from 'rxjs';
 import { describe, expectTypeOf, it } from 'vitest';
 import type { TrueNasApi } from '@/api/truenas-api';
-import type { DefaultApiDirectory } from '@/factory';
+import type { CreateClientOptions, DefaultApiDirectory } from '@/factory';
 import type { ApiDirectoryV27_0_0, v25_10_0, v27_0_0 } from '@/generated';
-import type { ApplianceProtocol } from '@/index';
+import type {
+  ApplianceProtocol,
+  TransportEvents,
+  TransportFactory,
+  TransportTarget,
+  TrueNasTransport,
+} from '@/index';
 import type { Job } from '@/types/job.type';
 import type { QueryListOptions } from '@/types/query.type';
 
@@ -30,6 +36,17 @@ const stub = {
 describe('README: connection', () => {
   it('exports the protocol values the README names', () => {
     expectTypeOf<ApplianceProtocol>().toEqualTypeOf<'http:' | 'https:'>();
+  });
+
+  it('takes a transport factory that receives the target and the events', () => {
+    const createDataChannelTransport: (peer: unknown, target: TransportTarget, events: TransportEvents) => TrueNasTransport =
+      () => ({ messages: () => EMPTY, next: () => undefined, complete: () => undefined });
+    const options = {
+      uuid: 'uuid', hostnames: ['system-uuid'], enabled: true, version: 'v27.0.0',
+      openTimeout: 30_000,
+      transport: (target, events) => createDataChannelTransport(null, target, events),
+    } satisfies CreateClientOptions;
+    expectTypeOf(options.transport).toExtend<TransportFactory>();
   });
 });
 

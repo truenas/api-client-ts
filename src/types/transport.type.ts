@@ -77,10 +77,78 @@ export interface ConnectionInterceptor {
   injected$?: Observable<TrueNasMessage>;
 }
 
+/**
+ * What carries the connection's JSON-RPC frames: a WebSocket by default, or
+ * whatever a {@link TransportFactory} builds, such as a WebRTC DataChannel.
+ */
+export interface TrueNasTransport {
+  /**
+   * The frames the appliance sends, parsed. The connection subscribes once, as
+   * soon as it builds the transport, and that subscription starts it; every
+   * reader inside the client shares it, so it need not be multicast.
+   */
+  messages(): Observable<TrueNasMessage>;
+  /**
+   * Writes one frame. Only called once the transport has reported `opened()`.
+   * Deliver its answer after `next()` returns, as a network would: a call is
+   * written before the client listens for the answer, so one given from
+   * inside `next()` is lost.
+   */
+  next(message: TrueNasMessage): void;
+  /**
+   * Closes it. Called on every teardown: a lost race, a close or timeout,
+   * `setEnabled(false)`, `setEndpoint()` and `close()`.
+   */
+  complete(): void;
+}
+
+/** Where a {@link TransportFactory} connects: one of the endpoint's hostnames. */
+export interface TransportTarget {
+  /** One entry of the endpoint's `hostnames`, as the caller gave it. */
+  hostname: string;
+  protocol: ApplianceProtocol;
+  /** The path the default WebSocket would open, e.g. `/api/v27.0.0`. */
+  path: string;
+}
+
+/**
+ * How a transport tells the connection what happened to it. Call `opened()`
+ * once, when frames can flow, and `closed()` once, when they no longer can.
+ */
+export interface TransportEvents {
+  opened(): void;
+  /**
+   * `code` is read as a WebSocket close code, which decides what the connection
+   * does next. A transport without codes of its own reports 1006 for a channel
+   * lost or failed to open, and 1008 when the remote side refuses the client:
+   * that one is terminal, and nothing reconnects until the caller asks.
+   */
+  closed(event: { code: number; reason: string }): void;
+}
+
+/**
+ * Builds a transport to one target. The connection calls it once per hostname
+ * on every attempt, races them as it does WebSockets, and keeps the first to
+ * report `opened()`.
+ */
+export type TransportFactory = (target: TransportTarget, events: TransportEvents) => TrueNasTransport;
+
 /** How the connection is set up, beside how it reconnects. */
 export interface ConnectionOptions extends ReconnectOptions {
   /** See {@link ConnectionInterceptor}. Unset (the default), nothing is intercepted. */
   interceptor?: ConnectionInterceptor;
+  /**
+   * What carries the frames; see {@link TransportFactory}. Unset (the default),
+   * a WebSocket to `ws://` or `wss://` + hostname + path. `createTrueNasClient`
+   * requires `version` alongside it, as version discovery is plain HTTP.
+   */
+  transport?: TransportFactory;
+  /**
+   * Milliseconds a transport has to report `opened()` before the attempt counts
+   * as failed. Defaults to 10 000; a DataChannel set up through TURN may need longer.
+   * At most 2 147 483 647 (about 24.8 days), the longest delay a timer honours.
+   */
+  openTimeout?: number;
   /**
    * How many requests may await an answer at once; beyond it they wait, in
    * order, for an answer to make room. Unset (the default), nothing waits.
@@ -95,7 +163,7 @@ export interface ConnectionOptions extends ReconnectOptions {
 
 /** One socket closing, as `connection.closes$` reports it. */
 export interface ConnectionClose {
-  /** The WebSocket close code. */
+  /** The WebSocket close code, or the one a custom transport reported; see {@link TransportEvents}. */
   code: number;
   /** The server's reason text, verbatim; often empty. */
   reason: string;

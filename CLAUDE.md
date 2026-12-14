@@ -44,7 +44,8 @@ src/
 ├── config/                 the supported version range
 ├── client/                 TrueNasApiClient and one subclass per client version (v25-10, v27, v28)
 ├── api/truenas-api.ts      client.api: call, query, queryOne, queryCount, job, trackJob, events
-├── connection/             TrueNasConnection (reconnect, ping, interceptor), TrueNasSocket, CallLimiter
+├── connection/             TrueNasConnection (reconnect, ping, interceptor), CallLimiter, and the
+│                           default transport: webSocketTransport building a TrueNasSocket
 ├── auth/                   TrueNasAuthenticator: logins, and logging back in after a reconnect
 ├── types/                  hand-written types, *.type.ts and *.interface.ts
 ├── enums/ errors/ utils/   *.enum.ts, *.errors.ts, *.utils.ts
@@ -124,7 +125,9 @@ A change to any of these is a change to the spec as well:
 Connection specs replace the socket with `vi.mock('@/connection/truenas-socket')`,
 which loads `src/connection/__mocks__/truenas-socket.ts` (`simulateOpen`,
 `simulateClose`, the frames sent), and fix request ids by mocking `randomUUID`
-from `@/utils/utils`.
+from `@/utils/utils`. That mock is the default transport's; a connection given
+its own `transport` (`ConnectionOptions.transport`) uses neither, and
+`truenas-connection-transport.spec.ts` drives one through an in-memory transport.
 
 ## Public API
 

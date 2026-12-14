@@ -335,6 +335,34 @@ const client = await createTrueNasClient({
 });
 ```
 
+A `transport` replaces the WebSocket with anything else that carries the same
+JSON-RPC frames, such as a WebRTC DataChannel for an appliance outside the
+network. The factory is called once per hostname on every attempt, with that
+hostname, the protocol and the path the WebSocket would have opened. What it
+returns has `messages()`, `next(frame)` and `complete()`; it calls
+`events.opened()` once frames can flow and `events.closed({ code, reason })`
+once they cannot. The client subscribes to `messages()` once and shares it, so
+it need not be multicast, and an answer must arrive after the `next()` that
+asked for it returns, as over a network. Everything above it works as it does over a WebSocket: the
+race between hostnames, reconnecting, the interceptor, `maxConcurrentCalls` and
+logging in. Close codes are read as WebSocket ones: report 1006 for a channel
+lost or failed to open, and 1008 when the remote side refuses the client, which
+stops retrying as it does for an appliance's own refusal. Version discovery is
+plain HTTP, so a client with a `transport` must also be given `version`.
+`openTimeout` (default 10 s, at most 2 147 483 647 ms) is how long each
+transport has to open:
+
+```typescript
+const client = await createTrueNasClient({
+  uuid,
+  hostnames: [systemUuid],   // whatever your transport understands as a target
+  enabled: true,
+  version: 'v27.0.0',
+  openTimeout: 30_000,
+  transport: (target, events) => createDataChannelTransport(peer, target, events),
+});
+```
+
 An appliance served without TLS needs `protocol: 'http:'`, which switches
 discovery to `http` and the socket to `ws`. It describes the appliance, not the
 page, and defaults to `https:`.

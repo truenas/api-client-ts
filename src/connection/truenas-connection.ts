@@ -36,24 +36,25 @@ import { TrueNasMessage } from '@/types/truenas-message.type';
 import { createJsonRpcMessage } from '@/utils/jsonrpc.utils';
 import { getCloseMessage, policyViolationCloseCode } from '@/utils/truenas-connection.utils';
 import { CallLimiter } from '@/connection/call-limiter';
-import { TrueNasSocket } from '@/connection/truenas-socket';
-import {
-  socketScheme,
-  type ApplianceProtocol,
-  type ConnectionInterceptor,
-  type ConnectionClose,
-  type ConnectionEndpoint,
+import { webSocketTransport } from '@/connection/web-socket-transport';
+import type {
+  ApplianceProtocol,
+  ConnectionInterceptor,
+  ConnectionClose,
+  ConnectionEndpoint,
+  TransportFactory,
+  TrueNasTransport,
 } from '@/types/transport.type';
 
 // helper types
 interface ActiveConnection {
-  ws: TrueNasSocket;
+  ws: TrueNasTransport;
   hostname: string;
 }
 
 interface ConnectionError extends Error {
   hostname?: string;
-  /** The WebSocket close code, when the failure came from a close rather than a timeout. */
+  /** The transport's close code, when the failure came from a close rather than a timeout. */
   closeCode?: number;
   /**
    * The server's own reason text, verbatim. `message` is this client's rendering
@@ -74,6 +75,8 @@ type Connection =
   | { state: 'closed' };
 
 const tenSeconds = 10 * 1000;
+/** The longest delay `setTimeout` and `setInterval` honour. */
+const maxTimerDelay = 2_147_483_647;
 const twentySeconds = 20 * 1000;
 
 export class TrueNasConnection {
@@ -81,7 +84,7 @@ export class TrueNasConnection {
   opened = new BehaviorSubject(false);
   closed = new Subject<void>();
   hostname = new BehaviorSubject<string>('');
-  ws!: TrueNasSocket;
+  ws!: TrueNasTransport;
   connectionAttempts = new BehaviorSubject<number>(0);
   lastErrorMessage = new BehaviorSubject<string | null>(null);
 
@@ -109,7 +112,7 @@ export class TrueNasConnection {
    * Every socket close this client did not cause itself: failed attempts, lost
    * connections and refusals, each with its code. Tearing a socket down through
    * `setEnabled(false)`, `setEndpoint()` or `close()` does not report one, nor
-   * does an attempt that times out unanswered after 10 s, as nothing closed.
+   * does an attempt that times out unanswered after `openTimeout`, as nothing closed.
    */
   closes$: Observable<ConnectionClose> = this.closesSubject.asObservable();
 
@@ -153,13 +156,19 @@ export class TrueNasConnection {
         { legacy_jobs: false },
       ]);
 
-      this.interceptor?.outgoing?.(initMessage);
-      connection.ws.next(initMessage);
-      return connection.ws.messages().pipe(
-        filter(msg => msg.id === initMessage.id),
+      // Listening before writing, so an answer given from inside `next()` is
+      // not lost; the open would otherwise hang with no timeout left to end it.
+      const answered = this.framesOf(connection.ws).pipe(
+        filter(msg => msg.id === initMessage.id && !msg.method),
         take(1),
         map(() => connection),
-      )
+      );
+      const write = defer(() => {
+        this.interceptor?.outgoing?.(initMessage);
+        connection.ws.next(initMessage);
+        return EMPTY;
+      });
+      return merge(answered, write);
     }),
     // in the event of an error, do two things:
     //   1. emit an errored connection downstream to inform consumers that
@@ -203,10 +212,10 @@ export class TrueNasConnection {
   );
 
   /**
-   * observable which is either an instance of the current `TrueNasSocket` used for the connection
-   * or `null` if the connection is closed or errored for any reason.
+   * observable which is either the current transport used for the connection (a WebSocket
+   * unless `transport` says otherwise) or `null` if the connection is closed or errored for any reason.
    */
-  ws$: Observable<TrueNasSocket | null> = this.connection$.pipe(
+  ws$: Observable<TrueNasTransport | null> = this.connection$.pipe(
     map(conn => conn.state === 'active' ? conn.ws : null),
   );
 
@@ -264,7 +273,7 @@ export class TrueNasConnection {
   /** What the appliance sends, on whichever socket is current. */
   private readonly socketMessages$ = this.ws$.pipe(
     filter(ws => ws !== null),
-    switchMap(ws => ws.messages().pipe(
+    switchMap(ws => this.framesOf(ws).pipe(
       catchError(() => EMPTY),
     )),
   );
@@ -272,8 +281,15 @@ export class TrueNasConnection {
   /** Answers given here, to calls ended without being sent. See `refuseHeldCalls()`. */
   private readonly refusals$ = new Subject<TrueNasMessage>();
 
+  /**
+   * Each transport's `messages()`, subscribed once and shared by every reader,
+   * so a transport whose subscriptions replace one another (a DataChannel's
+   * `onmessage`) still reaches them all. See `framesOf()`.
+   */
+  private readonly sharedFrames = new WeakMap<TrueNasTransport, Observable<TrueNasMessage>>();
+
   /** Each request written to a socket and not answered yet, by id: that socket. */
-  private readonly written = new Map<string, TrueNasSocket>();
+  private readonly written = new Map<string, TrueNasTransport>();
 
   /**
    * The ids of requests whose socket closed before they were answered. See
@@ -312,9 +328,19 @@ export class TrueNasConnection {
      * Unset, nothing is held back. See `ConnectionOptions.maxConcurrentCalls`.
      */
     readonly maxConcurrentCalls?: number,
+    /** What carries the frames; a WebSocket by default. See `ConnectionOptions.transport`. */
+    private readonly transport: TransportFactory = webSocketTransport,
+    /** How long a transport has to open before the attempt fails. */
+    readonly openTimeout: number = tenSeconds,
   ) {
     if (maxConcurrentCalls !== undefined && !(Number.isInteger(maxConcurrentCalls) && maxConcurrentCalls > 0)) {
       throw new Error(`maxConcurrentCalls must be a positive integer, got ${String(maxConcurrentCalls)}`);
+    }
+    // Timers clamp a delay past 2^31 - 1 ms to 1 ms, which would time out every attempt.
+    if (!(Number.isFinite(openTimeout) && openTimeout > 0 && openTimeout <= maxTimerDelay)) {
+      throw new Error(
+        `openTimeout must be a positive number of milliseconds up to ${maxTimerDelay}, got ${String(openTimeout)}`,
+      );
     }
     this.limiter = maxConcurrentCalls === undefined
       ? null
@@ -540,6 +566,11 @@ export class TrueNasConnection {
     });
   }
 
+  /** What `ws` receives, through the one subscription `createSocket` shares. */
+  private framesOf(ws: TrueNasTransport): Observable<TrueNasMessage> {
+    return this.sharedFrames.get(ws) ?? ws.messages();
+  }
+
   /** Writes to the current socket, or to the next one once it opens. */
   private writeToNextSocket(message: TrueNasMessage): Subscription {
     return this.ws$.pipe(
@@ -565,7 +596,7 @@ export class TrueNasConnection {
       }
     });
 
-    let current: TrueNasSocket | null = null;
+    let current: TrueNasTransport | null = null;
     this.ws$.pipe(takeUntil(this.closeConnection)).subscribe(ws => {
       const gone = current;
       current = ws;
@@ -597,60 +628,74 @@ export class TrueNasConnection {
    * error if the connection is never established and will not complete until unsubscribed from or closed.
    */
   private createSocket(hostname: string, protocol: ApplianceProtocol): Observable<ActiveConnection> {
-    const url = `${socketScheme(protocol)}//${hostname}${this.websocketPath}`;
-
     // track whether a socket has actually been opened and emitted by the observable.
     // this controls the `retry` operator at the end of this pipeline.
     let hasOpened = false;
 
     return new Observable<ActiveConnection>(subscriber => {
-      const ws = new TrueNasSocket({
-        url,
-        openObserver: {
-          next: () => {
-            hasOpened = true;
-            // a successful open means we're no longer in an error state, so reset the
-            // running attempt count. otherwise it climbs across reboots and
-            // eventually fixes `hasExhaustedRetries` to `true` permanently.
-            this.connectionAttempts.next(0);
-            subscriber.next({ ws, hostname, });
-          },
+      // A transport may report itself open from inside the factory, before
+      // there is a `ws` to hand on; that open is announced once it returns.
+      let built = false;
+      let openedEarly = false;
+      const announceOpen = (transport: TrueNasTransport) => {
+        hasOpened = true;
+        // a successful open means we're no longer in an error state, so reset the
+        // running attempt count. otherwise it climbs across reboots and
+        // eventually fixes `hasExhaustedRetries` to `true` permanently.
+        this.connectionAttempts.next(0);
+        subscriber.next({ ws: transport, hostname, });
+      };
+
+      const ws = this.transport({ hostname, protocol, path: this.websocketPath }, {
+        opened: () => {
+          // Torn down already (lost race, timeout, gate): an open now is not
+          // this attempt's, and must not reset the count or stop its retries.
+          if (subscriber.closed) return;
+          if (built) {
+            announceOpen(ws);
+          } else {
+            openedEarly = true;
+          }
         },
-        closeObserver: {
-          next: (event: CloseEvent) => {
-            const reason = event.reason || '';
-            const errorMessage = getCloseMessage(event.code, reason);
+        closed: event => {
+          const reason = event.reason || '';
+          const errorMessage = getCloseMessage(event.code, reason);
 
-            // A closed subscriber means this client tore the socket down itself
-            // (lost race, gate, endpoint, `close()`): neither an attempt to count
-            // nor news to report. Sockets count individually, in parallel, because
-            // `hasExhaustedRetries` wants the *total* number.
-            if (!subscriber.closed) {
-              this.connectionAttempts.next(this.connectionAttempts.value + 1);
-              this.closesSubject.next({
-                code: event.code,
-                reason,
-                message: errorMessage,
-                hostname,
-                wasOpen: hasOpened,
-                refused: event.code === policyViolationCloseCode,
-              });
-            }
-
-            subscriber.error({
-              ...makeConnectionError(errorMessage, hostname, event.code, reason),
+          // A closed subscriber means this client tore the socket down itself
+          // (lost race, gate, endpoint, `close()`): neither an attempt to count
+          // nor news to report. Sockets count individually, in parallel, because
+          // `hasExhaustedRetries` wants the *total* number.
+          if (!subscriber.closed) {
+            this.connectionAttempts.next(this.connectionAttempts.value + 1);
+            this.closesSubject.next({
+              code: event.code,
+              reason,
+              message: errorMessage,
+              hostname,
               wasOpen: hasOpened,
+              refused: event.code === policyViolationCloseCode,
             });
           }
-        }
+
+          subscriber.error({
+            ...makeConnectionError(errorMessage, hostname, event.code, reason),
+            wasOpen: hasOpened,
+          });
+        },
       });
 
-      // create a subscription to get the websocket to open, since it's lazy,
-      // but ignore all errors since this is just to kick `openObserver` off.
-      // when the socket dies, this will complete.
-      const startupSub = ws.socket.subscribe({
+      // create a subscription to get the transport to open, since a websocket is lazy,
+      // but ignore all errors since this is just to kick `opened` off.
+      // when the transport dies, this will complete.
+      built = true;
+      const frames = ws.messages().pipe(share());
+      this.sharedFrames.set(ws, frames);
+      const startupSub = frames.subscribe({
         error: () => { }
       });
+      if (openedEarly && !subscriber.closed) {
+        announceOpen(ws);
+      }
 
       return () => {
         // make sure we clean up the startup subscription here
@@ -659,12 +704,12 @@ export class TrueNasConnection {
       }
     }).pipe(
       // retry logic:
-      //   * if a connection is not established in 10 seconds, consider that an error.
+      //   * if a connection is not established in `openTimeout`, consider that an error.
       //     Counted here: rxjs never closes a socket still connecting, so no
       //     close event reliably follows, and one that does finds `subscriber`
       //     closed. Nothing on `closes$` either: nothing closed.
       timeout({
-        first: tenSeconds,
+        first: this.openTimeout,
         with: info => {
           this.connectionAttempts.next(this.connectionAttempts.value + 1);
           return throwError(() => new TimeoutError(info));
@@ -731,7 +776,7 @@ export class TrueNasConnection {
 /**
  * helper function which wraps a socket and hostname into an active `Connection`.
  */
-const makeActiveConnection = (ws: TrueNasSocket, hostname: string): Connection => ({
+const makeActiveConnection = (ws: TrueNasTransport, hostname: string): Connection => ({
   ws,
   hostname,
   state: 'active',
