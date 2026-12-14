@@ -277,6 +277,12 @@ describe('TrueNasConnection over a custom transport', () => {
     expect(() => connect(['peer'], 0)).toThrow('openTimeout must be a positive number');
     expect(() => connect(['peer'], Infinity)).toThrow('openTimeout must be a positive number');
   });
+
+  it('refuses an openTimeout longer than a timer can wait', () => {
+    expect(() => connect(['peer'], 2_147_483_647)).not.toThrow();
+    expect(() => connect(['peer'], 2_147_483_648)).toThrow('up to 2147483647');
+    expect(() => connect(['peer'], Number.MAX_SAFE_INTEGER)).toThrow('up to 2147483647');
+  });
 });
 
 describe('a client over a custom transport', () => {

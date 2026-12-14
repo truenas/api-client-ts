@@ -349,7 +349,8 @@ logging in. Close codes are read as WebSocket ones: report 1006 for a channel
 lost or failed to open, and 1008 when the remote side refuses the client, which
 stops retrying as it does for an appliance's own refusal. Version discovery is
 plain HTTP, so a client with a `transport` must also be given `version`.
-`openTimeout` (default 10 s) is how long each transport has to open:
+`openTimeout` (default 10 s, at most 2 147 483 647 ms) is how long each
+transport has to open:
 
 ```typescript
 const client = await createTrueNasClient({

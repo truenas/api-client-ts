@@ -146,6 +146,7 @@ export interface ConnectionOptions extends ReconnectOptions {
   /**
    * Milliseconds a transport has to report `opened()` before the attempt counts
    * as failed. Defaults to 10 000; a DataChannel set up through TURN may need longer.
+   * At most 2 147 483 647 (about 24.8 days), the longest delay a timer honours.
    */
   openTimeout?: number;
   /**

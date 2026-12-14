@@ -75,6 +75,8 @@ type Connection =
   | { state: 'closed' };
 
 const tenSeconds = 10 * 1000;
+/** The longest delay `setTimeout` and `setInterval` honour. */
+const maxTimerDelay = 2_147_483_647;
 const twentySeconds = 20 * 1000;
 
 export class TrueNasConnection {
@@ -334,8 +336,11 @@ export class TrueNasConnection {
     if (maxConcurrentCalls !== undefined && !(Number.isInteger(maxConcurrentCalls) && maxConcurrentCalls > 0)) {
       throw new Error(`maxConcurrentCalls must be a positive integer, got ${String(maxConcurrentCalls)}`);
     }
-    if (!(Number.isFinite(openTimeout) && openTimeout > 0)) {
-      throw new Error(`openTimeout must be a positive number of milliseconds, got ${String(openTimeout)}`);
+    // Timers clamp a delay past 2^31 - 1 ms to 1 ms, which would time out every attempt.
+    if (!(Number.isFinite(openTimeout) && openTimeout > 0 && openTimeout <= maxTimerDelay)) {
+      throw new Error(
+        `openTimeout must be a positive number of milliseconds up to ${maxTimerDelay}, got ${String(openTimeout)}`,
+      );
     }
     this.limiter = maxConcurrentCalls === undefined
       ? null
