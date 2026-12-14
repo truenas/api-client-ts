@@ -21,6 +21,7 @@ import {
   takeWhile,
   tap,
   throwError,
+  timer,
 } from 'rxjs';
 import type {
   QueryFilters,
@@ -77,6 +78,12 @@ interface CollectionUpdate {
 
 /** The `msg` values {@link TrueNasApi.events} forwards. */
 const EVENT_KINDS: readonly EventKind[] = ['added', 'changed', 'removed'];
+
+/** The JSON-RPC code of `TRUENAS_TOO_MANY_CONCURRENT_CALLS` (middleware's `jsonrpc.rst`). */
+const TOO_MANY_CONCURRENT_CALLS = -32000;
+
+/** How long `events()` waits before asking again after that refusal. */
+const SUBSCRIBE_RETRY_DELAY_MS = 1000;
 
 /**
  * The `params` of a `notify_unsubscribed` notification: the server ended a
@@ -403,32 +410,42 @@ export class TrueNasApi<D extends ApiDirectoryShape = BaseApiDirectory> {
       const ended = new Subject<NotifyUnsubscribed>();
       this.serverEnds.set(name, ended);
 
+      // A `core.subscribe` waiting to be sent again; see `subscribe` below.
+      let retry: Subscription | undefined;
+      const signedOut = this.authenticated.pipe(filter(isUp => !isUp));
+
+      const subscribe = () => {
+        const request = createJsonRpcMessage('core.subscribe', [name]);
+        this.connection
+          .messages()
+          .pipe(withId(request.id ?? ''), take(1), takeUntil(signedOut))
+          .subscribe(reply => {
+            if (typeof reply.result === 'string') {
+              // Everyone left before the id came back: release it now, unless
+              // the server ended the subscription first.
+              if (!released) subscriptionId = reply.result;
+              else if (!serverEnded) this.unsubscribe(name, reply.result);
+              return;
+            }
+            // Middleware refuses this while the connection holds as many calls
+            // as it allows (`rpc.py`), which passes as they finish. Any other
+            // refusal (a role the session lacks) leaves the stream silent, as
+            // it always has, with nothing to release.
+            if (reply.error?.code !== TOO_MANY_CONCURRENT_CALLS || released) return;
+            retry = timer(SUBSCRIBE_RETRY_DELAY_MS)
+              .pipe(takeUntil(signedOut))
+              .subscribe(subscribe);
+          });
+        this.connection.send(request);
+      };
+
       // Every authentication, not just the first: `authenticated$` cycles
       // false -> true on each reconnect, and the new socket has to be told again.
       const subscribing = this.authenticated
         .pipe(distinctUntilChanged())
         .subscribe(isAuthenticated => {
           subscriptionId = undefined;
-          if (!isAuthenticated) return;
-
-          const request = createJsonRpcMessage('core.subscribe', [name]);
-          this.connection
-            .messages()
-            .pipe(
-              withId(request.id ?? ''),
-              take(1),
-              takeUntil(this.authenticated.pipe(filter(isUp => !isUp)))
-            )
-            .subscribe(reply => {
-              // A refusal (a role the session lacks) leaves the stream silent,
-              // as it always has. There is nothing to release.
-              if (typeof reply.result !== 'string') return;
-              // Everyone left before the id came back: release it now, unless
-              // the server ended the subscription first.
-              if (!released) subscriptionId = reply.result;
-              else if (!serverEnded) this.unsubscribe(name, reply.result);
-            });
-          this.connection.send(request);
+          if (isAuthenticated) subscribe();
         });
 
       const updates = this.connection.messages().pipe(
@@ -470,6 +487,7 @@ export class TrueNasApi<D extends ApiDirectoryShape = BaseApiDirectory> {
         finalize(() => {
           released = true;
           subscribing.unsubscribe();
+          retry?.unsubscribe();
           if (this.serverEnds.get(name) === ended) this.serverEnds.delete(name);
           if (subscriptionId) this.unsubscribe(name, subscriptionId);
         })

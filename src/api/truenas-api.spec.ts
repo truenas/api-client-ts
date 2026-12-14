@@ -722,6 +722,97 @@ describe('TrueNasApi', () => {
     expect(subscribeFrames('app.query')).toHaveLength(2);
   });
 
+  describe('a refused core.subscribe', () => {
+    const busy = { code: -32000, message: 'Maximum number of concurrent calls (20) has exceeded' };
+    const noRole = fakeApiError({ error: 13, errname: 'EACCES', reason: 'Not authorized' });
+
+    /** Refuse the next `core.subscribe` for app.query with each error in turn, then accept. */
+    const refuseSubscribe = (...errors: TrueNasMessage['error'][]) => {
+      let answered = 0;
+      connection.autoReply('core.subscribe', frame => {
+        const refusal =
+          (frame.params as string[])[0] === 'app.query' ? errors.shift() : undefined;
+        answered += 1;
+        connection.receive(
+          refusal
+            ? { jsonrpc: '2.0', id: frame.id, error: refusal }
+            : { jsonrpc: '2.0', id: frame.id, result: `subscription-${answered}` }
+        );
+      });
+    };
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('asks again after a delay when middleware has too many calls in flight', async () => {
+      vi.useFakeTimers();
+      refuseSubscribe(busy, busy);
+      authenticated$.next(true);
+      const subscription = api.events('app.query').subscribe();
+      await settle();
+      expect(subscribeFrames('app.query')).toHaveLength(1);
+
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(subscribeFrames('app.query')).toHaveLength(2);
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(subscribeFrames('app.query')).toHaveLength(3);
+
+      // Accepted the third time: that id is what gets released.
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(subscribeFrames('app.query')).toHaveLength(3);
+      subscription.unsubscribe();
+      expect(unsubscribed()).toEqual(['subscription-4']);
+    });
+
+    it('stays silent, asking nothing more, when the session lacks the role', async () => {
+      vi.useFakeTimers();
+      refuseSubscribe(noRole);
+      authenticated$.next(true);
+      const events: unknown[] = [];
+      let ended = false;
+      const subscription = api.events('app.query').subscribe({
+        next: event => events.push(event),
+        error: () => (ended = true),
+        complete: () => (ended = true),
+      });
+      await vi.advanceTimersByTimeAsync(10_000);
+
+      expect(subscribeFrames('app.query')).toHaveLength(1);
+      expect(events).toEqual([]);
+      expect(ended).toBe(false);
+      subscription.unsubscribe();
+      expect(unsubscribed()).toEqual([]);
+    });
+
+    it('stops asking once the last subscriber leaves', async () => {
+      vi.useFakeTimers();
+      refuseSubscribe(busy);
+      authenticated$.next(true);
+      const subscription = api.events('app.query').subscribe();
+      await settle();
+
+      subscription.unsubscribe();
+      await vi.advanceTimersByTimeAsync(5000);
+
+      expect(subscribeFrames('app.query')).toHaveLength(1);
+    });
+
+    it('drops a pending retry when the socket goes, and asks once on the next one', async () => {
+      vi.useFakeTimers();
+      refuseSubscribe(busy);
+      authenticated$.next(true);
+      api.events('app.query').subscribe();
+      await settle();
+
+      authenticated$.next(false);
+      authenticated$.next(true);
+      await vi.advanceTimersByTimeAsync(5000);
+
+      expect(subscribeFrames('app.query')).toHaveLength(2);
+    });
+  });
+
   /**
    * The opening read has two consumers — the snapshot and the not-found
    * signal — so it is `share()`d. If that sharing were lost, tracking a job

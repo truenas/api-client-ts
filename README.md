@@ -174,7 +174,9 @@ client.api.events('app.query').subscribe(change => {
 Changes are typed per collection and discriminated on `msg`. One server
 subscription is shared by every subscriber and re-registered after each
 reconnect. When the last subscriber leaves, it is released with
-`core.unsubscribe`.
+`core.unsubscribe`. If middleware refuses the subscription because the
+connection already has as many calls in flight as it allows, the client asks
+again a second later. If the session lacks the role, the stream stays silent.
 
 Event sources take their arguments after the name, typed from the method's
 `subscriptionParams`:
