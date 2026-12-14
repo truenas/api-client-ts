@@ -129,6 +129,10 @@ export type {
   ConnectionInterceptor,
   ConnectionOptions,
   ReconnectOptions,
+  TransportEvents,
+  TransportFactory,
+  TransportTarget,
+  TrueNasTransport,
 } from '@/types/transport.type';
 export type { Container } from '@/types/container.type';
 // Value export, not type-only: `Container.status` is an `AppState`, and

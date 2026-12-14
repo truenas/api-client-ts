@@ -40,7 +40,7 @@ const DRIVEN = [
  * Inert, and safe to be: nothing in the client reads them for behaviour, and a
  * fake that pretended would be inventing appliance state.
  *
- * `ws` is the sharp one — typed `TrueNasSocket` and never assigned, so it is
+ * `ws` is the sharp one — typed `TrueNasTransport` and never assigned, so it is
  * not even an own property until a socket exists, and
  * `connection.ws.next(…)`, the line the hand-rolled doubles were written
  * around, throws. Frames go in through `receive` and come out through `sent`.
@@ -71,6 +71,9 @@ const INERT = [
   'logger',
   'maxConcurrentCalls',
   'maxRetry',
+  // What the real connection builds its sockets with, and how long it waits
+  // for one to open; the fake builds none.
+  'openTimeout',
   'protocol',
   'refusals$',
   'refuseHeldCalls',
@@ -88,6 +91,7 @@ const INERT = [
   // The real connection's record of what each socket was given; the fake keeps
   // its own, `unanswered`, and reports its losses through `lostRequests`.
   'trackWrittenRequests',
+  'transport',
   'writeToNextSocket',
   'written',
   'ws',
@@ -124,7 +128,7 @@ function publicMembers(instance: object): string[] {
 /**
  * The half the runtime walk cannot do.
  *
- * `ws` is declared `ws!: TrueNasSocket` and never assigned, so it is not an own
+ * `ws` is declared `ws!: TrueNasTransport` and never assigned, so it is not an own
  * property of a constructed instance and the walk below cannot see it — the
  * member the `INERT` note calls "the sharp one" was, until this line, the one
  * member the inventory did not classify. Anything else declared that way lands

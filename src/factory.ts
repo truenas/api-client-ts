@@ -48,7 +48,8 @@ export type DerivedDirectory<V extends SupportedApiVersion> =
  * Options for {@link createTrueNasClient}. `retryDelay` and `maxRetry` pace
  * reconnection, which never stops on its own; see {@link ReconnectOptions}.
  * `interceptor` sees the traffic; see {@link ConnectionInterceptor}.
- * `maxConcurrentCalls` paces requests; see {@link ConnectionOptions}.
+ * `maxConcurrentCalls` paces requests and `transport` replaces the WebSocket;
+ * see {@link ConnectionOptions}.
  */
 export interface CreateClientOptions extends ConnectionOptions {
   /** System UUID. */
@@ -142,6 +143,15 @@ export async function createTrueNasClient<
     throw new Error(
       `Cannot create client for system ${uuid}: websocketPath must be an ` +
         `absolute path, got '${opts.websocketPath}'.`
+    );
+  }
+
+  // Discovery is `GET /api/versions` over HTTP, which a custom transport is
+  // there to avoid; the caller who chose one says which version it speaks.
+  if (opts.transport !== undefined && opts.version === undefined) {
+    throw new Error(
+      `Cannot create client for system ${uuid}: a custom transport needs ` +
+        `'version' as well, as version discovery cannot go through it.`
     );
   }
 
@@ -565,6 +575,8 @@ function instantiateClientForVersion<D extends ApiDirectoryShape>(
       maxRetry: opts.maxRetry,
       interceptor: opts.interceptor,
       maxConcurrentCalls: opts.maxConcurrentCalls,
+      transport: opts.transport,
+      openTimeout: opts.openTimeout,
     }
   ) as unknown as TrueNasApiClient<D>;
 }
