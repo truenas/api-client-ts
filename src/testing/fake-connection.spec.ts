@@ -62,6 +62,8 @@ const INERT = [
   // The real connection's traffic seam. The fake's frames are scripted
   // through `receive` and read through `sent`, which serves the same purpose.
   'interceptor',
+  // Pings a real socket; the fake never yields one, so it never runs.
+  'keepAlive',
   'lastAttempted',
   'lastErrorMessage',
   'lastErrorMessage$',

@@ -49,6 +49,8 @@ import {
 interface ActiveConnection {
   ws: TrueNasSocket;
   hostname: string;
+  /** Ends this socket as lost, without waiting for a close event. See `keepAlive`. */
+  drop: () => void;
 }
 
 interface ConnectionError extends Error {
@@ -75,6 +77,10 @@ type Connection =
 
 const tenSeconds = 10 * 1000;
 const twentySeconds = 20 * 1000;
+/** How many ping intervals a `core.ping` may go unanswered before its socket is dropped. */
+const unansweredPingIntervals = 2;
+/** `CloseEvent.code` for a connection lost without a close frame, as a browser reports one. */
+const abnormalClosureCode = 1006;
 
 export class TrueNasConnection {
   // compatibility properties
@@ -110,6 +116,9 @@ export class TrueNasConnection {
    * connections and refusals, each with its code. Tearing a socket down through
    * `setEnabled(false)`, `setEndpoint()` or `close()` does not report one, nor
    * does an attempt that times out unanswered after 10 s, as nothing closed.
+   * A live socket dropped because its `core.ping` went unanswered for two
+   * intervals is reported as 1006 with an empty reason, as the browser would
+   * report it once TCP gave up.
    */
   closes$: Observable<ConnectionClose> = this.closesSubject.asObservable();
 
@@ -334,28 +343,17 @@ export class TrueNasConnection {
 
     // Ping while a socket exists, and only then: a socket arriving starts a
     // fresh 20-second interval, a socket going away (or the gate closing) ends
-    // it, and `closeConnection` ends everything. The timer is derived from
-    // `ws$` rather than run alongside it because the old always-on interval,
-    // filtered at each tick, pinged identically but pended for the
+    // it, and `closeConnection` ends everything. The timer is derived from the
+    // connection rather than run alongside it because the old always-on
+    // interval, filtered at each tick, pinged identically but pended for the
     // connection's whole life, socket or not — invisible against an appliance,
     // and inside a test harness's zone the reason a fixture never settled: the
     // testing entry's `FakeConnection` never yields a socket, so every one held
     // a live timer.
-    this.ws$.pipe(
-      switchMap(ws => ws ? interval(twentySeconds).pipe(map(() => ws)) : EMPTY),
+    this.connection$.pipe(
+      switchMap(conn => conn.state === 'active' ? this.keepAlive(conn) : EMPTY),
       takeUntil(this.closeConnection),
-    ).subscribe(ws => {
-      const ping = createJsonRpcMessage('core.ping');
-      // Middleware counts the ping among the calls it holds. With every place
-      // taken it is skipped rather than queued: the calls in flight keep the
-      // socket busy, and a ping queued behind them could outlive its socket.
-      if (this.limiter && !this.limiter.tryTrack(ping.id ?? '')) {
-        this.logger.debug('Skipping core.ping: every concurrent call place is taken');
-        return;
-      }
-      this.interceptor?.outgoing?.(ping);
-      ws.next(ping);
-    });
+    ).subscribe();
 
     if (this.limiter) {
       const limiter = this.limiter;
@@ -540,6 +538,51 @@ export class TrueNasConnection {
     });
   }
 
+  /**
+   * Pings `connection` every 20 s, and drops it once a ping has gone
+   * `unansweredPingIntervals` intervals without an answer: a half-open socket
+   * (the appliance powered off, the network changed without a FIN) sees no
+   * close until TCP gives up, minutes later, and every call written meanwhile
+   * hangs. No second ping goes out while one is awaited.
+   */
+  private keepAlive(connection: ActiveConnection): Observable<unknown> {
+    const { ws } = connection;
+    let awaited: string | null = null;
+    let intervalsWaited = 0;
+
+    const answers = ws.messages().pipe(
+      catchError(() => EMPTY),
+      filter(message => awaited !== null && message.id === awaited && !message.method),
+      tap(() => { awaited = null; }),
+    );
+
+    const ticks = interval(twentySeconds).pipe(tap(() => {
+      if (awaited !== null) {
+        intervalsWaited += 1;
+        if (intervalsWaited >= unansweredPingIntervals) {
+          this.logger.error('core.ping went unanswered - closing the socket', { hostname: connection.hostname });
+          connection.drop();
+        }
+        return;
+      }
+      const ping = createJsonRpcMessage('core.ping');
+      // Middleware counts the ping among the calls it holds. With every place
+      // taken it is skipped rather than queued: the calls in flight keep the
+      // socket busy, and a ping queued behind them could outlive its socket.
+      // A skipped ping is not awaited, so it never counts as unanswered.
+      if (this.limiter && !this.limiter.tryTrack(ping.id ?? '')) {
+        this.logger.debug('Skipping core.ping: every concurrent call place is taken');
+        return;
+      }
+      this.interceptor?.outgoing?.(ping);
+      ws.next(ping);
+      awaited = ping.id ?? null;
+      intervalsWaited = 0;
+    }));
+
+    return merge(answers, ticks);
+  }
+
   /** Writes to the current socket, or to the next one once it opens. */
   private writeToNextSocket(message: TrueNasMessage): Subscription {
     return this.ws$.pipe(
@@ -604,6 +647,31 @@ export class TrueNasConnection {
     let hasOpened = false;
 
     return new Observable<ActiveConnection>(subscriber => {
+      const fail = (code: number, reason: string): void => {
+        const errorMessage = getCloseMessage(code, reason);
+
+        // A closed subscriber means this client tore the socket down itself
+        // (lost race, gate, endpoint, `close()`) or already dropped it: neither
+        // an attempt to count nor news to report. Sockets count individually,
+        // in parallel, because `hasExhaustedRetries` wants the *total* number.
+        if (!subscriber.closed) {
+          this.connectionAttempts.next(this.connectionAttempts.value + 1);
+          this.closesSubject.next({
+            code,
+            reason,
+            message: errorMessage,
+            hostname,
+            wasOpen: hasOpened,
+            refused: code === policyViolationCloseCode,
+          });
+        }
+
+        subscriber.error({
+          ...makeConnectionError(errorMessage, hostname, code, reason),
+          wasOpen: hasOpened,
+        });
+      };
+
       const ws = new TrueNasSocket({
         url,
         openObserver: {
@@ -613,35 +681,13 @@ export class TrueNasConnection {
             // running attempt count. otherwise it climbs across reboots and
             // eventually fixes `hasExhaustedRetries` to `true` permanently.
             this.connectionAttempts.next(0);
-            subscriber.next({ ws, hostname, });
+            // Reported as the browser reports a connection lost without a close
+            // frame; it would, once TCP gave up. The teardown closes the socket.
+            subscriber.next({ ws, hostname, drop: () => fail(abnormalClosureCode, '') });
           },
         },
         closeObserver: {
-          next: (event: CloseEvent) => {
-            const reason = event.reason || '';
-            const errorMessage = getCloseMessage(event.code, reason);
-
-            // A closed subscriber means this client tore the socket down itself
-            // (lost race, gate, endpoint, `close()`): neither an attempt to count
-            // nor news to report. Sockets count individually, in parallel, because
-            // `hasExhaustedRetries` wants the *total* number.
-            if (!subscriber.closed) {
-              this.connectionAttempts.next(this.connectionAttempts.value + 1);
-              this.closesSubject.next({
-                code: event.code,
-                reason,
-                message: errorMessage,
-                hostname,
-                wasOpen: hasOpened,
-                refused: event.code === policyViolationCloseCode,
-              });
-            }
-
-            subscriber.error({
-              ...makeConnectionError(errorMessage, hostname, event.code, reason),
-              wasOpen: hasOpened,
-            });
-          }
+          next: (event: CloseEvent) => fail(event.code, event.reason || ''),
         }
       });
 
@@ -691,7 +737,7 @@ export class TrueNasConnection {
   /** One attempt at `endpoint`: the race, with a refusal turned into a value. */
   private attempt(endpoint: ResolvedEndpoint): Observable<Connection> {
     return this.connect(endpoint).pipe(
-      map((conn) => makeActiveConnection(conn.ws, conn.hostname)),
+      map(makeActiveConnection),
       // A refusal becomes a value here rather than an error, so it never
       // reaches the `retry` in `connection$` and nothing reconnects on its own.
       //
@@ -729,11 +775,10 @@ export class TrueNasConnection {
 }
 
 /**
- * helper function which wraps a socket and hostname into an active `Connection`.
+ * helper function which marks an opened socket as an active `Connection`.
  */
-const makeActiveConnection = (ws: TrueNasSocket, hostname: string): Connection => ({
-  ws,
-  hostname,
+const makeActiveConnection = (conn: ActiveConnection): Connection => ({
+  ...conn,
   state: 'active',
 });
 

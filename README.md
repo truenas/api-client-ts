@@ -287,6 +287,13 @@ client.connection.closes$.subscribe(({ code, reason, refused }) => {
 });
 ```
 
+A connection that goes quiet without closing (the appliance powered off, a
+laptop asleep, a network change) is noticed through the client's `core.ping`,
+sent every 20 seconds: once one goes unanswered for two more, the client closes
+the socket, reports it on `closes$` as a 1006, and reconnects. Calls written to
+it fail with `ConnectionLostError`. A ping skipped because every
+`maxConcurrentCalls` place is taken does not count.
+
 `setEndpoint` re-points a live client at new hostnames or a new protocol, for
 example after the GUI address changes. The socket reconnects there; the API
 version stays the same, so a different version needs a new client:
