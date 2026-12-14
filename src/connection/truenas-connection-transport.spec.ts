@@ -1,4 +1,4 @@
-import { Subject, firstValueFrom } from 'rxjs';
+import { Observable, Subject, firstValueFrom } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ConnectionLostError } from '@/errors/connection.errors';
 import { createTrueNasClient } from '@/factory';
@@ -221,6 +221,56 @@ describe('TrueNasConnection over a custom transport', () => {
 
     connection.close();
     expect(transports[2].completed).toBe(true);
+  });
+
+  it('reads a transport that serves one subscriber at a time, as onmessage does', async () => {
+    let onmessage: ((frame: TrueNasMessage) => void) | null = null;
+    let subscriptions = 0;
+    factory.mockImplementationOnce((target: TransportTarget, events: TransportEvents) => {
+      const transport = new MemoryTransport(target, events);
+      transport.messages = () => new Observable<TrueNasMessage>(subscriber => {
+        subscriptions += 1;
+        onmessage = frame => subscriber.next(frame);
+        return () => { onmessage = null; };
+      });
+      transports.push(transport);
+      return transport;
+    });
+    const deliver = (method: string, result: unknown) => {
+      const frame = latest().sent(method).at(-1);
+      onmessage?.({ jsonrpc: '2.0', id: frame?.id, result });
+    };
+    const connection = connect();
+
+    latest().events.opened();
+    deliver('core.set_options', null);
+    expect(connection.opened.value).toBe(true);
+
+    const answer = firstValueFrom(connection.messages$);
+    connection.send({ jsonrpc: '2.0', id: 'call-1', method: 'system.info' });
+    deliver('system.info', { hostname: 'nas' });
+    await expect(answer).resolves.toEqual({ jsonrpc: '2.0', id: 'call-1', result: { hostname: 'nas' } });
+    expect(subscriptions).toBe(1);
+    connection.close();
+  });
+
+  it('opens when the transport answers core.set_options from inside next()', () => {
+    factory.mockImplementationOnce((target: TransportTarget, events: TransportEvents) => {
+      const transport = new MemoryTransport(target, events);
+      const write = transport.next.bind(transport);
+      transport.next = message => {
+        write(message);
+        if (message.method === 'core.set_options') transport.reply('core.set_options', null);
+      };
+      transports.push(transport);
+      return transport;
+    });
+    const connection = connect();
+
+    latest().events.opened();
+
+    expect(connection.opened.value).toBe(true);
+    connection.close();
   });
 
   it('refuses an openTimeout that is not a positive number', () => {

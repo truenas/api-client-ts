@@ -83,11 +83,17 @@ export interface ConnectionInterceptor {
  */
 export interface TrueNasTransport {
   /**
-   * The frames the appliance sends, parsed. The connection subscribes as soon
-   * as it builds the transport, and that subscription starts it.
+   * The frames the appliance sends, parsed. The connection subscribes once, as
+   * soon as it builds the transport, and that subscription starts it; every
+   * reader inside the client shares it, so it need not be multicast.
    */
   messages(): Observable<TrueNasMessage>;
-  /** Writes one frame. Only called once the transport has reported `opened()`. */
+  /**
+   * Writes one frame. Only called once the transport has reported `opened()`.
+   * Deliver its answer after `next()` returns, as a network would: a call is
+   * written before the client listens for the answer, so one given from
+   * inside `next()` is lost.
+   */
   next(message: TrueNasMessage): void;
   /**
    * Closes it. Called on every teardown: a lost race, a close or timeout,

@@ -154,13 +154,19 @@ export class TrueNasConnection {
         { legacy_jobs: false },
       ]);
 
-      this.interceptor?.outgoing?.(initMessage);
-      connection.ws.next(initMessage);
-      return connection.ws.messages().pipe(
-        filter(msg => msg.id === initMessage.id),
+      // Listening before writing, so an answer given from inside `next()` is
+      // not lost; the open would otherwise hang with no timeout left to end it.
+      const answered = this.framesOf(connection.ws).pipe(
+        filter(msg => msg.id === initMessage.id && !msg.method),
         take(1),
         map(() => connection),
-      )
+      );
+      const write = defer(() => {
+        this.interceptor?.outgoing?.(initMessage);
+        connection.ws.next(initMessage);
+        return EMPTY;
+      });
+      return merge(answered, write);
     }),
     // in the event of an error, do two things:
     //   1. emit an errored connection downstream to inform consumers that
@@ -265,13 +271,20 @@ export class TrueNasConnection {
   /** What the appliance sends, on whichever socket is current. */
   private readonly socketMessages$ = this.ws$.pipe(
     filter(ws => ws !== null),
-    switchMap(ws => ws.messages().pipe(
+    switchMap(ws => this.framesOf(ws).pipe(
       catchError(() => EMPTY),
     )),
   );
 
   /** Answers given here, to calls ended without being sent. See `refuseHeldCalls()`. */
   private readonly refusals$ = new Subject<TrueNasMessage>();
+
+  /**
+   * Each transport's `messages()`, subscribed once and shared by every reader,
+   * so a transport whose subscriptions replace one another (a DataChannel's
+   * `onmessage`) still reaches them all. See `framesOf()`.
+   */
+  private readonly sharedFrames = new WeakMap<TrueNasTransport, Observable<TrueNasMessage>>();
 
   /** Each request written to a socket and not answered yet, by id: that socket. */
   private readonly written = new Map<string, TrueNasTransport>();
@@ -548,6 +561,11 @@ export class TrueNasConnection {
     });
   }
 
+  /** What `ws` receives, through the one subscription `createSocket` shares. */
+  private framesOf(ws: TrueNasTransport): Observable<TrueNasMessage> {
+    return this.sharedFrames.get(ws) ?? ws.messages();
+  }
+
   /** Writes to the current socket, or to the next one once it opens. */
   private writeToNextSocket(message: TrueNasMessage): Subscription {
     return this.ws$.pipe(
@@ -665,7 +683,9 @@ export class TrueNasConnection {
       // but ignore all errors since this is just to kick `opened` off.
       // when the transport dies, this will complete.
       built = true;
-      const startupSub = ws.messages().subscribe({
+      const frames = ws.messages().pipe(share());
+      this.sharedFrames.set(ws, frames);
+      const startupSub = frames.subscribe({
         error: () => { }
       });
       if (openedEarly && !subscriber.closed) {

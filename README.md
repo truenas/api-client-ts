@@ -339,7 +339,9 @@ network. The factory is called once per hostname on every attempt, with that
 hostname, the protocol and the path the WebSocket would have opened. What it
 returns has `messages()`, `next(frame)` and `complete()`; it calls
 `events.opened()` once frames can flow and `events.closed({ code, reason })`
-once they cannot. Everything above it works as it does over a WebSocket: the
+once they cannot. The client subscribes to `messages()` once and shares it, so
+it need not be multicast, and an answer must arrive after the `next()` that
+asked for it returns, as over a network. Everything above it works as it does over a WebSocket: the
 race between hostnames, reconnecting, the interceptor, `maxConcurrentCalls` and
 logging in. Close codes are read as WebSocket ones: report 1006 for a channel
 lost or failed to open, and 1008 when the remote side refuses the client, which

@@ -55,6 +55,8 @@ const INERT = [
   'enabledChange$',
   'endpoint',
   'endpoint$',
+  // Each socket's frames, read once and shared; the fake has no socket.
+  'framesOf',
   'hasConnectionError$',
   'hasExhaustedRetries',
   'hostname',
@@ -86,6 +88,7 @@ const INERT = [
   'setEnabled',
   // As `setEnabled`: it records the endpoint, and there is no socket to re-point.
   'setEndpoint',
+  'sharedFrames',
   'socketMessages$',
   'systemName',
   // The real connection's record of what each socket was given; the fake keeps
