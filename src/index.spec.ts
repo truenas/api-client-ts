@@ -16,6 +16,8 @@ const RUNTIME_EXPORTS = [
   'AuthError',
   'AuthErrorCode',
   'AuthResponseType',
+  'ClientClosedError',
+  'ConnectionLostError',
   'InvalidVersionResponseError',
   'JobState',
   'NoCompatibleVersionsError',

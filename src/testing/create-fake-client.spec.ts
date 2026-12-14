@@ -1,6 +1,7 @@
 import { firstValueFrom, take, toArray } from 'rxjs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AuthError, AuthErrorCode } from '@/errors/auth.errors';
+import { ClientClosedError, ConnectionLostError } from '@/errors/connection.errors';
 import { SUPPORTED_API_VERSIONS } from '@/generated';
 import { AuthResponseType } from '@/types/auth.type';
 import { JobState } from '@/types/job.type';
@@ -443,6 +444,39 @@ describe('createFakeClient', () => {
     expect(client.connection.opened.getValue()).toBe(false);
   });
 
+  /** As on a real socket: what was written to it loses its answer with it. */
+  it('fails a call written before simulateClose with ConnectionLostError', async () => {
+    const client = createFakeClient({ version: 'v27.0.0' });
+    built.push(client);
+
+    const written = firstValueFrom(client.api.call('system.info'));
+    client.connection.simulateClose();
+
+    await expect(written).rejects.toBeInstanceOf(ConnectionLostError);
+    await expect(written).rejects.not.toBeInstanceOf(ClientClosedError);
+  });
+
+  it('still sends a call made while closed once it opens again', async () => {
+    const client = createFakeClient({ version: 'v27.0.0' });
+    built.push(client);
+    client.connection.simulateClose();
+
+    const queued = firstValueFrom(client.api.call('system.info'));
+    client.connection.simulateOpen();
+    client.connection.reply('system.info', { hostname: 'truenas.local' });
+
+    expect(await queued).toEqual({ hostname: 'truenas.local' });
+  });
+
+  it('fails a pending call with ClientClosedError on close()', async () => {
+    const client = createFakeClient({ version: 'v27.0.0' });
+
+    const pending = firstValueFrom(client.api.call('system.info'));
+    client.connection.close();
+
+    await expect(pending).rejects.toBeInstanceOf(ClientClosedError);
+  });
+
   /** `close()` still means what it means on the base: stop, and do not retry. */
   it('completes the base close signal', () => {
     const client = createFakeClient({ version: 'v27.0.0' });
@@ -499,7 +533,8 @@ describe('createFakeClient', () => {
     expect(client.connection.sent).toEqual([]);
     abandoned.unsubscribe();
 
-    client.api.call('system.info').subscribe();
+    // Unanswered, so teardown's `close()` fails it.
+    client.api.call('system.info').subscribe({ error: () => undefined });
     client.connection.simulateOpen();
 
     // `core.subscribe` was queued too — the client registers it the moment

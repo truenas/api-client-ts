@@ -107,6 +107,7 @@ export { isJobFinished, JobState } from '@/types/job.type';
 export type { Job, JobProgress } from '@/types/job.type';
 export type { TrueNasCalendarDate, TrueNasDate } from '@/types/truenas-date.type';
 export { TrueNasApiError } from '@/errors/api.errors';
+export { ClientClosedError, ConnectionLostError } from '@/errors/connection.errors';
 export { getApiErrorMessage } from '@/types/api-error.type';
 export type {
   ApiError,
