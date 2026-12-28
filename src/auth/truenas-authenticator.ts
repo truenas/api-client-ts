@@ -205,9 +205,9 @@ export class TrueNasAuthenticator {
   /**
    * Two things this does not do, both deliberate and both worth knowing.
    *
-   * There is no way for a consumer to decline: every v27+ password login now
-   * mints a single-use credential carrying that session's roles, whether or not
-   * the caller wants one. And the auto-relogin in the constructor subscribes
+   * There is no way for a consumer to decline: every v27+ password, two-factor
+   * and token login now mints a single-use credential carrying that session's
+   * roles, whether or not the caller wants one. And the auto-relogin in the constructor subscribes
    * with no observer, so the token it mints is dropped — a caller reconnecting
    * repeatedly holds an ageing token while the appliance mints fresh ones
    * nobody reads. Tokens are single-use with a 600s TTL, so that is the
@@ -355,6 +355,10 @@ export class TrueNasAuthenticator {
       {
         mechanism: TrueNasAuthMechanism.Otp,
         otp_token: code,
+        // Middleware reads `login_options` off the step that finishes the
+        // login, not off the password step that started it, so a two-factor
+        // session only gets a reconnect token when this step asks for one.
+        ...this.reconnectTokenOption(),
       },
     ]);
 

@@ -236,7 +236,13 @@ describe('TrueNasAuthenticator', () => {
       return outcome;
     }
 
-    for (const [label, version] of [['v25.10', v25], ['v27', v27]] as const) {
+    // v25.10 refuses `login_options` it does not declare; v27 mints the
+    // two-factor session's reconnect token only when the OTP step asks.
+    const cases = [
+      ['v25.10', v25, {}],
+      ['v27', v27, { login_options: { reconnect_token: true } }],
+    ] as const;
+    for (const [label, version, loginOptions] of cases) {
       describe(`on a ${label} connection`, () => {
         beforeEach(() => {
           authenticator = makeAuthenticator(version);
@@ -262,7 +268,7 @@ describe('TrueNasAuthenticator', () => {
 
           expect(sendSpy).toHaveBeenCalledTimes(2);
           expect((sendSpy.mock.calls[1][0] as TrueNasMessage).params).toEqual([
-            { mechanism: TrueNasAuthMechanism.Otp, otp_token: '000000' },
+            { mechanism: TrueNasAuthMechanism.Otp, otp_token: '000000', ...loginOptions },
           ]);
           expect(second.error).toBeUndefined();
           expect(second.emitted.map(r => r.response_type)).toEqual([
@@ -563,7 +569,11 @@ describe('TrueNasAuthenticator', () => {
             const sent = sendSpy.mock.calls[0][0] as TrueNasMessage;
             expect(sent.method).toBe('auth.login_ex');
             expect(sent.params).toEqual([
-              { mechanism: TrueNasAuthMechanism.Otp, otp_token: '123456' },
+              {
+                mechanism: TrueNasAuthMechanism.Otp,
+                otp_token: '123456',
+                login_options: { reconnect_token: true },
+              },
             ]);
             resolve();
           } catch (err) {
@@ -574,6 +584,26 @@ describe('TrueNasAuthenticator', () => {
       });
 
       respondWith(successResponse([]));
+    }));
+
+  /**
+   * Middleware reads `login_options` off the request that finishes the login.
+   * Asking on the password step alone leaves a two-factor session without a
+   * token, so a consumer that restores sessions from it (the web UI on a page
+   * refresh) signs the user out instead.
+   */
+  it('surfaces the reconnect token a two-factor login was given', () =>
+    new Promise<void>((resolve, reject) => {
+      authenticator.loginWithOtp('123456').subscribe({
+        next: (res) => {
+          try {
+            expect(res.reconnect_token).toBe('tok-otp');
+            resolve();
+          } catch (e) { reject(e as Error); }
+        },
+        error: reject,
+      });
+      respondWith({ ...successResponse([UserRole.FullAdmin]), reconnect_token: 'tok-otp' });
     }));
 
   it('newApiKey creates a tnc-prefixed API key for the user', () =>
