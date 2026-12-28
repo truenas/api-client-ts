@@ -72,7 +72,7 @@ promise.
 | Method | Use it for |
 |---|---|
 | `loginWithUserPass(username, password, options?)` | Interactive logins. Resolves with `response_type: 'OTP_REQUIRED'` when two-factor is on. Pass `{ rememberPassword: false }` to keep the password out of memory once the login succeeds. |
-| `loginWithOtp(code)` | The second step of a two-factor login. |
+| `loginWithOtp(code)` | The second step of a two-factor login. On v27 and later, its answer carries the session's `reconnect_token`. |
 | `loginWithApiKey({ username, key })` | Services and scripts. |
 | `loginWithToken(token)` | Opening another session from a previous login's `reconnect_token`. |
 
